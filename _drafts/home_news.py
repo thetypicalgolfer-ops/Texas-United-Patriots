@@ -12,7 +12,7 @@ import json, html as _h
 _E = lambda t: _h.escape(t or "", quote=True)
 A = [{k: (_E(v) if isinstance(v, str) else v) for k, v in a.items()} for a in json.load(open("_drafts/articles.json")) if a["slug"] not in SKIP]
 lead, right, row, latest = A[0], A[1:3], A[3:7], A[7:13]
-when = lambda a: a["date"] + (f' &nbsp;·&nbsp; {a["read"]} min read' if a["read"] else "")
+when = lambda a: f'{a["read"]} min read' if a["read"] else "Texas United Patriots"  # no dates on the page (Bart, 2026-11-30)
 s = open("index.html").read()
 ad = re.search(r'\n\s*<aside class="hidden lg:flex mt-10.*?</aside>', s, re.S).group(0)
 out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
@@ -31,7 +31,7 @@ out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
                                 <span class="block font-headline font-bold text-xl uppercase tracking-[0.08em] text-primary">{a["label"]}</span>
                                 <h3 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-2xl lg:text-3xl leading-tight">{a["title"]}</h3>
                                 <p class="hidden lg:block mt-2 font-body text-xl leading-relaxed text-on-surface-variant">{a["dek"]}</p>
-                                <p class="mt-2 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{a["date"]}</p>
+                                <p class="mt-2 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{when(a)}</p>
                             </div>
                             <div class="overflow-hidden lg:order-1"><img alt="{a["alt"]}" loading="lazy" class="w-full aspect-square lg:aspect-[16/9] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./{a["img"]}"/></div>
                         </a>
@@ -42,7 +42,7 @@ out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
 ''' + "".join(f'''                    <a href="./articles/{a["slug"]}.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
                         <span class="block font-headline font-bold text-xl uppercase tracking-[0.08em] text-primary">{a["label"]}</span>
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-2xl leading-snug">{a["title"]}</h4>
-                        <p class="mt-2 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{a["date"]}</p>
+                        <p class="mt-2 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{when(a)}</p>
                     </a>
 ''' for a in row) + '''                </div>
 

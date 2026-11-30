@@ -59,7 +59,8 @@ def mast(depth, kicker, name, cur=""):
                 {nav(depth, cur)}
             </header>
 '''
-def meta(a, rd=True): return f'{E(a["date"])}' + (f' &nbsp;·&nbsp; {E(a["read"])} min read' if rd and a.get("read") else "")
+# No dates on the page (Bart, 2026-11-30: "take off all dates on all articles"); the date stays in articles.json.
+def meta(a, rd=True): return f'{E(a["read"])} min read' if a.get("read") else "Texas United Patriots"
 def link(a, d): return f'{P(d)}articles/{a["slug"]}.html'
 def img(a, d, cls): return f'<img alt="{E(a["alt"])}" loading="lazy" class="{cls} object-cover group-hover:scale-[1.03] transition-transform duration-500" src="{P(d)}{a["img"]}"/>'
 def label(a, d): return f'<a href="{P(d)}news/{a["sec"][0]}.html" class="relative z-10 font-headline font-bold text-lg uppercase tracking-[0.08em] text-primary hover:underline">{E(a["sec"][1])}</a>'
