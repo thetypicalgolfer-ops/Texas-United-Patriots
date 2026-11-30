@@ -25,6 +25,26 @@ FAQ = {
  "the-texas-senate-is-the-firewall-stop-these-bills": [
   ("Who controls the Texas Legislature in 2027?", "After the November 3, 2026 election, Democrats hold the governor's office, the lieutenant governor's office and a majority in the Texas House. Republicans hold the Texas Senate, 19 to 12."),
   ("How can Texans oppose a bill in the Legislature?", "Find your state representative and senator with Who Represents Me on Texas Legislature Online, call or email their offices, and testify or register a position when a committee posts a hearing on the bill.")],
+ "2027-texas-legislature-bills-to-watch": [
+  ("When does the 2027 Texas Legislature start, and how long does it run?", "The 90th Texas Legislature convenes January 12, 2027. The Texas Constitution sets regular sessions at 140 days, so this one is scheduled to end at sine die on May 31, 2027. Lawmakers can file new bills only through March 12, 2027, the 60th day of the session, with narrow exceptions for local or emergency items."),
+  ("Why does the Texas Senate still matter if Democrats won the House?", "Republicans held the Texas Senate 19 to 12 in the November 2026 election, even as Democrats won the governor's office, the lieutenant governor's office, and the Texas House. Every bill must pass both chambers in identical form before it reaches the governor, so a Republican Senate can block, slow, or rewrite anything the Democratic House sends over."),
+  ("What happens to a bill that does not pass before the session ends?", "A bill that has not cleared both the House and Senate by sine die simply dies, no matter how far along it was. Its author would have to refile it in a future regular session, which happens every two years, or wait for the governor to call a special session covering that specific topic.")],
+ "ten-commandments-texas-classrooms-where-it-stands": [
+  ("Do Texas schools have to buy Ten Commandments posters?", "No. Senate Bill 10 only requires a school to display a poster once someone donates one that meets the rules: at least 16 by 20 inches, with the required King James wording and no extra content. Districts are not required to spend tax dollars, though some, like Frisco, have chosen to buy posters anyway."),
+  ("Is the Ten Commandments law in effect right now?", "Yes, statewide, as of late November 2026. The Fifth Circuit's April 2026 en banc ruling reversed the injunctions that had blocked about twenty-five districts, so the law is enforceable while the U.S. Supreme Court decides whether to take up the pending appeals in the Texas and Louisiana cases."),
+  ("Could the Supreme Court still strike the law down?", "It is possible. Families have asked the Supreme Court to review both the Texas and Louisiana classroom-display laws. Both petitions are pending as of late November 2026, with private conferences set for December 4 and December 11, 2026. If the Court agrees to hear either case, a ruling likely would not come until later in 2027.")],
+ "permitless-carry-texas-what-the-law-allows": [
+  ("Do you need a license to carry a handgun in Texas?", "No, if you are 21 or older. Since September 1, 2021, under House Bill 1927, the Firearm Carry Act, Texans 21 and up who can legally own a gun may carry a handgun in public, open or concealed, without a license. Adults 18 to 20 need a License to Carry. A handgun carried in plain view must be in a holster."),
+  ("Can you carry a handgun into a Texas bar?", "Usually not. Penal Code Section 46.03 bans carrying a handgun into any business that gets more than half its income from on-site alcohol sales, often called a 51 percent bar. The ban applies to licensed and unlicensed carriers alike, and these businesses must post a sign saying so."),
+  ("Is getting a Texas License to Carry still worth it?", "Many people think so. A License to Carry lets you carry in other states that honor it, works as an alternative to a NICS background check at gun stores, and gives stronger legal protection against vague no-gun signs on private property. It also lets holders carry concealed on most public university campuses, something unlicensed carriers cannot do.")],
+ "texas-veterans-benefits-most-never-claim": [
+  ("Do I have to be 100 percent disabled to get a property tax break in Texas?", "No. Texas gives a partial homestead exemption to any veteran with a VA disability rating of 10 percent or higher, with the dollar amount rising with the rating. Only veterans rated 100 percent disabled, or certified individually unemployable, get their entire home value exempted. Apply at your county appraisal district office."),
+  ("Can my kids use my Hazlewood Act hours if I do not need all 150?", "Yes. Through the Hazlewood Legacy program, a qualifying veteran can transfer unused tuition exemption hours to one child who is 25 or younger, a Texas resident, and in good academic standing. The veteran applies through the school's veterans services office, or the Texas Veterans Commission, before the hours are assigned."),
+  ("Is the Texas Veterans Land Board still offering home improvement loans?", "No. The VLB discontinued its Veterans Home Improvement Loan Program effective November 17, 2026, saying the old $25,000 loan cap no longer covered real repair costs. Veterans can still apply for VLB land loans and home loans. Check glo.texas.gov/veterans for current rates and programs.")],
+ "remember-goliad-the-massacre-behind-the-battle-cry": [
+  ("What was the Goliad Massacre?", "On March 27, 1836, Palm Sunday, Mexican soldiers acting on orders from Antonio Lopez de Santa Anna executed Texian prisoners captured after the Battle of Coleto. Colonel James Fannin and most of his roughly 400-man command were shot outside Presidio La Bahia near Goliad, making it one of the deadliest events of the Texas Revolution."),
+  ("How many men died at Goliad, and how many escaped?", "Historians disagree on the exact count. The Texas State Historical Association puts the toll at about 342 executed, while other historians, including the American Battlefield Trust, cite numbers closer to 350 or more. About 28 men escaped in the chaos, and roughly 20 more were spared as doctors, interpreters, or skilled workers."),
+  ("Who was the Angel of Goliad?", "Francita Alavez was a woman traveling with Mexican forces who worked to save Texian prisoners' lives at Goliad, Copano, and Victoria during the Texas Revolution. She hid men the night before the massacre and pleaded for others to be spared. Her true name and origins remain uncertain, but a statue near Presidio La Bahia honors her today.")],
 }
 MONTHS = {m: i for i, m in enumerate(["January","February","March","April","May","June","July","August","September","October","November","December"], 1)}
 def iso(text):
@@ -33,6 +53,7 @@ def iso(text):
 def meta(s, prop):
     m = re.search(r'<meta (?:name|property)="' + re.escape(prop) + r'" content="([^"]*)"', s)
     return html.unescape(m.group(1)) if m else ""
+LIST_DATES = {a["slug"]: iso(a.get("date", "")) for a in json.load(open(os.path.join(ROOT, "_drafts", "articles.json"))) if iso(a.get("date", ""))}
 articles = []
 for p in sorted(glob.glob(os.path.join(ROOT, "articles", "*.html"))):
     if p.endswith("_live_backup.html"): continue
@@ -41,7 +62,10 @@ for p in sorted(glob.glob(os.path.join(ROOT, "articles", "*.html"))):
     title = html.unescape(re.search(r"<title>(.*?)</title>", s, re.S).group(1)).replace(" — Texas United Patriots", "").strip()
     desc, img = meta(s, "description"), meta(s, "og:image")
     url = f"{SITE}/articles/{slug}.html"
-    body_date = iso(re.sub(r"<[^>]+>", " ", s[s.find("<article"):s.find("<article") + 6000])) or iso(s) or "2026-11-10"
+    # The byline dates came off the pages (Bart, 2026-11-30), so the publish date comes from articles.json, then from
+    # the date already in the page's schema, and only then from the page text.
+    had = re.search(r'"datePublished": "([^"]+)"', s)
+    body_date = LIST_DATES.get(slug) or (had.group(1) if had else None) or iso(re.sub(r"<[^>]+>", " ", s[s.find("<article"):s.find("<article") + 6000])) or iso(s) or "2026-11-10"
     label = re.search(r'uppercase px-3 py-1 mb-6">([^<]*)</span>', s)
     articles.append((slug, title, desc, body_date, label.group(1) if label else "News"))
     # visible quick answers + FAQ schema on the bill articles

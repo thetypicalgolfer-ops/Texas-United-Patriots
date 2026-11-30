@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Permitless Carry in Texas: What the Law Actually Allows — Texas United Patriots</title>
+    <meta name="description" content="A plain-English guide to Texas permitless carry: who can carry without a license, where guns are banned, and why a License to Carry still helps." />
+    <link rel="canonical" href="https://texasunitedpatriots.org/articles/permitless-carry-texas-what-the-law-allows.html" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Texas United Patriots" />
+    <meta property="og:title" content="Permitless Carry in Texas: What the Law Actually Allows — Texas United Patriots" />
+    <meta property="og:description" content="A plain-English guide to Texas permitless carry: who can carry without a license, where guns are banned, and why a License to Carry still helps." />
+    <meta property="og:url" content="https://texasunitedpatriots.org/articles/permitless-carry-texas-what-the-law-allows.html" />
+    <meta property="og:image" content="https://texasunitedpatriots.org/come-and-take-it-flag-gonzales_og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Permitless Carry in Texas: What the Law Actually Allows — Texas United Patriots" />
+    <meta name="twitter:description" content="A plain-English guide to Texas permitless carry: who can carry without a license, where guns are banned, and why a License to Carry still helps." />
+    <meta name="twitter:image" content="https://texasunitedpatriots.org/come-and-take-it-flag-gonzales_og.jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Libre+Franklin:wght@600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@900&family=Public+Sans:wght@400;700;800;900&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#5d0011", "on-primary": "#ffffff", "primary-container": "#87001d",
+              "primary-fixed": "#ffdad9", "surface": "#f9f9f9", "on-surface": "#1a1c1c",
+              "on-surface-variant": "#47464f", "background": "#f9f9f9"
+            },
+            fontFamily: { headline: ["Oswald", "Public Sans", "sans-serif"],
+                        masthead: ["Playfair Display", "Georgia", "serif"], body: ["Newsreader"], label: ["Public Sans"] }
+          },
+        },
+      }
+    </script>
+    <style>
+        /* ── Readability for older eyes (Bart, 2026-09-12) ─────────────────────────────
+           His instruction: "There has to be old people reading this... I need all the
+           little text that is the article to be way bigger."
+           Done here rather than by editing 187 individual Tailwind classes, so the whole
+           site's body type can be retuned from one block per article.
+           Specificity (.prose p.font-body = 0,2,1) beats Tailwind's .text-lg (0,1,0),
+           so these win regardless of stylesheet order. */
+        .prose p.font-body { font-size: 1.5rem; line-height: 1.8; margin-bottom: 1.8rem; }
+        .prose p.font-body.text-xl { font-size: 1.75rem; line-height: 1.65; }
+        .prose h2 { font-size: 2.25rem; line-height: 1.2; }
+        .prose li, .prose ul, .prose ol { font-size: 1.5rem; line-height: 1.8; }
+        @media (max-width: 640px) {
+            .prose p.font-body { font-size: 1.3125rem; line-height: 1.75; }
+            .prose p.font-body.text-xl { font-size: 1.5rem; }
+            .prose h2 { font-size: 1.875rem; }
+        }
+
+        html, body { overflow-x: hidden; }
+
+        /* Mobile menu button — fixed above everything else */
+        @media (max-width: 767px) {
+            #mobileMenuBtn {
+                position: fixed !important;
+                top: 14px !important;
+                right: 16px !important;
+                z-index: 9999 !important;
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                padding: 8px;
+            }
+        }
+
+        /* Hamburger button */
+        .hamburger { width: 28px; height: 22px; position: relative; display: inline-block; }
+        .hamburger span { position: absolute; left: 0; height: 2px; width: 100%; background-color: currentColor; border-radius: 2px; transition: transform 0.35s ease, top 0.35s ease, opacity 0.2s ease, background-color 0.3s ease; }
+        .hamburger span:nth-child(1) { top: 2px; }
+        .hamburger span:nth-child(2) { top: 10px; width: 75%; }
+        .hamburger span:nth-child(3) { top: 18px; }
+        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(1) { top: 10px; transform: rotate(45deg); }
+        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
+        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(3) { top: 10px; transform: rotate(-45deg); }
+        #mobileMenuBtn { transition: color 0.25s ease, background-color 0.25s ease; border-radius: 999px; }
+        #mobileMenuBtn[aria-expanded="true"] { color: #fff; background-color: rgba(255, 255, 255, 0.12); }
+
+        /* Mobile menu — editorial fade-in */
+        #mobileMenu { transform: translateX(100%); visibility: hidden; transition: transform 0.58s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.58s; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; will-change: transform; }
+        #mobileMenu.open { transform: translateX(0); visibility: visible; transition: transform 0.62s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0s; }
+        #mobileMenu .menu-item { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
+        #mobileMenu.open .menu-item { opacity: 1; transform: translateY(0); }
+        #mobileMenu.open .menu-item:nth-child(1) { transition-delay: 0.22s; }
+        #mobileMenu.open .menu-item:nth-child(2) { transition-delay: 0.30s; }
+        #mobileMenu.open .menu-item:nth-child(3) { transition-delay: 0.38s; }
+        #mobileMenu.open .menu-item:nth-child(4) { transition-delay: 0.46s; }
+        #mobileMenu.open .menu-item:nth-child(5) { transition-delay: 0.56s; }
+        #mobileMenu .menu-index { font-variant-numeric: tabular-nums; }
+
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+        /* Social share bar */
+        .share-bar { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; }
+        @media (min-width: 640px) { .share-bar { flex-direction: row; align-items: center; } }
+        .share-bar .share-label { font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.3em; text-transform: uppercase; color: #5d0011; }
+        .share-bar .share-icons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e5e7eb; background: #fff; color: #1a1c1c; transition: all 0.2s ease; cursor: pointer; }
+        .share-btn:hover { color: #fff; border-color: transparent; transform: translateY(-2px); }
+        .share-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .share-btn[data-share="facebook"]:hover { background: #1877f2; }
+        .share-btn[data-share="x"]:hover { background: #000; }
+        .share-btn[data-share="truth"]:hover { background: #5d0011; }
+        .share-btn[data-share="telegram"]:hover { background: #229ED9; }
+        .share-btn[data-share="whatsapp"]:hover { background: #25D366; }
+        .share-btn[data-share="email"]:hover { background: #5d0011; }
+        .share-btn[data-share="copy"]:hover { background: #1a1c1c; }
+        .share-btn .copied-msg { display: none; }
+        .share-btn.copied { background: #16a34a; color: #fff; border-color: transparent; }
+        .share-bar.on-dark .share-label { color: rgba(255,255,255,0.6); }
+        .share-bar.on-dark .share-btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff; }
+        .share-bar.on-dark .share-btn:hover { border-color: transparent; }
+        /* Smooth cross-page transitions (modern browsers: Chrome 126+, Safari 18+) */
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+    </style>
+<style id="tup-bar">
+.tup-bar{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:#002868!important;box-shadow:0 6px 22px rgba(0,16,48,.28)!important}
+.tup-logo{display:flex!important;align-items:center;gap:18px;color:#fff!important;text-decoration:none;background:#002868;padding:12px 40px 12px 32px;flex:none;width:min(39%,720px)}
+.tup-logo svg{width:clamp(52px,4.6vw,88px);height:auto;flex:none}
+.tup-word{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(22px,2.1vw,40px);line-height:1.02;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.tup-right{flex:1;display:none;flex-direction:column;min-width:0}
+.tup-menu{flex:1;background:#fff;display:flex;align-items:center;justify-content:flex-start;gap:clamp(28px,2.4vw,52px);padding:0 clamp(20px,2vw,40px)}
+.tup-menu a{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif!important;font-weight:800!important;font-variation-settings:"opsz" 11;font-size:clamp(20px,1.56vw,30px)!important;text-transform:uppercase;letter-spacing:.06em!important;color:#0b1b33!important;position:relative;padding-block:6px;line-height:1.2}
+.tup-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#bf0a30;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.tup-menu a:hover::after,.tup-menu a.text-primary::after{transform:scaleX(1)}
+.tup-red{flex:1;background:#bf0a30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,2vw,40px);font:700 clamp(17px,1.15vw,22px) "Libre Franklin","Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
+.tup-join:hover{background:#002868;color:#fff!important}
+.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
+#mobileMenuBtn{color:#fff!important;top:16px!important}
+@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
+@media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
+@media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
+</style>
+        <script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Permitless Carry in Texas: What the Law Actually Allows", "description": "A plain-English guide to Texas permitless carry: who can carry without a license, where guns are banned, and why a License to Carry still helps.", "url": "https://texasunitedpatriots.org/articles/permitless-carry-texas-what-the-law-allows.html", "mainEntityOfPage": "https://texasunitedpatriots.org/articles/permitless-carry-texas-what-the-law-allows.html", "image": ["https://texasunitedpatriots.org/come-and-take-it-flag-gonzales_og.jpg"], "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Texas United Patriots", "url": "https://texasunitedpatriots.org/", "logo": {"@type": "ImageObject", "url": "https://texasunitedpatriots.org/texas_flag_hero.png"}}, "publisher": {"@type": "Organization", "name": "Texas United Patriots", "url": "https://texasunitedpatriots.org/", "logo": {"@type": "ImageObject", "url": "https://texasunitedpatriots.org/texas_flag_hero.png"}}, "articleSection": "Second Amendment", "inLanguage": "en-US", "isAccessibleForFree": true}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Texas United Patriots", "item": "https://texasunitedpatriots.org/"}, {"@type": "ListItem", "position": 2, "name": "Texas News", "item": "https://texasunitedpatriots.org/news.html"}, {"@type": "ListItem", "position": 3, "name": "Permitless Carry in Texas: What the Law Actually Allows", "item": "https://texasunitedpatriots.org/articles/permitless-carry-texas-what-the-law-allows.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you need a license to carry a handgun in Texas?", "acceptedAnswer": {"@type": "Answer", "text": "No, if you are 21 or older. Since September 1, 2021, under House Bill 1927, the Firearm Carry Act, Texans 21 and up who can legally own a gun may carry a handgun in public, open or concealed, without a license. Adults 18 to 20 need a License to Carry. A handgun carried in plain view must be in a holster."}}, {"@type": "Question", "name": "Can you carry a handgun into a Texas bar?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Penal Code Section 46.03 bans carrying a handgun into any business that gets more than half its income from on-site alcohol sales, often called a 51 percent bar. The ban applies to licensed and unlicensed carriers alike, and these businesses must post a sign saying so."}}, {"@type": "Question", "name": "Is getting a Texas License to Carry still worth it?", "acceptedAnswer": {"@type": "Answer", "text": "Many people think so. A License to Carry lets you carry in other states that honor it, works as an alternative to a NICS background check at gun stores, and gives stronger legal protection against vague no-gun signs on private property. It also lets holders carry concealed on most public university campuses, something unlicensed carriers cannot do."}}]}]</script>
+</head>
+<body class="bg-surface text-on-surface font-body">
+
+    <nav class="tup-bar fixed top-0 w-full z-50">
+        <a href="../index.html" class="tup-logo" aria-label="Texas United Patriots home"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff"/></svg><span class="tup-word">Texas United<br>Patriots</span></a>
+        <div class="tup-right">
+            <div class="tup-menu"><a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="../index.html#news">News</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="../national.html">National</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="../members.html">Members</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="../gear.html">Gear</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="../index.html">About</a></div>
+            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><a class="tup-join" href="../members.html">Join the Movement</a></div>
+        </div>
+    </nav>
+    <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden fixed top-3 right-4 text-primary p-2 z-[80]"><span class="hamburger"><span></span><span></span><span></span></span></button>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
+        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
+        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
+            <a href="../index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED PATRIOTS</a>
+        </div>
+        <nav class="flex-1 flex flex-col px-6 pt-6">
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="../issues.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">01</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Issues</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="../about.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">02</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">About</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="../index.html#news">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">03</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">News</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="../national.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">04</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">National</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="../members.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">05</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Members</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="../gear.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">06</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Gear</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+        </nav>
+        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+<p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
+        </div>
+    </div>
+
+
+    <header class="relative pt-24">
+        <img alt="The Come and Take It flag flying at Gonzales, Texas" class="w-full h-[50vh] object-cover" src="../come-and-take-it-flag-gonzales.webp"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+    </header>
+
+    <article class="container mx-auto px-6 md:px-12 -mt-24 md:-mt-32 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-8">
+
+                <!-- Article (Left Column) -->
+                <div class="lg:w-2/3">
+                    <div class="bg-white shadow-2xl p-6 sm:p-8 md:p-16">
+                        <span class="inline-block bg-primary text-on-primary font-headline font-bold text-base tracking-[0.08em] uppercase px-3 py-1 mb-6">Second Amendment</span>
+                        <h1 class="font-headline font-black text-4xl md:text-5xl lg:text-6xl text-on-surface leading-[0.9] tracking-tight uppercase mb-6">Permitless Carry in Texas: What the Law Actually Allows</h1>
+                        <div class="flex items-center gap-4 mb-10 border-b border-slate-200 pb-8">
+                            <span class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant">5 min read</span>
+                            <span class="text-slate-300">|</span>
+                            <span class="font-headline font-bold text-lg uppercase tracking-wider text-primary">Texas United Patriots Staff</span>
+                        </div>
+                        <div class="mt-8 pb-6 border-b border-slate-200"><div class="share-bar" data-share-bar>
+    <span class="share-label">Spread the Word</span>
+    <div class="share-icons">
+        <button class="share-btn" data-share="facebook" aria-label="Share on Facebook" title="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></button>
+        <button class="share-btn" data-share="x" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+        <button class="share-btn" data-share="truth" aria-label="Share on Truth Social" title="Share on Truth Social"><svg viewBox="0 0 24 24"><path d="M3 3h18v4h-7v14h-4V7H3V3z"/></svg></button>
+        <button class="share-btn" data-share="email" aria-label="Share via Email" title="Share via Email"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></button>
+        <button class="share-btn" data-share="copy" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+    </div>
+</div></div>
+
+
+                        <div class="prose prose-lg max-w-none">
+                            <p class="font-body text-xl leading-relaxed text-on-surface mb-6 italic">Permitless carry in Texas lets most adults carry a handgun without first asking the state for a license, but that freedom still comes with real limits on age, places, and conduct.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">Who Can Carry a Handgun Without a License</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">Texas Penal Code Section 46.02 is the law that controls carrying, and it changed on September 1, 2021, when House Bill 1927, the Firearm Carry Act, took effect. Under current law, you do not need a license to carry a handgun in Texas if you are at least 21 and can legally own a gun. Adults 18 to 20 cannot carry without a license, but they can apply for a License to Carry: a federal court struck down the under-21 limit on licenses in 2022, and Texas did not appeal. You lose that right, license or not, with a conviction in the last five years for things like assault causing injury, deadly conduct, or making a terroristic threat, or if state or federal law already bars you from owning a gun.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">Open Carry, Concealed Carry, and the Holster Rule</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">Texas permitless carry covers both styles, open and concealed. You can carry under a shirt, in a bag, or plainly on your hip. The one hard rule is the holster. A handgun carried in plain view in public must sit in a holster. Tuck a pistol in your waistband with no holster and let it show, and that alone is a crime, even though you are otherwise allowed to carry. This same holster rule applies to License to Carry holders too. Holstered carry is simply the standard in Texas now.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">Places Where Carrying Is Still Against the Law</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">Penal Code Section 46.03 bans guns for everyone, licensed or not, at polling places on election day, racetracks, correctional facilities, and amusement parks, no exceptions. Schools and courthouses are banned too, unless the school or the court gives written permission otherwise. Hospitals, nursing homes, and mental hospitals ban carry by default, though the facility can authorize it in writing. The secured side of an airport past the checkpoint is off-limits too. Carry is also banned at so-called 51 percent bars, any business that gets more than half its money from on-site alcohol sales. Open meetings of city councils, school boards, and other government bodies ban guns only when the entity posts the notice state law requires.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">Private Property and the Three Kinds of Signs</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">Private property owners set their own rules on top of state law, and Texas gives them three signs to do it. A 30.05 sign can bar any gun, concealed or open, licensed or not. A 30.06 sign bars only concealed carry by License to Carry holders. A 30.07 sign bars only open carry by License to Carry holders. Here is the part that matters: an unlicensed carrier can be turned away by almost any clear no-guns notice, spoken or posted, under 30.05. A License to Carry holder is only bound by the exact 30.06 or 30.07 wording, posted in English and Spanish in the right size and color. A vague sign does not stop a license holder the way it stops someone carrying without one.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">Why a License to Carry Still Matters</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">If permitless carry is legal, why bother getting a License to Carry? For adults 18 to 20, it is the only way to carry. For everyone else, reciprocity is the biggest reason. Texas has agreements with other states that honor a Texas LTC, letting you carry there too, something permitless carry at home does not give you. A valid LTC also works as a state-issued alternative to the federal NICS background check when buying a gun from a licensed dealer. License holders get stronger protection against vague no-gun signs, and they are the only ones allowed to carry concealed on most public university campuses under the state&#x27;s campus carry law. An LTC also counts as valid photo ID, including for voting.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">How Carrying In Your Vehicle Works</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">Vehicle carry runs on its own, older rule that the 2021 law did not change. Any adult who can legally own a gun may carry a handgun concealed inside a car or truck they own or control, no license needed. Age 21 matters again only if the gun sits in plain view inside the vehicle. Then the carrier must be 21 or older, or hold a License to Carry, with the gun in a holster. Step out of the vehicle, and the regular carrying rules apply again. People already barred from owning guns do not get this exception, in a vehicle or anywhere else.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">What Disqualifies Someone From Carrying</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">Several things take away the right to carry, licensed or not. A felony conviction bars gun possession under state and federal law, usually for life. A conviction in the last five years for certain misdemeanors, such as assault causing injury, deadly conduct, or making a terroristic threat, blocks carry too. The bar for a License to Carry is higher: any Class A or B misdemeanor conviction in the last five years disqualifies an applicant. An active protective order does the same, as does a court finding that someone is a danger due to mental illness, or a commitment to a mental hospital. Carrying while intoxicated is its own separate crime. A license does not fix any of this: the state will not issue one to someone the law has disqualified.</p>
+                            <h2 class="font-headline font-black text-2xl uppercase tracking-tight mt-12 mb-4">The Law Could Change Again Soon</h2>
+                            <p class="font-body text-xl leading-relaxed text-on-surface-variant mb-6">None of this is fixed forever. Texas lawmakers rewrite gun law every two years, and the 90th Legislature convenes January 12, 2027. Bills are already filed for that session, including House Bill 218, which would create a court-ordered extreme risk process letting a judge temporarily take someone&#x27;s guns, and House Bill 613, which would require background checks on private gun sales. Neither bill has passed as this is written. The rules in this article reflect the law as it stands today, and Texans who value the right to carry should watch the next session closely, since none of it is guaranteed to stay the same. This article is general information, not legal advice; for your own situation, talk to a licensed Texas attorney.</p>
+                            <section data-quick-answers class="mt-12 border-t-4 border-primary pt-8"><h2 class="font-headline font-black text-2xl uppercase tracking-tight mb-6">Quick Answers</h2><h3 class="font-headline font-bold text-xl uppercase tracking-tight mt-6 mb-2">Do you need a license to carry a handgun in Texas?</h3><p class="font-body text-xl leading-relaxed text-on-surface-variant mb-4">No, if you are 21 or older. Since September 1, 2021, under House Bill 1927, the Firearm Carry Act, Texans 21 and up who can legally own a gun may carry a handgun in public, open or concealed, without a license. Adults 18 to 20 need a License to Carry. A handgun carried in plain view must be in a holster.</p><h3 class="font-headline font-bold text-xl uppercase tracking-tight mt-6 mb-2">Can you carry a handgun into a Texas bar?</h3><p class="font-body text-xl leading-relaxed text-on-surface-variant mb-4">Usually not. Penal Code Section 46.03 bans carrying a handgun into any business that gets more than half its income from on-site alcohol sales, often called a 51 percent bar. The ban applies to licensed and unlicensed carriers alike, and these businesses must post a sign saying so.</p><h3 class="font-headline font-bold text-xl uppercase tracking-tight mt-6 mb-2">Is getting a Texas License to Carry still worth it?</h3><p class="font-body text-xl leading-relaxed text-on-surface-variant mb-4">Many people think so. A License to Carry lets you carry in other states that honor it, works as an alternative to a NICS background check at gun stores, and gives stronger legal protection against vague no-gun signs on private property. It also lets holders carry concealed on most public university campuses, something unlicensed carriers cannot do.</p></section>
+                            <p class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant/70 mt-10">Sources: <a class="text-primary underline" href="https://statutes.capitol.texas.gov/Docs/PE/htm/PE.46.htm" rel="noopener" target="_blank">Texas Penal Code Chapter 46, Weapons (statutes.capitol.texas.gov)</a> · <a class="text-primary underline" href="https://statutes.capitol.texas.gov/Docs/PE/htm/PE.30.htm" rel="noopener" target="_blank">Texas Penal Code Chapter 30, Trespass (statutes.capitol.texas.gov)</a> · <a class="text-primary underline" href="https://tcss.legis.texas.gov/resources/PE/htm/PE.46.htm" rel="noopener" target="_blank">Texas Penal Code Section 46.02, full text mirror (tcss.legis.texas.gov)</a> · <a class="text-primary underline" href="https://codes.findlaw.com/tx/penal-code/penal-sect-46-03/" rel="noopener" target="_blank">Texas Penal Code Section 46.03, full text (codes.findlaw.com)</a> · <a class="text-primary underline" href="https://codes.findlaw.com/tx/penal-code/penal-sect-46-02/" rel="noopener" target="_blank">Texas Penal Code Section 46.02, full text (codes.findlaw.com)</a> · <a class="text-primary underline" href="https://capitol.texas.gov/tlodocs/87R/billtext/html/HB01927F.HTM" rel="noopener" target="_blank">House Bill 1927, 87th Legislature, Firearm Carry Act of 2021, enrolled bill text (capitol.texas.gov)</a> · <a class="text-primary underline" href="https://www.dps.texas.gov/firearm-carry-act" rel="noopener" target="_blank">Texas DPS, Firearm Carry Act page</a> · <a class="text-primary underline" href="https://www.dps.texas.gov/section/handgun-licensing/ltc-benefits" rel="noopener" target="_blank">Texas DPS, License to Carry Benefits</a> · <a class="text-primary underline" href="https://www.dps.texas.gov/section/handgun-licensing/faq/eligibility-questions" rel="noopener" target="_blank">Texas DPS, Handgun Licensing Eligibility FAQs</a> · <a class="text-primary underline" href="https://www.dps.texas.gov/section/handgun-licensing/state-reciprocity-information" rel="noopener" target="_blank">Texas DPS, State Reciprocity Information</a> · <a class="text-primary underline" href="https://guides.sll.texas.gov/gun-laws/businesses-private-property" rel="noopener" target="_blank">Texas State Law Library, Guns on Business and Private Property (30.05/30.06/30.07)</a> · <a class="text-primary underline" href="https://sll.texas.gov/faqs/carry-gun-in-car/" rel="noopener" target="_blank">Texas State Law Library, Carrying a Gun in Your Car FAQ</a> · <a class="text-primary underline" href="https://capitol.texas.gov/tlodocs/90R/billtext/html/HB00218I.htm" rel="noopener" target="_blank">House Bill 218, 90th Legislature, as filed (capitol.texas.gov)</a> · <a class="text-primary underline" href="https://capitol.texas.gov/tlodocs/90R/billtext/html/HB00613I.htm" rel="noopener" target="_blank">House Bill 613, 90th Legislature, as filed (capitol.texas.gov)</a> · <a class="text-primary underline" href="https://tlc.texas.gov/docs/legref/Dates-of-Interest.pdf" rel="noopener" target="_blank">Texas Legislative Council, Dates of Interest (90th Legislature convening date)</a> · <a class="text-primary underline" href="https://www.texastribune.org/2022/08/25/federal-court-texas-21-handguns/" rel="noopener" target="_blank">Texas Tribune - Federal court: Texas can&#x27;t bar 18-to-20-year-olds from carrying handguns (2022)</a></p>
+</div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Full-Width Bottom CTA -->
+            <div class="bg-primary text-on-primary p-10 md:p-14 mt-0 text-center">
+                <h3 class="font-headline font-black text-3xl uppercase tracking-tight mb-4">Stand With Texas</h3>
+                <p class="font-body text-white/80 text-lg mb-8 max-w-xl mx-auto">Join Texas United Patriots and get the stories that matter to Texas, every week. It takes one minute.</p>
+</div>
+
+            <div class="text-center mt-12 mb-20">
+                <a href="../index.html#news" class="font-headline font-bold text-lg uppercase tracking-wider text-primary hover:text-primary-container transition-colors">&larr; Back to All News</a>
+            </div>
+        </div>
+                        <div class="mt-16 pt-10 border-t border-slate-200">
+                            <div class="share-bar" data-share-bar>
+    <span class="share-label">Share This Story</span>
+    <div class="share-icons">
+        <button class="share-btn" data-share="facebook" aria-label="Share on Facebook" title="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></button>
+        <button class="share-btn" data-share="x" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+        <button class="share-btn" data-share="truth" aria-label="Share on Truth Social" title="Share on Truth Social"><svg viewBox="0 0 24 24"><path d="M3 3h18v4h-7v14h-4V7H3V3z"/></svg></button>
+        <button class="share-btn" data-share="email" aria-label="Share via Email" title="Share via Email"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></button>
+        <button class="share-btn" data-share="copy" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+    </div>
+</div>
+                        </div>
+
+    </article>
+
+    <footer class="bg-white border-t border-slate-200 pt-12 pb-8 px-12">
+        <div class="container mx-auto text-center">
+            <div class="text-xl font-black text-on-surface tracking-tighter font-headline mb-4 uppercase">TEXAS UNITED PATRIOTS</div>
+            <p class="font-headline font-bold text-base uppercase tracking-wider text-on-surface-variant leading-relaxed max-w-2xl mx-auto">
+                <a href="/members-admin.html" aria-label="Copyright" style="color:inherit;text-decoration:none">&copy;</a> 2026 TEXAS UNITED PATRIOTS. PAID FOR BY TEXAS UNITED PATRIOTS. NOT AUTHORIZED BY ANY CANDIDATE OR CANDIDATE'S COMMITTEE.
+            </p>
+            <div class="flex justify-center gap-8 mt-10 font-headline font-bold text-lg uppercase tracking-wider text-slate-600">
+                <a class="hover:text-primary transition-colors" href="../privacy.html">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="../terms.html">Terms of Service</a>
+                <a class="hover:text-primary transition-colors" href="../contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            if (!btn || !menu) return;
+            function open() {
+                menu.classList.add('open');
+                btn.setAttribute('aria-expanded', 'true');
+                btn.setAttribute('aria-label', 'Close menu');
+                document.body.style.overflow = 'hidden';
+            }
+            function close() {
+                menu.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.setAttribute('aria-label', 'Open menu');
+                document.body.style.overflow = '';
+            }
+            let lastToggle = 0;
+            btn.addEventListener('click', function () {
+                const now = Date.now();
+                if (now - lastToggle < 400) return;
+                lastToggle = now;
+                if (btn.getAttribute('aria-expanded') === 'true') close(); else open();
+            });
+            menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.style.transition = 'none'; close(); }); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') close(); });
+        })();
+    </script>
+
+<script>
+        // Social share bar
+        (function () {
+            const bars = document.querySelectorAll('[data-share-bar]');
+            if (!bars.length) return;
+            const pageUrl = window.location.href;
+            const pageTitle = document.title;
+            bars.forEach(function (bar) {
+                bar.querySelectorAll('.share-btn').forEach(function (btn) {
+                    const type = btn.getAttribute('data-share');
+                    const u = encodeURIComponent(pageUrl);
+                    const t = encodeURIComponent(pageTitle);
+                    btn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        let url = '';
+                        if (type === 'facebook') url = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+                        else if (type === 'x') url = 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t;
+                        else if (type === 'truth') url = 'https://truthsocial.com/share?url=' + u + '&text=' + t;
+                        else if (type === 'telegram') url = 'https://t.me/share/url?url=' + u + '&text=' + t;
+                        else if (type === 'whatsapp') url = 'https://api.whatsapp.com/send?text=' + t + '%20' + u;
+                        else if (type === 'email') url = 'mailto:?subject=' + t + '&body=' + t + '%0A%0A' + u;
+                        else if (type === 'copy') {
+                            navigator.clipboard.writeText(pageUrl).then(function () {
+                                btn.classList.add('copied');
+                                const original = btn.getAttribute('title');
+                                btn.setAttribute('title', 'Link copied!');
+                                setTimeout(function () {
+                                    btn.classList.remove('copied');
+                                    btn.setAttribute('title', original);
+                                }, 1800);
+                            });
+                            return;
+                        }
+                        if (url) window.open(url, '_blank', 'noopener,width=600,height=540');
+                    });
+                });
+            });
+        })();
+
+</script>
+<script src="/wall.js" defer></script>
+</body>
+</html>
