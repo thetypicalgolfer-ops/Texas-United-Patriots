@@ -42,6 +42,17 @@
   var APPLE_CLIENT_ID = "";    // ← needs the $99/yr Apple Developer Program, e.g. "org.texasunitedpatriots.web"
   var APPLE_REDIRECT_URI = "https://texasunitedpatriots.org/";
 
+  /* ── THE PAID WALL, STEP 1 (Bart, 2026-11-29: "we want to start charging people to read articles by
+     signing them up just like the Wall Street Journal"). The membership is the Stripe Payment Link Brenda
+     forwarded: Texas United Patriots Monthly Membership, 30 days free, then $2.99/month. The reader gives her
+     name + email (still saved to the Sheet and /api/readers), goes to Stripe with her email filled in, and
+     Stripe sends her back to /member-welcome.html, which marks this browser a member.
+     STILL A SOFT WALL: the text is in the page, and the member mark is not checked against Stripe. The hard
+     lock (article text served only to verified members) needs a Stripe secret key in the Vercel project. */
+  var STRIPE_LINK = "https://buy.stripe.com/aFa9AU0iCcB9eZt5kv4Rq00";
+  var MEMBER_KEY = "tup_member_v1";
+  var MEMBER_COOKIE = "tup_member";
+  var PENDING_KEY = "tup_member_pending";
   var TEASER_BLOCKS = 2;
   var STORAGE_KEY = "tup_reader_v1";
   var COOKIE_KEY = "tup_reader";
@@ -95,10 +106,12 @@
   var prose = document.querySelector(".prose");
   if (!prose) return;
 
-  if (!PREVIEW) {
-    var saved = readReader();
-    if (saved) return;   // registered before, on either store — never ask twice
+  // Members read everything. (A free registration no longer unlocks: the wall now sells the membership.)
+  function isMember() {
+    try { if (localStorage.getItem(MEMBER_KEY)) return true; } catch (e) {}
+    return new RegExp("(?:^|; )" + MEMBER_COOKIE + "=1").test(document.cookie);
   }
+  if (!PREVIEW && isMember()) return;
 
   /* ── Split the body into teaser and gated remainder ──────────────────────────────── */
 
@@ -204,21 +217,22 @@
   ovl.setAttribute("aria-labelledby", "tup-title");
   ovl.innerHTML = [
     '<div class="tup-inner">',
-    '  <p class="tup-h" id="tup-title">This story is <b>free to read</b>.</p>',
+    '  <p class="tup-h" id="tup-title"><b>Subscribe</b> to keep reading.</p>',
     '  <div class="tup-rule"></div>',
-    '  <p class="tup-sub">Register to continue.</p>',
+    '  <p class="tup-sub">Texas United Patriots membership. Your first 30 days are free, then $2.99 a month.</p>',
     '  <form id="tup-form" novalidate>',
     '    <div class="tup-field"><label for="tup-name">First name</label>',
     '      <input id="tup-name" name="name" type="text" autocomplete="given-name" required /></div>',
     '    <div class="tup-field"><label for="tup-email">Email address</label>',
     '      <input id="tup-email" name="email" type="email" autocomplete="email" inputmode="email" required /></div>',
-    '    <button class="tup-btn" type="submit" id="tup-submit">Continue</button>',
+    '    <button class="tup-btn" type="submit" id="tup-submit">Start my free month</button>',
     '    <div class="tup-err" id="tup-err" role="alert"></div>',
     '  </form>',
     // The "or" divider renders ONLY when a provider button will follow it. Shipped without
     // this guard once: with no client ids set the sheet showed an "or" leading to blank
     // space — a control implying a choice that does not exist.
     (HAS_PROVIDERS ? '  <div class="tup-or">or</div>' : ''),
+    '  <p class="tup-fine">Renews at $2.99 a month after your free month until you cancel. Already a member? <a href="/member-welcome.html?restore=1">Restore access</a>.</p>',
     '  <p class="tup-fine">By continuing, you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>. We use your name and email to send you our updates. We do not sell your personal information.</p>',
     '  <div id="tup-providers"></div>',
     '</div>',
@@ -317,7 +331,12 @@
 
   function finish(name, email, source, onFail) {
     return register(name, email, source)
-      .then(function () { unlock(name, email); })
+      .then(function () {
+        if (PREVIEW) { unlock(name, email); return; }
+        writeReader(name, email);
+        try { localStorage.setItem(PENDING_KEY, JSON.stringify({ path: location.pathname, at: Date.now() })); } catch (e) {}
+        location.href = STRIPE_LINK + "?prefilled_email=" + encodeURIComponent(email);
+      })
       .catch(function () { onFail(); });
   }
 
@@ -329,12 +348,12 @@
     if (!name) { err.textContent = "Please enter your first name."; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Please enter a valid email address."; return; }
     submit.disabled = true;
-    submit.textContent = "Registering…";
+    submit.textContent = "One moment…";
     finish(name, email, "form", function () {
       // Honest failure: say so and do NOT unlock. An unlock we didn't capture an email
       // from is a reader lost for nothing, which is the whole point of the wall.
       submit.disabled = false;
-      submit.textContent = "Continue";
+      submit.textContent = "Start my free month";
       err.textContent = "That didn't go through. Please check your connection and try again.";
     });
   });
