@@ -94,6 +94,11 @@
   var PREVIEW = /[?&]wall=preview\b/.test(location.search);
   var HAS_PROVIDERS = !!(GOOGLE_CLIENT_ID || APPLE_CLIENT_ID) || PREVIEW;
 
+  // OFF (Bart, 2026-11-29: "Just immediately open all articles and let them read"): every article is open to
+  // everyone. The subscribe wall stays in this file; set WALL_ON = true to bring it back. ?wall=preview still shows it.
+  var WALL_ON = false;
+  if (!WALL_ON && !PREVIEW) return;
+
   if (!SHEET_ENDPOINT && !PREVIEW) {
     console.warn("[wall] OFF — no SHEET_ENDPOINT. Add ?wall=preview to look at it.");
     return;
