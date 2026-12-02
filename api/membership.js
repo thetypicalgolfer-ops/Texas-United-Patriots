@@ -42,6 +42,16 @@ async function stripe(path) {
   if (!r.ok) { const e = new Error(j?.error?.message || `Stripe ${r.status}`); e.status = r.status; throw e; }
   return j;
 }
+// Is the key itself working? (2026-12-02: Stripe expired the first key when a new one was made, and every check
+// failed while the wall stayed up.) Checked at most every 10 minutes per server instance; a dead key opens the
+// stories (the wall treats an error as open) instead of trapping a reader who just paid.
+let keyCheck = { at: 0, ok: true };
+async function keyWorks() {
+  if (Date.now() - keyCheck.at < 10 * 60 * 1000) return keyCheck.ok;
+  try { await stripe("customers?limit=1"); keyCheck = { at: Date.now(), ok: true }; }
+  catch (e) { keyCheck = { at: Date.now(), ok: !(e.status === 401 || e.status === 403) }; if (!keyCheck.ok) console.error("tup membership: Stripe key rejected:", e.message); }
+  return keyCheck.ok;
+}
 async function customerIsMember(customer) {
   const subs = await stripe(`subscriptions?customer=${encodeURIComponent(customer)}&status=all&limit=20`);
   return (subs.data || []).some((s) => LIVE.has(s.status));
@@ -53,7 +63,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const p = readPass(req);
-      if (!p) return res.json({ ok: true, member: false });
+      if (!p) return (await keyWorks()) ? res.json({ ok: true, member: false }) : res.status(503).json({ ok: false, member: false, error: "Membership check unavailable." });
       if (Date.now() - (p.v || 0) < RECHECK_MS) return res.json({ ok: true, member: true });
       if (await customerIsMember(p.c)) { setPass(res, p.c); return res.json({ ok: true, member: true }); }
       clearPass(res);
