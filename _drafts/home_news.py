@@ -19,19 +19,19 @@ out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
                     <div class="lg:col-span-8 lg:pr-10">
                     <a href="./articles/{lead["slug"]}.html" class="group block">
                         <div class="overflow-hidden"><img alt="{lead["alt"]}" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./{lead["img"]}"/></div>
-                        <span class="block font-headline font-bold text-xl uppercase tracking-[0.08em] text-primary mt-5">{lead["label"]}</span>
-                        <h3 class="mt-2 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-4xl sm:text-5xl lg:text-6xl leading-[1.04] tracking-tight">{lead["title"]}</h3>
-                        <p class="mt-4 font-body text-xl md:text-2xl leading-relaxed text-on-surface-variant max-w-3xl">{lead["dek"]}</p>
-                        <p class="mt-4 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{when(lead)}</p>
+                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary mt-5">{lead["label"]}</span>
+                        <h3 class="mt-2 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[30px] leading-[1.1] sm:text-5xl lg:text-6xl sm:leading-[1.04] tracking-tight">{lead["title"]}</h3>
+                        <p class="mt-3 font-body text-[17px] md:text-xl lg:text-2xl leading-relaxed text-on-surface-variant max-w-3xl">{lead["dek"]}</p>
+                        <p class="mt-4 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{when(lead)}</p>
                     </a>{ad}
                     </div>
                     <div class="lg:col-span-4 lg:pl-10 lg:border-l border-slate-300 divide-y divide-slate-200 border-t lg:border-t-0 pt-6 lg:pt-0">
-''' + "".join(f'''                        <a href="./articles/{a["slug"]}.html" class="group grid grid-cols-[1fr_128px] lg:grid-cols-1 gap-4 py-6 first:pt-0 lg:first:pt-0">
+''' + "".join(f'''                        <a href="./articles/{a["slug"]}.html" class="group grid grid-cols-[1fr_104px] lg:grid-cols-1 gap-4 py-5 first:pt-0 lg:first:pt-0">
                             <div class="min-w-0 lg:order-2">
-                                <span class="block font-headline font-bold text-xl uppercase tracking-[0.08em] text-primary">{a["label"]}</span>
-                                <h3 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-2xl lg:text-3xl leading-tight">{a["title"]}</h3>
+                                <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">{a["label"]}</span>
+                                <h3 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-3xl lg:leading-tight">{a["title"]}</h3>
                                 <p class="hidden lg:block mt-2 font-body text-xl leading-relaxed text-on-surface-variant">{a["dek"]}</p>
-                                <p class="mt-2 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{when(a)}</p>
+                                <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{when(a)}</p>
                             </div>
                             <div class="overflow-hidden lg:order-1"><img alt="{a["alt"]}" loading="lazy" class="w-full aspect-square lg:aspect-[16/9] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./{a["img"]}"/></div>
                         </a>
@@ -40,23 +40,23 @@ out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
 
                 <div class="mt-10 border-t-2 border-on-surface pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200">
 ''' + "".join(f'''                    <a href="./articles/{a["slug"]}.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
-                        <span class="block font-headline font-bold text-xl uppercase tracking-[0.08em] text-primary">{a["label"]}</span>
-                        <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-2xl leading-snug">{a["title"]}</h4>
-                        <p class="mt-2 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{when(a)}</p>
+                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">{a["label"]}</span>
+                        <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">{a["title"]}</h4>
+                        <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{when(a)}</p>
                     </a>
 ''' for a in row) + '''                </div>
 
                 <div class="mt-12">
                     <div class="flex items-baseline justify-between border-b-2 border-on-surface pb-2">
                         <h3 class="font-headline font-black text-xl uppercase tracking-[0.08em]">Latest</h3>
-                        <a href="./news.html" class="font-headline font-bold text-lg uppercase tracking-wide text-primary hover:underline">See all &rarr;</a>
+                        <a href="./news.html" class="font-headline font-bold text-[13px] lg:text-base uppercase tracking-[0.1em] text-primary hover:underline">See all &rarr;</a>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 divide-y divide-slate-200 lg:divide-y-0">
-''' + "".join(f'''                    <a href="./articles/{a["slug"]}.html" class="group grid grid-cols-[1fr_128px] gap-5 py-6">
+''' + "".join(f'''                    <a href="./articles/{a["slug"]}.html" class="group grid grid-cols-[1fr_104px] gap-4 py-5">
                         <div class="min-w-0">
-                            <span class="block font-headline font-bold text-xl uppercase tracking-[0.08em] text-primary">{a["label"]}</span>
-                            <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-2xl leading-snug">{a["title"]}</h4>
-                            <p class="mt-2 font-headline font-bold text-lg uppercase tracking-wide text-on-surface-variant">{when(a)}</p>
+                            <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">{a["label"]}</span>
+                            <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">{a["title"]}</h4>
+                            <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{when(a)}</p>
                         </div>
                         <div class="overflow-hidden"><img alt="{a["alt"]}" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./{a["img"]}"/></div>
                     </a>

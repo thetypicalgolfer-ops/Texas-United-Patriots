@@ -63,13 +63,13 @@ def mast(depth, kicker, name, cur=""):
 def meta(a, rd=True): return f'{E(a["read"])} min read' if a.get("read") else "Texas United Patriots"
 def link(a, d): return f'{P(d)}articles/{a["slug"]}.html'
 def img(a, d, cls): return f'<img alt="{E(a["alt"])}" loading="lazy" class="{cls} object-cover group-hover:scale-[1.03] transition-transform duration-500" src="{P(d)}{a["img"]}"/>'
-def label(a, d): return f'<a href="{P(d)}news/{a["sec"][0]}.html" class="relative z-10 font-headline font-bold text-lg uppercase tracking-[0.08em] text-primary hover:underline">{E(a["sec"][1])}</a>'
+def label(a, d): return f'<a href="{P(d)}news/{a["sec"][0]}.html" class="relative z-10 font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary hover:underline">{E(a["sec"][1])}</a>'
 def row(a, d):  # list row for archive and section pages
-    return f'''                <article class="group relative grid grid-cols-[1fr_96px] md:grid-cols-[1fr_220px] gap-5 md:gap-8 py-7">
+    return f'''                <article class="group relative grid grid-cols-[1fr_104px] md:grid-cols-[1fr_220px] gap-4 md:gap-8 py-5 md:py-7">
                     <div class="min-w-0">{label(a, d)}
-                        <h2 class="mt-1 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-2xl md:text-3xl leading-tight"><a href="{link(a, d)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h2>
+                        <h2 class="mt-1 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] md:text-3xl md:leading-tight"><a href="{link(a, d)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h2>
                         <p class="hidden md:block mt-2 font-body text-xl leading-relaxed text-on-surface-variant">{E(a["dek"])}</p>
-                        <p class="mt-2 font-headline font-bold text-base uppercase tracking-wide text-on-surface-variant">{meta(a)}</p></div>
+                        <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a)}</p></div>
                     <div class="overflow-hidden">{img(a, d, "w-full aspect-square md:aspect-[4/3]")}</div>
                 </article>'''
 def pager(base, n, pages, d):
@@ -86,7 +86,7 @@ def listing(items, base, name, kicker, desc, cur):
     pages = max(1, math.ceil(len(items) / PER)); files = []
     for n in range(1, pages + 1):
         chunk = items[(n - 1) * PER: n * PER]; path = f"news/{base}.html" if n == 1 else f"news/{base}-{n}.html"
-        body = mast(1, kicker, name, cur) + f'''            <p class="mt-6 font-headline font-bold text-lg uppercase tracking-[0.12em] text-on-surface-variant">{f"Page {n} of {pages}" if pages > 1 else "Newest first"}</p>
+        body = mast(1, kicker, name, cur) + f'''            <p class="mt-6 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.12em] text-on-surface-variant/80">{f"Page {n} of {pages}" if pages > 1 else "Newest first"}</p>
             <div class="divide-y divide-slate-200 border-t border-slate-200 mt-3">
 {chr(10).join(row(a, 1) for a in chunk)}
             </div>
@@ -109,38 +109,38 @@ SKIP = {"the-2028-race-starts-today", "every-vote-counts-become-a-poll-watcher",
 F = [a for a in A if a["slug"] not in SKIP]
 lead, sec2, tops = F[0], F[1:3], F[3:8]
 used = {a["slug"] for a in F[:8]}
-def headline(a, d, size="text-xl"):
-    return f'<article class="group relative py-4">{label(a, d)}<h3 class="mt-1 font-body font-bold {size} leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, d)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-bold text-base uppercase tracking-wide text-on-surface-variant">{meta(a, False)}</p></article>'
+def headline(a, d, size="text-[18px] lg:text-xl"):
+    return f'<article class="group relative py-4">{label(a, d)}<h3 class="mt-1 font-body font-bold {size} leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, d)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a, False)}</p></article>'
 front = mast(0, "★ &nbsp;The Lone Star State's&nbsp; ★", "Texas News") + f'''            <section class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
                 <div class="lg:col-span-6 lg:pr-8 lg:border-r border-slate-300"><article class="group relative">
                     <div class="overflow-hidden">{img(lead, 0, "w-full aspect-[16/10]")}</div>
                     <div class="mt-4">{label(lead, 0)}</div>
-                    <h2 class="mt-1 font-body font-bold text-3xl md:text-5xl leading-[1.05] tracking-tight text-on-surface group-hover:text-primary"><a href="{link(lead, 0)}" class="after:absolute after:inset-0">{E(lead["title"])}</a></h2>
-                    <p class="mt-3 font-body text-xl md:text-2xl leading-relaxed text-on-surface-variant">{E(lead["dek"])}</p>
-                    <p class="mt-3 font-headline font-bold text-base uppercase tracking-wide text-on-surface-variant">{meta(lead)}</p>
+                    <h2 class="mt-1 font-body font-bold text-[30px] leading-[1.1] md:text-5xl md:leading-[1.05] tracking-tight text-on-surface group-hover:text-primary"><a href="{link(lead, 0)}" class="after:absolute after:inset-0">{E(lead["title"])}</a></h2>
+                    <p class="mt-3 font-body text-[17px] md:text-xl lg:text-2xl leading-relaxed text-on-surface-variant">{E(lead["dek"])}</p>
+                    <p class="mt-3 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(lead)}</p>
                 </article>
                 <aside class="hidden lg:flex mt-8 items-center gap-6 bg-[#002868] text-white px-8 py-7 border-b-4 border-[#BF0A30]" aria-label="Join Texas United Patriots"><svg class="w-12 h-12 shrink-0 fill-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.9l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg><div class="min-w-0"><span class="block font-headline font-bold text-base uppercase tracking-[0.12em] text-[#ffb3b3]">A Movement of the People</span><p class="mt-1 font-body font-bold text-2xl leading-tight">50,000+ Texans in all 254 counties. Are you in?</p><div class="mt-4 flex flex-wrap gap-3"><a href="./contact.html" class="relative z-10 inline-flex items-center bg-[#BF0A30] hover:bg-white hover:text-[#002868] transition-colors font-headline font-black uppercase tracking-wider px-6 h-11">Join the Movement &rarr;</a><a href="./members.html" class="relative z-10 inline-flex items-center border-2 border-white/70 hover:bg-white hover:text-[#002868] transition-colors font-headline font-bold uppercase tracking-wider px-5 h-11">Become a Member</a></div></div></aside></div>
                 <div class="lg:col-span-3 lg:px-8 lg:border-r border-slate-300 divide-y divide-slate-200 border-t lg:border-t-0 border-slate-300">
-{"".join(f'<article class="group relative py-5 first:pt-0"><div class="overflow-hidden">{img(a, 0, "w-full aspect-[16/10]")}</div><div class="mt-3">{label(a, 0)}</div><h3 class="mt-1 font-body font-bold text-2xl leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, 0)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-bold text-base uppercase tracking-wide text-on-surface-variant">{meta(a, False)}</p></article>' for a in sec2)}
+{"".join(f'<article class="group relative py-5 first:pt-0"><div class="overflow-hidden">{img(a, 0, "w-full aspect-[16/10]")}</div><div class="mt-3">{label(a, 0)}</div><h3 class="mt-1 font-body font-bold text-[19px] lg:text-2xl leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, 0)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a, False)}</p></article>' for a in sec2)}
                 </div>
                 <div class="lg:col-span-3 lg:pl-8 border-t lg:border-t-0 border-slate-300">
                     <h2 class="font-headline font-black text-xl uppercase tracking-[0.1em] border-b-2 border-on-surface pb-2">Top Stories</h2>
-                    <div class="divide-y divide-slate-200">{"".join(headline(a, 0, "text-xl") for a in tops)}</div>
+                    <div class="divide-y divide-slate-200">{"".join(headline(a, 0, "text-[18px] lg:text-xl") for a in tops)}</div>
                 </div>
             </section>
 '''
 def filler(s, name, n):
-    return f'<a href="./news/{s}.html" class="group block mt-4 bg-surface-container-low border border-slate-200 px-6 py-6 hover:border-primary"><span class="block font-headline font-bold text-base uppercase tracking-[0.12em] text-primary">{E(name)}</span><span class="mt-1 block font-body font-bold text-2xl leading-snug text-on-surface group-hover:text-primary">Every {E(name)} story in one place</span><span class="mt-2 block font-headline font-bold text-base uppercase tracking-wide text-on-surface-variant">Read them all &rarr;</span></a>'
+    return f'<a href="./news/{s}.html" class="group block mt-4 bg-surface-container-low border border-slate-200 px-6 py-6 hover:border-primary"><span class="block font-headline font-bold text-base uppercase tracking-[0.12em] text-primary">{E(name)}</span><span class="mt-1 block font-body font-bold text-2xl leading-snug text-on-surface group-hover:text-primary">Every {E(name)} story in one place</span><span class="mt-2 block font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">Read them all &rarr;</span></a>'
 for s, name, _ in SECTIONS:
     fs = [a for a in by[s] if a["slug"] not in SKIP]
     items = [a for a in fs if a["slug"] not in used][:4] or fs[:4]
     if not items: continue
     f0, rest = items[0], items[1:]
     front += f'''            <section class="mt-14">
-                <div class="flex items-baseline justify-between border-t-2 border-on-surface pt-3"><h2 class="font-masthead font-black text-3xl md:text-4xl uppercase tracking-tight"><a href="./news/{s}.html" class="hover:text-primary">{E(name)} <span class="text-primary">&rsaquo;</span></a></h2><a href="./news/{s}.html" class="font-headline font-bold text-lg uppercase tracking-wide text-primary hover:underline">More in {E(name)} &rarr;</a></div>
+                <div class="flex items-baseline justify-between border-t-2 border-on-surface pt-3"><h2 class="font-masthead font-black text-3xl md:text-4xl uppercase tracking-tight"><a href="./news/{s}.html" class="hover:text-primary">{E(name)} <span class="text-primary">&rsaquo;</span></a></h2><a href="./news/{s}.html" class="font-headline font-bold text-[13px] lg:text-base uppercase tracking-[0.1em] text-primary hover:underline">More in {E(name)} &rarr;</a></div>
                 <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-8">
-                    <article class="group relative md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"><div class="overflow-hidden">{img(f0, 0, "w-full aspect-[4/3]")}</div><div><h3 class="font-body font-bold text-2xl md:text-3xl leading-tight text-on-surface group-hover:text-primary"><a href="{link(f0, 0)}" class="after:absolute after:inset-0">{E(f0["title"])}</a></h3><p class="mt-2 font-body text-lg leading-relaxed text-on-surface-variant">{E(f0["dek"])}</p><p class="mt-2 font-headline font-bold text-base uppercase tracking-wide text-on-surface-variant">{meta(f0)}</p></div></article>
-                    <div class="md:col-span-5 divide-y divide-slate-200 md:border-l md:pl-8 border-slate-300">{"".join(f'<article class="group relative py-4 first:pt-0"><h3 class="font-body font-bold text-xl leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, 0)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-bold text-base uppercase tracking-wide text-on-surface-variant">{meta(a, False)}</p></article>' for a in rest)}{filler(s, name, len(by[s])) if len(rest) < 3 else ''}</div>
+                    <article class="group relative md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"><div class="overflow-hidden">{img(f0, 0, "w-full aspect-[4/3]")}</div><div><h3 class="font-body font-bold text-[21px] md:text-3xl leading-tight text-on-surface group-hover:text-primary"><a href="{link(f0, 0)}" class="after:absolute after:inset-0">{E(f0["title"])}</a></h3><p class="mt-2 font-body text-[16px] lg:text-lg leading-relaxed text-on-surface-variant">{E(f0["dek"])}</p><p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(f0)}</p></div></article>
+                    <div class="md:col-span-5 divide-y divide-slate-200 md:border-l md:pl-8 border-slate-300">{"".join(f'<article class="group relative py-4 first:pt-0"><h3 class="font-body font-bold text-[18px] lg:text-xl leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, 0)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a, False)}</p></article>' for a in rest)}{filler(s, name, len(by[s])) if len(rest) < 3 else ''}</div>
                 </div>
             </section>
 '''
