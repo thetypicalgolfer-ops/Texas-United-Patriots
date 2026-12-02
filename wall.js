@@ -94,9 +94,9 @@
   var PREVIEW = /[?&]wall=preview\b/.test(location.search);
   var HAS_PROVIDERS = !!(GOOGLE_CLIENT_ID || APPLE_CLIENT_ID) || PREVIEW;
 
-  // OFF (Bart, 2026-11-29: "Just immediately open all articles and let them read"): every article is open to
-  // everyone. The subscribe wall stays in this file; set WALL_ON = true to bring it back. ?wall=preview still shows it.
-  var WALL_ON = false;
+  // ON (Bart, 2026-12-02: "make it all LIVE right away", Rick's Stripe key in place). It was off 11-29 → 12-02 while
+  // the articles were all open. ?wall=preview still shows it to anyone.
+  var WALL_ON = true;
   if (!WALL_ON && !PREVIEW) return;
 
   if (!SHEET_ENDPOINT && !PREVIEW) {
@@ -111,12 +111,17 @@
   var prose = document.querySelector(".prose");
   if (!prose) return;
 
-  // Members read everything. (A free registration no longer unlocks: the wall now sells the membership.)
-  function isMember() {
-    try { if (localStorage.getItem(MEMBER_KEY)) return true; } catch (e) {}
-    return new RegExp("(?:^|; )" + MEMBER_COOKIE + "=1").test(document.cookie);
+  // Members read everything. Membership is checked against Rick's Stripe by /api/membership (a signed, HttpOnly
+  // pass, re-verified daily), not a mark the browser sets itself (2026-12-02). If the check can't be reached, the
+  // story stays open: a paying member is never locked out by an outage.
+  function memberCheck() {
+    return fetch("/api/membership", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return j && j.ok === false && !j.member ? "error" : !!(j && j.member); }, function () { return "error"; });
   }
-  if (!PREVIEW && isMember()) return;
+  if (!PREVIEW) { memberCheck().then(function (m) { if (m === false) wall(); }); return; }
+  wall();
+  function wall() {
 
   /* ── Split the body into teaser and gated remainder ──────────────────────────────── */
 
@@ -275,6 +280,10 @@
       if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); showModal(); }
     }, { rootMargin: "0px 0px -25% 0px" });
     io.observe(fade);
+    // A fast flick can carry the teaser's end past the screen between two frames; past it counts too (2026-12-02).
+    var past = function () { if (shown) { removeEventListener("scroll", past); return; } if (fade.getBoundingClientRect().top < innerHeight * 0.75) { io.disconnect(); removeEventListener("scroll", past); showModal(); } };
+    addEventListener("scroll", past, { passive: true });
+    past();
   } else {
     setTimeout(showModal, 6000);
   }
@@ -451,4 +460,5 @@
     ovl.querySelector(".tup-inner").appendChild(note);
   }
   positionLift();
+  }
 })();

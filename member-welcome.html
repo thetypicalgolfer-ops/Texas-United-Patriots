@@ -212,27 +212,63 @@
 <main class="pt-32 pb-24 px-6">
   <div class="max-w-xl mx-auto text-center">
     <p class="text-xs font-bold tracking-[0.25em] uppercase text-[#bf0a30]" id="mw-kicker">Texas United Patriots</p>
-    <h1 class="mt-3 font-headline text-4xl md:text-5xl font-black text-[#002868]" id="mw-title">Welcome, member.</h1>
-    <p class="mt-5 text-lg leading-relaxed text-slate-700" id="mw-text">Your membership is active. Every story on Texas United Patriots is open to you now.</p>
-    <a id="mw-go" href="/news.html" class="mt-8 inline-block bg-[#002868] text-white font-bold uppercase tracking-[0.15em] text-sm px-8 py-4">Keep reading</a>
-    <p class="mt-6 text-sm text-slate-500">Your first 30 days are free, then $2.99 a month until you cancel.</p>
+    <h1 class="mt-3 font-headline text-4xl md:text-5xl font-black text-[#002868]" id="mw-title">One moment…</h1>
+    <p class="mt-5 text-lg leading-relaxed text-slate-700" id="mw-text">Confirming your membership.</p>
+    <form id="mw-form" class="mt-8 text-left" hidden novalidate>
+      <label for="mw-email" class="block text-xs font-bold tracking-[0.2em] uppercase text-slate-600">The email you joined with</label>
+      <input id="mw-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required class="mt-2 w-full border border-slate-300 px-4 py-4 text-lg" placeholder="you@example.com">
+      <p id="mw-err" class="mt-3 text-sm text-[#bf0a30]" role="alert"></p>
+      <button type="submit" id="mw-btn" class="mt-4 w-full bg-[#002868] text-white font-bold uppercase tracking-[0.15em] text-sm px-8 py-4">Restore my access</button>
+      <p class="mt-4 text-sm text-slate-500 text-center">Not a member yet? Open any story and tap Join to start your free month.</p>
+    </form>
+    <a id="mw-go" href="/news.html" class="mt-8 inline-block bg-[#002868] text-white font-bold uppercase tracking-[0.15em] text-sm px-8 py-4" hidden>Keep reading</a>
+    <p class="mt-6 text-sm text-slate-500" id="mw-fine" hidden>Your first 30 days are free, then $2.99 a month until you cancel.</p>
   </div>
 </main>
 <script>
-/* Stripe sends a new member here after checkout (Bart, 2026-11-29). This browser is marked a member and she goes
-   back to the story she was reading. ?restore=1 is "Already a member? Restore access" from the wall.
-   Step 1 only: not yet checked against Stripe (needs the Stripe secret key in the Vercel project). */
+/* Where Stripe sends a new member after checkout, and "Already a member? Restore access" from the wall
+   (Bart, 2026-11-29; checked against Rick's Stripe from 2026-12-02). With ?session_id=… (Stripe's
+   {CHECKOUT_SESSION_ID}) her checkout is confirmed with Stripe; otherwise she restores with the email she joined
+   with. Either way /api/membership gives this browser a signed member pass, and she goes back to her story. */
 (function(){
-  var MAX = 34560000;
-  try { localStorage.setItem("tup_member_v1", JSON.stringify({ at: Date.now() })); } catch (e) {}
-  try { document.cookie = "tup_member=1; Max-Age=" + MAX + "; Path=/; SameSite=Lax; Secure"; } catch (e) {}
-  var back = null;
-  try { var p = JSON.parse(localStorage.getItem("tup_member_pending") || "null"); if (p && /^\/articles\//.test(p.path)) back = p.path; localStorage.removeItem("tup_member_pending"); } catch (e) {}
-  if (back) document.getElementById("mw-go").href = back;
-  if (/restore=1/.test(location.search)) {
-    document.getElementById("mw-title").textContent = "Welcome back.";
-    document.getElementById("mw-text").textContent = "Your membership is restored on this device. Every story is open to you.";
+  var $ = function (id) { return document.getElementById(id); };
+  var back = "/news.html";
+  try { var p = JSON.parse(localStorage.getItem("tup_member_pending") || "null"); if (p && /^\/articles\//.test(p.path)) back = p.path; } catch (e) {}
+  function welcome(title, text) {
+    $("mw-title").textContent = title; $("mw-text").textContent = text;
+    $("mw-form").hidden = true; $("mw-go").hidden = false; $("mw-go").href = back; $("mw-fine").hidden = false;
+    try { localStorage.removeItem("tup_member_pending"); } catch (e) {}
   }
+  function askEmail(title, text) {
+    $("mw-title").textContent = title; $("mw-text").textContent = text; $("mw-form").hidden = false;
+    try { var r = JSON.parse(localStorage.getItem("tup_reader_v1") || "null"); if (r && r.email) $("mw-email").value = r.email; } catch (e) {}
+  }
+  function post(body) {
+    return fetch("/api/membership", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
+  }
+  var sid = (location.search.match(/[?&]session_id=([^&]+)/) || [])[1];
+  if (sid) {
+    post({ session_id: decodeURIComponent(sid) }).then(function (j) {
+      if (j.ok) welcome("Welcome, member.", "Your membership is active. Every story on Texas United Patriots is open to you now.");
+      else askEmail("Almost there.", (j.error || "We couldn't confirm that checkout.") + " Enter the email you joined with.");
+    }, function () { askEmail("Almost there.", "We couldn't reach the membership system. Enter the email you joined with."); });
+  } else {
+    fetch("/api/membership", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.member) welcome("Welcome back.", "Your membership is active on this device. Every story is open to you.");
+      else askEmail(/restore=1/.test(location.search) ? "Restore your access." : "Welcome, member.", /restore=1/.test(location.search) ? "Enter the email you joined with and every story opens on this device." : "Thanks for joining. Enter the email you used at checkout to open every story on this device.");
+    }, function () { askEmail("Restore your access.", "Enter the email you joined with."); });
+  }
+  $("mw-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("mw-email").value.trim(), btn = $("mw-btn");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("mw-err").textContent = "Enter the email you joined with."; return; }
+    $("mw-err").textContent = ""; btn.disabled = true; btn.textContent = "Checking…";
+    post({ email: email }).then(function (j) {
+      if (j.ok) welcome("Welcome back.", "Your membership is active on this device. Every story is open to you.");
+      else { $("mw-err").textContent = j.error || "We couldn't find a membership for that email."; btn.disabled = false; btn.textContent = "Restore my access"; }
+    }, function () { $("mw-err").textContent = "We couldn't reach the membership system. Try again in a minute."; btn.disabled = false; btn.textContent = "Restore my access"; });
+  });
 })();
 </script>
     <footer class="bg-white border-t border-slate-200 pt-20 pb-10 px-6 md:px-12">

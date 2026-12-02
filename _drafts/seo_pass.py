@@ -80,7 +80,9 @@ for p in sorted(glob.glob(os.path.join(ROOT, "articles", "*.html"))):
         faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ[slug]]}
     lds = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": title[:110], "description": desc, "url": url, "mainEntityOfPage": url,
             "image": [img] if img else [], "datePublished": body_date, "dateModified": body_date, "author": {**ORG}, "publisher": {**ORG}, "articleSection": label.group(1) if label else "News", "inLanguage": "en-US",
-            "isAccessibleForFree": True},
+            # Members-only since 2026-12-02 (Rick's $2.99 membership): Google's paywall markup, so the full text it
+            # crawls isn't mistaken for cloaking.
+            "isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".prose"}},
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
              {"@type": "ListItem", "position": 1, "name": "Texas United Patriots", "item": SITE + "/"},
              {"@type": "ListItem", "position": 2, "name": "Texas News", "item": SITE + "/news.html"},
