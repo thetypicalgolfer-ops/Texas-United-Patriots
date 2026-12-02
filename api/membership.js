@@ -39,7 +39,7 @@ async function stripe(path) {
     signal: AbortSignal.timeout(8000),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j?.error?.message || `Stripe ${r.status}`);
+  if (!r.ok) { const e = new Error(j?.error?.message || `Stripe ${r.status}`); e.status = r.status; throw e; }
   return j;
 }
 async function customerIsMember(customer) {
@@ -65,7 +65,8 @@ export default async function handler(req, res) {
     const sessionId = String(b.session_id || "");
     if (sessionId) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(sessionId)) return res.status(400).json({ ok: false, error: "That link isn't valid." });
-      const s = await stripe(`checkout/sessions/${encodeURIComponent(sessionId)}`);
+      const s = await stripe(`checkout/sessions/${encodeURIComponent(sessionId)}`).catch((e) => { if (e.status === 404) return null; throw e; });
+      if (!s) return res.status(400).json({ ok: false, error: "That checkout link isn't valid." });
       const customer = typeof s.customer === "string" ? s.customer : s.customer?.id;
       if (s.status !== "complete" || !customer) return res.status(402).json({ ok: false, error: "That checkout isn't finished." });
       if (!(await customerIsMember(customer))) return res.status(402).json({ ok: false, error: "We couldn't find an active membership for that checkout." });
