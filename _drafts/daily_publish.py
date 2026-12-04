@@ -96,7 +96,7 @@ def unsourced_names(a):
     if not any(pages):
         return []  # nothing readable; unverified_quotes reports that case
     bad = []
-    for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][a-z]+(?:\s[A-Z]\.)?(?:\s[A-Z][a-z'\-]+){1,2})\b", text):
+    for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][a-z]+(?:\s[A-Z]\.)?(?:\s[A-Z][a-z'\-]+){1,3})\b", text):
         words_ = [w for w in re.split(r"\s", m.group(1)) if not re.fullmatch(r"[A-Z]\.", w)]
         if any(w.lower().rstrip("'s") in NOT_NAMES for w in words_):
             continue
