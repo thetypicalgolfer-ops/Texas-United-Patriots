@@ -321,14 +321,11 @@
             <p class="mp-restore">Already a member? <a href="./member-welcome.html?restore=1">Restore your access</a></p>
         </div>
     </section>
+    <script src="/plans.js"></script>
     <script>
     (function () {
-      // One Stripe Payment Link per option (Rick's Stripe). Blank = not on sale yet, so not shown.
-      var PLANS = [
-        { id: "1y", years: 1, monthly: { price: 2.99, link: "https://buy.stripe.com/aFa9AU0iCcB9eZt5kv4Rq00", trialDays: 7 }, full: { price: 29.99, link: "" } },
-        { id: "2y", years: 2, monthly: { price: 2.49, link: "" }, full: { price: 49.99, link: "" } },
-        { id: "3y", years: 3, best: true, monthly: { price: 1.99, link: "" }, full: { price: 59.99, link: "" } },
-      ];
+      // Plans + Stripe links live in /plans.js (shared with the homepage join box). Blank link = not shown.
+      var PLANS = window.TUP_PLANS || [];
       var SHEET = "https://script.google.com/macros/s/AKfycbywh83BRIfdpq0jUO3uDIk2W09aNIaw4xvs3IxvJVWrBWJ8nm0UczIur_DVKRIidMW9/exec";
       var grid = document.getElementById("mpGrid"), form = document.getElementById("mpForm"), err = document.getElementById("mpErr");
       var money = function (n) { return "$" + n.toFixed(2); };

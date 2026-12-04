@@ -1127,30 +1127,34 @@
             </div>
         </section>
 
-        <!-- Join Our Patriot Team (Bart, 2026-12-04: "too big and clunky… look and feel like a professional news
-             outlet"). The old form here had no action and no handler, so every sign-up was lost; it now saves to
-             /api/readers (same list as the article wall, shown in /members-admin.html) with source "home-join". -->
+        <!-- Join Our Patriot Team = paid membership checkout (Bart, 2026-12-04: "this part needs to be updated with a
+             membership… to collect membership money"). Plans and Stripe links come from /plans.js (same list as
+             members.html). Name/email/city/ZIP are saved to /api/readers + the Sheet first, so a visitor who doesn't
+             finish checkout isn't lost, then she goes to Stripe with her email filled in. -->
         <section class="tup-joinbox" id="join">
             <div class="container mx-auto px-6 md:px-12">
                 <div class="tj-grid">
                     <div class="tj-copy">
-                        <span class="tj-kick">Join the movement</span>
+                        <span class="tj-kick">Membership</span>
                         <h2>Join Our Patriot Team</h2>
-                        <p>The radical establishment has unlimited resources. We have you. Sign up to volunteer, get movement updates and stand with Texans in every county.</p>
-                        <ul class="tj-perks"><li>Movement updates</li><li>Volunteer opportunities near you</li><li>Local meetups and town halls</li></ul>
+                        <p>The radical establishment has unlimited resources. We have you. Become a member and power independent Texas news and a movement in every county.</p>
+                        <ul class="tj-perks"><li>Every story unlocked</li><li>Know first on the bills that matter</li><li>Meetups and town halls near you</li></ul>
                     </div>
                     <form class="tj-card" id="joinForm" novalidate>
-                        <h3>Fuel the Resistance</h3>
+                        <h3>Become a Member</h3>
+                        <div class="tj-plans" id="jPlans" role="radiogroup" aria-label="Membership plan"></div>
                         <div class="tj-fields">
-                            <label class="tj-f"><span>First name</span><input id="jFirst" name="first" type="text" autocomplete="given-name" required /></label>
-                            <label class="tj-f"><span>Last name</span><input id="jLast" name="last" type="text" autocomplete="family-name" /></label>
-                            <label class="tj-f tj-wide"><span>Email address</span><input id="jEmail" name="email" type="email" autocomplete="email" inputmode="email" required /></label>
-                            <label class="tj-f"><span>City</span><input id="jCity" name="city" type="text" autocomplete="address-level2" /></label>
+                            <label class="tj-f"><span>First name</span><input id="jFirst" name="first" type="text" autocomplete="given-name" maxlength="80" required /></label>
+                            <label class="tj-f"><span>Last name</span><input id="jLast" name="last" type="text" autocomplete="family-name" maxlength="80" /></label>
+                            <label class="tj-f tj-wide"><span>Email address</span><input id="jEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required /></label>
+                            <label class="tj-f"><span>City</span><input id="jCity" name="city" type="text" autocomplete="address-level2" maxlength="80" /></label>
                             <label class="tj-f"><span>ZIP code</span><input id="jZip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" /></label>
                         </div>
-                        <button type="submit" id="jBtn">Join the Team</button>
-                        <p class="tj-msg" id="jMsg" role="status" aria-live="polite"></p>
-                        <p class="tj-fine">By signing up you agree to receive communications from Texas United Patriots. See our <a href="./privacy.html">Privacy Policy</a>.</p>
+                        <input name="company" id="jCompany" tabindex="-1" autocomplete="off" aria-hidden="true" class="tj-hp" />
+                        <button type="submit" id="jBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 1 1 6 0v3H9z"/></svg><span>Start my membership</span></button>
+                        <p class="tj-msg" id="jMsg" role="alert"></p>
+                        <p class="tj-fine"><span id="jTerms"></span> Secure checkout by Stripe. Your name and email are never published. <a href="./terms.html#memberships">Membership terms</a> &middot; <a href="./privacy.html">Privacy Policy</a></p>
+                        <p class="tj-restore">Already a member? <a href="./member-welcome.html?restore=1">Restore your access</a></p>
                     </form>
                 </div>
             </div>
@@ -1166,44 +1170,103 @@
             .tup-joinbox .tj-perks li::before{content:"";width:7px;height:7px;background:#bf0a30;flex:none}
             .tup-joinbox .tj-card{background:#fff;color:#0b1b33;padding:22px;border-top:4px solid #bf0a30;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
             .tup-joinbox h3{font:700 20px/1.1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px}
+            .tup-joinbox .tj-plans{display:grid;gap:8px;margin:0 0 16px}
+            .tup-joinbox .tj-plan{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;text-align:left;background:#f6f8fb;border:1px solid #cfd6e0;color:#0b1b33;cursor:pointer;font:inherit;margin:0;height:auto;letter-spacing:0;text-transform:none}
+            .tup-joinbox .tj-plan:hover{background:#eef2f7}
+            .tup-joinbox .tj-plan[aria-checked="true"]{background:#fff;border:2px solid #bf0a30;padding:9px 13px}
+            .tup-joinbox .tj-dot{width:18px;height:18px;border-radius:50%;border:2px solid #9aa5b4;flex:none;display:grid;place-items:center}
+            .tup-joinbox .tj-plan[aria-checked="true"] .tj-dot{border-color:#bf0a30}
+            .tup-joinbox .tj-plan[aria-checked="true"] .tj-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#bf0a30}
+            .tup-joinbox .tj-pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+            .tup-joinbox .tj-pl b{font:700 15px/1.1 "Oswald",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+            .tup-joinbox .tj-pl small{font:400 13px/1.3 "Public Sans",system-ui,sans-serif;color:#4a5568}
+            .tup-joinbox .tj-pr{font:700 22px/1 "Oswald",sans-serif;white-space:nowrap}
+            .tup-joinbox .tj-pr span{font:600 13px/1 "Public Sans",system-ui,sans-serif;color:#4a5568;margin-left:2px}
+            .tup-joinbox .tj-tag{display:inline-block;align-self:flex-start;margin-top:2px;padding:3px 7px;background:#14653a;color:#fff;font:700 11px/1 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase}
             .tup-joinbox .tj-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
             .tup-joinbox .tj-wide{grid-column:1 / -1}
             .tup-joinbox [hidden]{display:none!important}
+            .tup-joinbox .tj-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
             .tup-joinbox .tj-f{display:flex;flex-direction:column;gap:5px;min-width:0}
             .tup-joinbox .tj-f span{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4a5568}
             .tup-joinbox .tj-f input{width:100%;height:44px;padding:0 12px;font:400 16px/1 "Public Sans",system-ui,sans-serif;color:#0b1b33;background:#f6f8fb;border:1px solid #cfd6e0;border-radius:0}
             .tup-joinbox .tj-f input:focus{outline:none;border-color:#0b1b33;box-shadow:0 0 0 3px rgba(191,10,48,.18);background:#fff}
-            .tup-joinbox button{width:100%;height:48px;margin-top:14px;background:#bf0a30;color:#fff;border:0;font:700 16px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-            .tup-joinbox button:hover{background:#9a0826}
-            .tup-joinbox button:disabled{opacity:.6;cursor:wait}
-            .tup-joinbox .tj-msg{margin:10px 0 0;font:600 15px/1.35 "Public Sans",system-ui,sans-serif;min-height:0}
-            .tup-joinbox .tj-msg.err{color:#bf0a30}
-            .tup-joinbox .tj-msg.ok{color:#14653a}
-            .tup-joinbox .tj-fine{margin:10px 0 0;font:400 12px/1.4 "Public Sans",system-ui,sans-serif;color:#6b7280}
-            .tup-joinbox .tj-fine a{color:#0b1b33;text-decoration:underline}
+            .tup-joinbox #jBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;margin-top:14px;background:#bf0a30;color:#fff;border:0;font:700 16px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+            .tup-joinbox #jBtn svg{width:16px;height:16px}
+            .tup-joinbox #jBtn:hover{background:#9a0826}
+            .tup-joinbox #jBtn:disabled{opacity:.6;cursor:wait}
+            .tup-joinbox .tj-msg{margin:10px 0 0;font:600 15px/1.35 "Public Sans",system-ui,sans-serif;color:#bf0a30}
+            .tup-joinbox .tj-msg:empty{display:none}
+            .tup-joinbox .tj-fine{margin:10px 0 0;font:400 12px/1.45 "Public Sans",system-ui,sans-serif;color:#6b7280}
+            .tup-joinbox .tj-fine #jTerms{color:#0b1b33;font-weight:600}
+            .tup-joinbox .tj-fine a,.tup-joinbox .tj-restore a{color:#0b1b33;text-decoration:underline}
+            .tup-joinbox .tj-restore{margin:10px 0 0;font:600 13px/1.3 "Public Sans",system-ui,sans-serif;color:#4a5568}
             @media (min-width:1024px){.tup-joinbox{padding:64px 0}.tup-joinbox .tj-grid{grid-template-columns:1.1fr 1fr;gap:56px}.tup-joinbox .tj-card{padding:28px}}
         </style>
+        <script src="/plans.js"></script>
         <script>
             (function () {
                 var f = document.getElementById('joinForm'); if (!f) return;
-                var msg = document.getElementById('jMsg'), btn = document.getElementById('jBtn');
-                function say(t, ok) { msg.textContent = t; msg.className = 'tj-msg ' + (ok ? 'ok' : 'err'); }
+                var SHEET = 'https://script.google.com/macros/s/AKfycbywh83BRIfdpq0jUO3uDIk2W09aNIaw4xvs3IxvJVWrBWJ8nm0UczIur_DVKRIidMW9/exec';
+                var msg = document.getElementById('jMsg'), btn = document.getElementById('jBtn'), box = document.getElementById('jPlans');
+                var money = function (n) { return '$' + n.toFixed(2); };
+                // Every option that has a Stripe link, monthly first, longest term first (best per-month price on top).
+                var opts = [];
+                (window.TUP_PLANS || []).forEach(function (p) {
+                    ['monthly', 'full'].forEach(function (m) { if (p[m] && p[m].link) opts.push({ p: p, m: m, o: p[m], key: p.id + '-' + m }); });
+                });
+                opts.sort(function (a, b) { return (a.m === 'monthly' ? 0 : 1) - (b.m === 'monthly' ? 0 : 1) || b.p.years - a.p.years; });
+                var pick = opts.length ? (opts.filter(function (x) { return x.p.best; })[0] || opts[0]).key : null;
+                function termLine(x) {
+                    if (x.m === 'full') return 'Renews at the same price every ' + (x.p.years === 1 ? 'year' : x.p.years + ' years') + ' until you cancel.';
+                    var start = x.o.trialDays ? x.o.trialDays + ' days free, then ' + money(x.o.price) + '/month.' : money(x.o.price) + '/month.';
+                    return x.p.years === 1 ? start + ' Renews monthly until you cancel.' : start + ' You agree to ' + x.p.years * 12 + ' monthly payments, then it continues month to month until you cancel.';
+                }
+                function paint() {
+                    box.innerHTML = '';
+                    opts.forEach(function (x) {
+                        var b = document.createElement('button'), y = x.p.years, term = y === 1 ? '1 Year' : y + ' Years';
+                        b.type = 'button'; b.className = 'tj-plan'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(x.key === pick));
+                        var sub = x.m === 'monthly' ? (y === 1 ? 'Billed monthly · cancel anytime' : 'Billed monthly · ' + y * 12 + '-month commitment')
+                            : 'Billed ' + (y === 1 ? 'once a year' : 'once every ' + y + ' years') + ' · ' + money(x.o.price / (y * 12)) + '/mo';
+                        var unit = x.m === 'monthly' ? '/mo' : (y === 1 ? '/yr' : '/' + y + ' yrs');
+                        b.innerHTML = '<span class="tj-dot" aria-hidden="true"></span><span class="tj-pl"><b>' + term + (x.m === 'full' ? ' · Pay in full' : '') + '</b><small>' + sub + '</small>' +
+                            (x.o.trialDays ? '<span class="tj-tag">First ' + x.o.trialDays + ' days free</span>' : '') + '</span><span class="tj-pr">' + money(x.o.price) + '<span>' + unit + '</span></span>';
+                        b.addEventListener('click', function () { pick = x.key; paint(); });
+                        box.appendChild(b);
+                    });
+                    var sel = opts.filter(function (x) { return x.key === pick; })[0];
+                    document.getElementById('jTerms').textContent = sel ? termLine(sel) : '';
+                }
+                if (!opts.length) { box.hidden = true; btn.querySelector('span').textContent = 'See membership plans'; }
+                paint();
+                // A reader who already gave her name and email at an article's wall gets them filled in.
+                try { var r = JSON.parse(localStorage.getItem('tup_reader_v1') || 'null'); if (r) { if (r.name && !f.first.value) f.first.value = String(r.name).split(' ')[0]; if (r.email && !f.email.value) f.email.value = r.email; } } catch (e) {}
+                function say(t) { msg.textContent = t; }
                 f.addEventListener('submit', function (e) {
-                    e.preventDefault();
+                    e.preventDefault(); say('');
+                    if (document.getElementById('jCompany').value) return;
+                    if (!opts.length) { location.href = './members.html'; return; }
                     var first = f.first.value.trim(), last = f.last.value.trim(), email = f.email.value.trim();
                     if (!first) { say('Please enter your first name.'); f.first.focus(); return; }
                     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter a valid email address.'); f.email.focus(); return; }
-                    btn.disabled = true; btn.textContent = 'Joining…'; say('', true);
-                    fetch('/api/readers', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ name: (first + ' ' + last).trim(), email: email, city: f.city.value.trim(), zip: f.zip.value.trim(),
-                            source: 'home-join', referrer: document.referrer || '' }) })
-                        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
-                        .then(function (d) {
-                            if (d && d.ok) { f.querySelector('.tj-fields').hidden = true; btn.hidden = true; say("You're in, " + first + '. Welcome to the movement.', true); }
-                            else { btn.disabled = false; btn.textContent = 'Join the Team'; say((d && d.error) || 'Something went wrong. Please try again.'); }
-                        })
-                        .catch(function () { btn.disabled = false; btn.textContent = 'Join the Team'; say('No connection. Please try again.'); });
+                    var sel = opts.filter(function (x) { return x.key === pick; })[0]; if (!sel) { say('Please choose a plan.'); return; }
+                    btn.disabled = true; btn.querySelector('span').textContent = 'One moment…';
+                    var name = (first + ' ' + last).trim();
+                    var payload = JSON.stringify({ name: name, email: email, city: f.city.value.trim(), zip: f.zip.value.trim(),
+                        source: 'home-' + sel.key, article: 'Become a member (homepage)', referrer: document.referrer || '' });
+                    var saves = Promise.all([
+                        fetch('/api/readers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload }).catch(function () {}),
+                        fetch(SHEET, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload, redirect: 'follow' }).catch(function () {})
+                    ]);
+                    try { localStorage.setItem('tup_reader_v1', JSON.stringify({ name: name, email: email })); document.cookie = 'tup_reader=1; path=/; max-age=34560000; samesite=lax'; } catch (x) {}
+                    // Checkout never waits more than 2.5 s on the saves.
+                    Promise.race([saves, new Promise(function (res) { setTimeout(res, 2500); })]).then(function () {
+                        location.href = sel.o.link + '?prefilled_email=' + encodeURIComponent(email);
+                    });
                 });
+                // Back from Stripe without paying: the button works again.
+                addEventListener('pageshow', function () { btn.disabled = false; btn.querySelector('span').textContent = opts.length ? 'Start my membership' : 'See membership plans'; });
             })();
         </script>
 
