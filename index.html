@@ -322,6 +322,24 @@
             }
         }
 
+        /* Desktop hero (Bart, 2026-12-04: "too high up to the top… more centered in the middle"). The
+           fixed header covered the top of the flag video; the video now starts below the header, so the
+           flag sits centered in the part of the screen you can actually see. */
+        @media (min-width: 768px) {
+            .hero-video {
+                top: 88px !important;
+                bottom: auto !important;
+                height: calc(100% - 88px) !important;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .hero-video {
+                top: 136px !important;
+                height: calc(100% - 136px) !important;
+            }
+        }
+
         /* Noise dither to eliminate gradient banding */
         .hero-overlay::after {
             content: '';
@@ -722,7 +740,7 @@
                         together for faith, family and freedom, one county at a time.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
-                        <a href="./contact.html"
+                        <a href="./members.html"
                             class="group inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-primary text-on-primary font-headline font-black px-8 sm:px-12 h-14 text-lg uppercase tracking-wider hover:bg-primary-container transition-all shadow-xl">
                             Join the Movement
                             <span
@@ -862,7 +880,7 @@
                                 <span class="block font-headline font-bold text-lg uppercase tracking-[0.12em] text-[#ffb3b3]">A Movement of the People</span>
                                 <p class="mt-1 font-body font-bold text-3xl leading-tight">50,000+ Texans in all 254 counties. Are you in?</p>
                                 <div class="mt-5 flex flex-wrap gap-3">
-                                    <a href="./contact.html" class="inline-flex items-center gap-2 bg-[#BF0A30] hover:bg-white hover:text-[#002868] transition-colors font-headline font-black uppercase tracking-wider px-7 h-12">Join the Movement &rarr;</a>
+                                    <a href="./members.html" class="inline-flex items-center gap-2 bg-[#BF0A30] hover:bg-white hover:text-[#002868] transition-colors font-headline font-black uppercase tracking-wider px-7 h-12">Join the Movement &rarr;</a>
                                     <a href="./gear.html" class="inline-flex items-center border-2 border-white/70 hover:bg-white hover:text-[#002868] transition-colors font-headline font-bold uppercase tracking-wider px-6 h-12">Shop TUP Gear</a>
                                 </div>
                             </div>
@@ -1437,28 +1455,66 @@
                 const vidA = document.getElementById('heroVidA');
                 const vidB = document.getElementById('heroVidB');
                 const FADE_TIME = 1; // seconds before end to start crossfade
+                // The flag waves all day, no matter what (Bart, 2026-12-04: it stopped after
+                // Join the Movement → Back). The browser restores the page from its back/forward
+                // cache with the video paused, so every return to the page restarts it.
+                let active = vidA, idle = vidB, fading = false;
 
-                function setupCrossfade(current, next) {
-                    current.addEventListener('timeupdate', function handler() {
-                        if (current.duration && current.currentTime >= current.duration - FADE_TIME) {
-                            next.currentTime = 0;
-                            next.play();
-                            next.style.opacity = '0.8';
-                            current.style.opacity = '0';
-                            current.removeEventListener('timeupdate', handler);
-                            // After fade completes, reset and swap roles
-                            setTimeout(function () {
-                                current.pause();
-                                current.currentTime = 0;
-                                setupCrossfade(next, current);
-                            }, 1000);
-                        }
-                    });
+                function playSafe(v) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+                function swap() {
+                    if (fading) return;
+                    fading = true;
+                    idle.currentTime = 0;
+                    playSafe(idle);
+                    idle.style.opacity = '0.8';
+                    active.style.opacity = '0';
+                    const old = active; active = idle; idle = old;
+                    setTimeout(function () { old.pause(); old.currentTime = 0; fading = false; }, 1000);
                 }
 
-                vidA.addEventListener('loadeddata', function () {
-                    setupCrossfade(vidA, vidB);
+                [vidA, vidB].forEach(function (v) {
+                    v.loop = true; // safety net: even if a crossfade is missed, it never stops at the end
+                    v.addEventListener('timeupdate', function () {
+                        if (v === active && !fading && v.duration && v.currentTime >= v.duration - FADE_TIME) swap();
+                    });
+                    v.addEventListener('pause', function () {
+                        if (v !== active || fading) return;
+                        setTimeout(function () { if (active.paused && !document.hidden) playSafe(active); }, 300);
+                    });
                 });
+
+                // After Back, the video can report "playing" while its picture is frozen, so a plain
+                // play() does nothing. A hard restart (pause, then play) unfreezes it.
+                function wake(hard) {
+                    if (document.hidden) return;
+                    fading = false;
+                    idle.pause();
+                    idle.style.opacity = '0';
+                    active.style.opacity = '0.8';
+                    if (active.duration && active.currentTime >= active.duration - FADE_TIME) active.currentTime = 0;
+                    if (hard) active.pause();
+                    playSafe(active);
+                }
+
+                window.addEventListener('pageshow', function () { wake(true); });
+                window.addEventListener('focus', function () { wake(false); });
+                document.addEventListener('visibilitychange', function () { wake(true); });
+
+                // Watchdog: if the flag hasn't moved in 2 seconds while the page is on screen,
+                // restart it; if that doesn't take, reload the video from the start.
+                let lastT = -1, stuck = 0;
+                setInterval(function () {
+                    if (document.hidden || fading) { stuck = 0; return; }
+                    const t = active.currentTime;
+                    if (t === lastT) {
+                        stuck++;
+                        if (stuck === 1) wake(true);
+                        else { active.load(); playSafe(active); stuck = 0; }
+                    } else stuck = 0;
+                    lastT = t;
+                }, 2000);
+                playSafe(vidA);
             })();
 
         // Scroll reveal animations via IntersectionObserver

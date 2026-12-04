@@ -4,22 +4,22 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Contact Us — Texas United Patriots</title>
-    <meta name="description" content="Have a question, a tip, or want to get involved? Send us a message and a member of our team will get back to you." />
+    <title>Membership Help — Texas United Patriots</title>
+    <meta name="description" content="Manage your Texas United Patriots membership: restore your access, change your plan, or cancel." />
     <link rel="canonical" href="https://texasunitedpatriots.org/contact.html" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Texas United Patriots" />
-    <meta property="og:title" content="Contact Us — Texas United Patriots" />
-    <meta property="og:description" content="Have a question, a tip, or want to get involved? Send us a message and a member of our team will get back to you." />
+    <meta property="og:title" content="Membership Help — Texas United Patriots" />
+    <meta property="og:description" content="Manage your Texas United Patriots membership: restore your access, change your plan, or cancel." />
     <meta property="og:url" content="https://texasunitedpatriots.org/contact.html" />
     <meta property="og:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Texas United Patriots: faith, family and freedom in the Lone Star State" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contact Us — Texas United Patriots" />
-    <meta name="twitter:description" content="Have a question, a tip, or want to get involved? Send us a message and a member of our team will get back to you." />
+    <meta name="twitter:title" content="Membership Help — Texas United Patriots" />
+    <meta name="twitter:description" content="Manage your Texas United Patriots membership: restore your access, change your plan, or cancel." />
     <meta name="twitter:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
     <link
         href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Libre+Franklin:wght@600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@900&family=Public+Sans:wght@400;700;800;900&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap"
@@ -99,13 +99,13 @@
         @view-transition { navigation: auto; }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
 
-        /* Form fields */
-        .field-label { font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; color: #1a1c1c; margin-bottom: 0.5rem; display: block; }
-        .field-input { width: 100%; font-family: 'Newsreader', serif; font-size: 1.05rem; color: #1a1c1c; background: #fff; border: 1px solid #d6d3d1; border-radius: 0; padding: 0.85rem 1rem; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-        .field-input::placeholder { color: #9ca3af; }
-        .field-input:focus { outline: none; border-color: #5d0011; box-shadow: 0 0 0 3px rgba(93, 0, 17, 0.12); }
-        textarea.field-input { resize: vertical; min-height: 150px; }
-        .hp-field { position: absolute; left: -9999px; top: -9999px; height: 0; width: 0; overflow: hidden; }
+        /* Membership help cards */
+        .mh-card { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border: 1px solid #e2e0dd; border-top: 4px solid #bf0a30; background: #fff; color: #0b1b33; text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
+        .mh-card:hover { box-shadow: 0 10px 30px rgba(11, 27, 51, .12); transform: translateY(-2px); }
+        .mh-ic { color: #bf0a30; font-size: 30px; }
+        .mh-t { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: .03em; }
+        .mh-d { font-family: 'Newsreader', serif; font-size: 17px; line-height: 1.45; color: #44474a; flex: 1; }
+        .mh-go { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #bf0a30; }
     </style>
 <style id="tup-bar">
 .tup-bar{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:#002868!important;box-shadow:0 6px 22px rgba(0,16,48,.28)!important}
@@ -229,117 +229,55 @@
         <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
         <div class="container mx-auto px-6 md:px-12 relative z-10">
             <span class="inline-flex items-center gap-2 bg-primary text-on-primary px-3 py-1 mb-6 font-headline font-bold text-lg tracking-[0.08em] uppercase">
-                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">mail</span>
-                Get In Touch
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+                Members
             </span>
             <h1 class="font-headline font-black text-5xl sm:text-6xl md:text-7xl leading-[0.9] tracking-tighter uppercase mb-6">
-                Contact Us
+                Membership Help
             </h1>
             <p class="font-body italic text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl leading-snug">
-                Have a question, a tip, or want to get involved? Send us a message and a member of our team will get back to you.
+                Manage your Texas United Patriots membership: restore your access, change your plan, or cancel.
             </p>
         </div>
     </header>
 
-    <!-- Contact -->
-    <section class="py-16 md:py-24 bg-white">
+    <!-- Membership help (Bart, 2026-12-04: "we don't want anybody to contact us" → option 3:
+         a membership help page, no message form, no phone). Manage/cancel uses Stripe's customer
+         portal once Rick sends its link (PORTAL_URL below); until then it opens an email to cancel. -->
+    <section class="py-14 md:py-20 bg-white">
         <div class="container mx-auto px-6 md:px-12">
-            <div class="grid lg:grid-cols-3 gap-12 lg:gap-16 max-w-6xl mx-auto">
-
-                <!-- Info column -->
-                <div class="lg:col-span-1 reveal reveal-up">
-                    <span class="block font-headline font-bold text-lg text-primary uppercase tracking-[0.08em] mb-4">Reach the Movement</span>
-                    <h2 class="font-headline font-black text-3xl md:text-4xl text-on-surface leading-none uppercase tracking-tighter mb-8">We Want to Hear From You.</h2>
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-4">
-                            <span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 1;">mail</span>
-                            <div>
-                                <div class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant mb-1">Email</div>
-                                <a href="mailto:hello@texasunitedpatriots.org" class="font-body text-lg text-on-surface hover:text-primary transition-colors break-all">hello@texasunitedpatriots.org</a>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 1;">location_on</span>
-                            <div>
-                                <div class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant mb-1">Where We Stand</div>
-                                <div class="font-body text-lg text-on-surface">The Great State of Texas</div>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
-                            <div>
-                                <div class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant mb-1">Get Involved</div>
-                                <div class="font-body text-lg text-on-surface">Volunteer or spread the word.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Form column -->
-                <div class="lg:col-span-2 reveal reveal-up">
-                    <div class="bg-slate-50 border border-slate-200 p-6 sm:p-10">
-                        <form id="contactForm" action="https://formsubmit.co/ajax/texasunitedpatriots@gmail.com" method="POST" novalidate>
-                            <!-- FormSubmit settings -->
-                            <input type="hidden" name="_subject" value="New message from the Texas United Patriots website" />
-                            <input type="hidden" name="_template" value="table" />
-                            <input type="hidden" name="_captcha" value="false" />
-                            <!-- Honeypot anti-spam field -->
-                            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-                            <div class="grid sm:grid-cols-2 gap-6 mb-6">
-                                <div>
-                                    <label class="field-label" for="name">Name <span class="text-primary">*</span></label>
-                                    <input class="field-input" type="text" id="name" name="name" placeholder="Your full name" required />
-                                </div>
-                                <div>
-                                    <label class="field-label" for="email">Email <span class="text-primary">*</span></label>
-                                    <input class="field-input" type="email" id="email" name="email" placeholder="you@example.com" required />
-                                </div>
-                            </div>
-                            <div class="grid sm:grid-cols-2 gap-6 mb-6">
-                                <div>
-                                    <label class="field-label" for="phone">Phone <span class="text-slate-400 normal-case tracking-normal">(optional)</span></label>
-                                    <input class="field-input" type="tel" id="phone" name="phone" placeholder="(555) 555-5555" />
-                                </div>
-                                <div>
-                                    <label class="field-label" for="subject">Subject</label>
-                                    <input class="field-input" type="text" id="subject" name="subject" placeholder="How can we help?" />
-                                </div>
-                            </div>
-                            <div class="mb-8">
-                                <label class="field-label" for="message">Message <span class="text-primary">*</span></label>
-                                <textarea class="field-input" id="message" name="message" placeholder="Write your message here..." required></textarea>
-                            </div>
-
-                            <button type="submit" id="submitBtn"
-                                class="w-full sm:w-auto bg-primary text-on-primary font-headline font-bold text-lg uppercase tracking-wider px-12 py-4 hover:bg-primary-container transition-all active:scale-95 duration-150 inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
-                                <span id="submitLabel">Send Message</span>
-                                <span class="material-symbols-outlined text-[18px]">send</span>
-                            </button>
-
-                            <p class="mt-4 font-body text-lg text-on-surface-variant">
-                                By submitting this form you agree to our <a href="./privacy.html" class="text-primary underline">Privacy Policy</a> and <a href="./terms.html" class="text-primary underline">Terms of Service</a>.
-                            </p>
-                        </form>
-
-                        <!-- Success message -->
-                        <div id="formSuccess" class="hidden text-center py-10">
-                            <span class="material-symbols-outlined text-primary text-6xl mb-4 block" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                            <h3 class="font-headline font-black text-2xl uppercase tracking-tight text-on-surface mb-3">Message Sent</h3>
-                            <p class="font-body text-lg text-on-surface-variant max-w-md mx-auto">Thank you for reaching out. A member of the Texas United Patriots team will be in touch soon.</p>
-                        </div>
-
-                        <!-- Error message -->
-                        <div id="formError" class="hidden mt-6 border border-red-300 bg-red-50 text-red-800 p-4 font-body text-lg">
-                            Something went wrong sending your message. Please try again, or email us directly at
-                            <a href="mailto:hello@texasunitedpatriots.org" class="underline font-bold">hello@texasunitedpatriots.org</a>.
-                        </div>
-                    </div>
-                </div>
-
+            <div class="grid md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
+                <a href="./member-welcome.html?restore=1" class="mh-card">
+                    <span class="material-symbols-outlined mh-ic" style="font-variation-settings: 'FILL' 1;">lock_open</span>
+                    <span class="mh-t">Restore my access</span>
+                    <span class="mh-d">Already a member? Get back into the stories with the email you joined with.</span>
+                    <span class="mh-go">Restore access &rarr;</span>
+                </a>
+                <a href="./members.html" class="mh-card">
+                    <span class="material-symbols-outlined mh-ic" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    <span class="mh-t">Choose a plan</span>
+                    <span class="mh-d">See the membership plans and join the movement.</span>
+                    <span class="mh-go">See plans &rarr;</span>
+                </a>
+                <a href="mailto:hello@texasunitedpatriots.org?subject=Cancel%20my%20membership" class="mh-card" id="mhManage">
+                    <span class="material-symbols-outlined mh-ic" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+                    <span class="mh-t">Manage or cancel</span>
+                    <span class="mh-d" id="mhManageText">To cancel, email us from the address you joined with and we&rsquo;ll take care of it.</span>
+                    <span class="mh-go" id="mhManageGo">Cancel my membership &rarr;</span>
+                </a>
             </div>
         </div>
     </section>
+    <script>
+        (function () {
+            var PORTAL_URL = ""; // ← Stripe customer portal link from Rick; when set, members manage/cancel themselves
+            if (!PORTAL_URL) return;
+            var a = document.getElementById('mhManage');
+            a.href = PORTAL_URL; a.rel = 'noopener';
+            document.getElementById('mhManageText').textContent = 'Change your plan, update your card or cancel, any time.';
+            document.getElementById('mhManageGo').innerHTML = 'Manage my membership &rarr;';
+        })();
+    </script>
 
     <!-- Footer -->
     <footer class="tf">
@@ -411,43 +349,6 @@
         })();
     </script>
 
-    <script>
-        // Contact form — submit via FormSubmit AJAX endpoint, show inline result
-        (function () {
-            const form = document.getElementById('contactForm');
-            if (!form) return;
-            const submitBtn = document.getElementById('submitBtn');
-            const submitLabel = document.getElementById('submitLabel');
-            const successBox = document.getElementById('formSuccess');
-            const errorBox = document.getElementById('formError');
-
-            form.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                if (!form.checkValidity()) { form.reportValidity(); return; }
-                errorBox.classList.add('hidden');
-                submitBtn.disabled = true;
-                submitLabel.textContent = 'Sending...';
-
-                try {
-                    const res = await fetch(form.action, {
-                        method: 'POST',
-                        body: new FormData(form),
-                        headers: { 'Accept': 'application/json' }
-                    });
-                    if (res.ok) {
-                        form.classList.add('hidden');
-                        successBox.classList.remove('hidden');
-                        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    } else {
-                        throw new Error('Request failed');
-                    }
-                } catch (err) {
-                    errorBox.classList.remove('hidden');
-                    submitBtn.disabled = false;
-                    submitLabel.textContent = 'Send Message';
-                }
-            });
-        })();
-    </script>
+    
 </body>
 </html>
