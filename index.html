@@ -755,6 +755,62 @@
             </div>
         </section>
 
+        <!-- BREAKING (Bart, 2026-12-04: "put something together right here on the first of the homepage… big and
+             proud… we want everybody to know about this issue right now"). The day's two stories; the daily news job
+             rewrites everything between BREAKING-START and BREAKING-END. -->
+        <!-- BREAKING-START -->
+        <section class="tup-breaking" aria-label="Breaking stories">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="bk-head"><span class="bk-pill"><span class="bk-dot" aria-hidden="true"></span>Breaking</span><span class="bk-date">December 4, 2026</span></div>
+                <div class="bk-grid">
+                    <a class="bk-main" href="./articles/supreme-court-ar-15-ban-case-what-texans-need-to-know.html">
+                        <img src="./supreme-court-ar-15-ban-case-what-texans-need-to-know.webp" alt="An AR-15 style rifle taken apart for cleaning on a wooden workbench" width="1600" height="900" fetchpriority="low" loading="lazy" />
+                        <div>
+                            <span class="bk-kick">Second Amendment</span>
+                            <h2>America's Rifle Is on Trial: What the Supreme Court AR-15 Case Means for Texas</h2>
+                            <p>The justices are split, and the ruling will draw the line for every state. Texas Democrats already have rifle bills waiting.</p>
+                            <span class="bk-go">Read the story &rarr;</span>
+                        </div>
+                    </a>
+                    <a class="bk-side" href="./articles/immigrant-households-264-billion-welfare-report.html">
+                        <img src="./immigrant-households-264-billion-welfare-report.webp" alt="Ben Taub Hospital, Harris County's public hospital in Houston" width="1600" height="900" loading="lazy" />
+                        <div>
+                            <span class="bk-kick">Analysis</span>
+                            <h3>Immigrant Households Took $264 Billion in Welfare in One Year, New Report Finds</h3>
+                            <span class="bk-go">Read the story &rarr;</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- BREAKING-END -->
+        <style>
+            .tup-breaking{background:#0b1b33;color:#fff;border-top:6px solid #bf0a30;padding:28px 0 34px;position:relative;z-index:20}
+            .tup-breaking .bk-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+            .tup-breaking .bk-pill{display:inline-flex;align-items:center;gap:10px;background:#bf0a30;color:#fff;font:700 clamp(20px,2vw,26px)/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.12em;padding:9px 16px}
+            .tup-breaking .bk-dot{width:12px;height:12px;border-radius:50%;background:#fff;animation:bkPulse 1.4s ease-in-out infinite}
+            @keyframes bkPulse{0%,100%{opacity:1}50%{opacity:.25}}
+            .tup-breaking .bk-date{font:600 15px/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#ffb3bf}
+            .tup-breaking .bk-grid{display:grid;grid-template-columns:1fr;gap:20px}
+            .tup-breaking a{color:#fff;text-decoration:none}
+            .tup-breaking img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;max-width:100%}
+            .tup-breaking .bk-main{display:grid;grid-template-columns:1fr;gap:16px}
+            .tup-breaking .bk-kick{display:block;font:700 14px/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#ff8a9a;margin-bottom:8px}
+            .tup-breaking h2{font:700 clamp(28px,4.2vw,54px)/1.02 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+            .tup-breaking h3{font:700 clamp(21px,2vw,28px)/1.1 "Oswald",sans-serif;text-transform:uppercase;margin:0 0 10px;text-wrap:balance}
+            .tup-breaking p{font-family:"Newsreader",Georgia,serif;font-size:clamp(17px,1.4vw,21px);line-height:1.4;color:#d9e1ee;margin:0 0 14px;max-width:46ch}
+            .tup-breaking .bk-go{font:700 15px/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#fff;border-bottom:2px solid #bf0a30;padding-bottom:4px}
+            .tup-breaking a:hover h2,.tup-breaking a:hover h3{text-decoration:underline;text-decoration-color:#bf0a30;text-underline-offset:6px}
+            .tup-breaking .bk-side{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+            @media (min-width:1024px){
+                .tup-breaking .bk-grid{grid-template-columns:2.2fr 1fr;gap:36px;align-items:start}
+                .tup-breaking .bk-main{grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
+                .tup-breaking h2{font-size:clamp(30px,2.7vw,42px)}
+                .tup-breaking .bk-side{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(255,255,255,.15);padding:0 0 0 36px}
+            }
+            @media (prefers-reduced-motion:reduce){.tup-breaking .bk-dot{animation:none}}
+        </style>
+
         <!-- LIVE NEWS WIRE (Bart, 2026-11-07): real headlines from the major newsrooms and Texas outlets,
              re-checked every 10 seconds via /api/news; new stories scroll in as they break. -->
         <div id="liveWire" class="bg-primary border-y border-white/10 relative z-20">
@@ -871,12 +927,12 @@
 
                 <div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
                     <div class="lg:col-span-8 lg:pr-10">
-                    <a href="./articles/2027-texas-legislature-bills-to-watch.html" class="group block">
-                        <div class="overflow-hidden"><img alt="Texans walking up the flag-lined path to the Texas State Capitol in Austin" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./2027-texas-legislature-bills-to-watch.webp"/></div>
-                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary mt-5">Analysis</span>
-                        <h3 class="mt-2 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[30px] leading-[1.1] sm:text-5xl lg:text-6xl sm:leading-[1.04] tracking-tight">The 2027 Texas Legislature Starts January 12: The Bills Every Texan Should Watch</h3>
-                        <p class="mt-3 font-body text-[17px] md:text-xl lg:text-2xl leading-relaxed text-on-surface-variant max-w-3xl">The 90th Texas Legislature convenes January 12 for a 140-day session. Here is how a bill becomes law, and which prefiled bills conservative Texans need to track.</p>
-                        <p class="mt-4 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">4 min read</p>
+                    <a href="./articles/supreme-court-ar-15-ban-case-what-texans-need-to-know.html" class="group block">
+                        <div class="overflow-hidden"><img alt="An AR-15 style rifle taken apart for cleaning on a wooden workbench" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./supreme-court-ar-15-ban-case-what-texans-need-to-know.webp"/></div>
+                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary mt-5">Second Amendment</span>
+                        <h3 class="mt-2 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[30px] leading-[1.1] sm:text-5xl lg:text-6xl sm:leading-[1.04] tracking-tight">America&#x27;s Rifle Is on Trial: What the Supreme Court AR-15 Case Means for Texas</h3>
+                        <p class="mt-3 font-body text-[17px] md:text-xl lg:text-2xl leading-relaxed text-on-surface-variant max-w-3xl">The justices heard more than two hours of argument on bans in Connecticut and Cook County. Texas has no ban, but the ruling will draw the line for every state.</p>
+                        <p class="mt-4 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">5 min read</p>
                     </a>
                         <aside class="hidden lg:flex mt-10 items-center gap-8 bg-[#002868] text-white px-10 py-9 border-b-4 border-[#BF0A30]" aria-label="Join Texas United Patriots">
                             <svg class="w-14 h-14 shrink-0 fill-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.9l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg>
@@ -891,28 +947,38 @@
                         </aside>
                     </div>
                     <div class="lg:col-span-4 lg:pl-10 lg:border-l border-slate-300 divide-y divide-slate-200 border-t lg:border-t-0 pt-6 lg:pt-0">
-                        <a href="./articles/ten-commandments-texas-classrooms-where-it-stands.html" class="group grid grid-cols-[1fr_104px] lg:grid-cols-1 gap-4 py-5 first:pt-0 lg:first:pt-0">
+                        <a href="./articles/immigrant-households-264-billion-welfare-report.html" class="group grid grid-cols-[1fr_104px] lg:grid-cols-1 gap-4 py-5 first:pt-0 lg:first:pt-0">
                             <div class="min-w-0 lg:order-2">
-                                <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Faith &amp; Values</span>
-                                <h3 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-3xl lg:leading-tight">The Ten Commandments in Texas Classrooms: Where It Stands Now</h3>
-                                <p class="hidden lg:block mt-2 font-body text-xl leading-relaxed text-on-surface-variant">Senate Bill 10 put the Ten Commandments in Texas classrooms in 2025. Courts are still deciding if it can stay, with two Supreme Court appeals now pending.</p>
-                                <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">4 min read</p>
-                            </div>
-                            <div class="overflow-hidden lg:order-1"><img alt="Families walking children into a small-town Texas school at sunrise, with a church steeple across the street" loading="lazy" class="w-full aspect-square lg:aspect-[16/9] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./ten-commandments-texas-classrooms-where-it-stands.webp"/></div>
-                        </a>
-                        <a href="./articles/permitless-carry-texas-what-the-law-allows.html" class="group grid grid-cols-[1fr_104px] lg:grid-cols-1 gap-4 py-5 first:pt-0 lg:first:pt-0">
-                            <div class="min-w-0 lg:order-2">
-                                <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Second Amendment</span>
-                                <h3 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-3xl lg:leading-tight">Permitless Carry in Texas: What the Law Actually Allows</h3>
-                                <p class="hidden lg:block mt-2 font-body text-xl leading-relaxed text-on-surface-variant">Texas lets most adults carry a handgun without a license, but the law still draws firm lines on age, places, and conduct.</p>
+                                <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Analysis</span>
+                                <h3 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-3xl lg:leading-tight">Immigrant Households Took $264 Billion in Welfare in One Year, New Report Finds</h3>
+                                <p class="hidden lg:block mt-2 font-body text-xl leading-relaxed text-on-surface-variant">A new Center for Immigration Studies analysis of Census data says immigrant-headed households averaged 76 percent more in welfare than native-born households. Medicaid drives most of the gap.</p>
                                 <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">5 min read</p>
                             </div>
-                            <div class="overflow-hidden lg:order-1"><img alt="A Texas rancher with a holstered handgun at his pickup by a ranch gate at sunset" loading="lazy" class="w-full aspect-square lg:aspect-[16/9] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./permitless-carry-texas-what-the-law-allows.webp"/></div>
+                            <div class="overflow-hidden lg:order-1"><img alt="Ben Taub Hospital, Harris County&#x27;s public hospital in Houston" loading="lazy" class="w-full aspect-square lg:aspect-[16/9] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./immigrant-households-264-billion-welfare-report.webp"/></div>
+                        </a>
+                        <a href="./articles/2027-texas-legislature-bills-to-watch.html" class="group grid grid-cols-[1fr_104px] lg:grid-cols-1 gap-4 py-5 first:pt-0 lg:first:pt-0">
+                            <div class="min-w-0 lg:order-2">
+                                <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Analysis</span>
+                                <h3 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-3xl lg:leading-tight">The 2027 Texas Legislature Starts January 12: The Bills Every Texan Should Watch</h3>
+                                <p class="hidden lg:block mt-2 font-body text-xl leading-relaxed text-on-surface-variant">The 90th Texas Legislature convenes January 12 for a 140-day session. Here is how a bill becomes law, and which prefiled bills conservative Texans need to track.</p>
+                                <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">4 min read</p>
+                            </div>
+                            <div class="overflow-hidden lg:order-1"><img alt="Texans walking up the flag-lined path to the Texas State Capitol in Austin" loading="lazy" class="w-full aspect-square lg:aspect-[16/9] object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./2027-texas-legislature-bills-to-watch.webp"/></div>
                         </a>
                     </div>
                 </div>
 
                 <div class="mt-10 border-t-2 border-on-surface pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200">
+                    <a href="./articles/ten-commandments-texas-classrooms-where-it-stands.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Faith &amp; Values</span>
+                        <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">The Ten Commandments in Texas Classrooms: Where It Stands Now</h4>
+                        <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">4 min read</p>
+                    </a>
+                    <a href="./articles/permitless-carry-texas-what-the-law-allows.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Second Amendment</span>
+                        <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Permitless Carry in Texas: What the Law Actually Allows</h4>
+                        <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">5 min read</p>
+                    </a>
                     <a href="./articles/texas-veterans-benefits-most-never-claim.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
                         <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Analysis</span>
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Texas Veterans: The State Benefits Many Never Claim</h4>
@@ -923,16 +989,6 @@
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Remember Goliad: The Massacre That Made ‘Remember the Alamo’ a Battle Cry</h4>
                         <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">4 min read</p>
                     </a>
-                    <a href="./articles/texas-arrests-felons-who-voted-illegally-in-2026.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
-                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Election Integrity</span>
-                        <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Texas Arrests Felons Who Voted Illegally in 2026, and the Investigation Isn&#x27;t Over</h4>
-                        <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">3 min read</p>
-                    </a>
-                    <a href="./articles/harris-county-clerk-race-targeted-voter-ads-stopped.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
-                        <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Election Integrity</span>
-                        <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Harris County Clerk Caught Targeting Voter Ads by Race, and Texas Shut It Down</h4>
-                        <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">3 min read</p>
-                    </a>
                 </div>
 
                 <div class="mt-12">
@@ -941,6 +997,22 @@
                         <a href="./news.html" class="font-headline font-bold text-[13px] lg:text-base uppercase tracking-[0.1em] text-primary hover:underline">See all &rarr;</a>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 divide-y divide-slate-200 lg:divide-y-0">
+                    <a href="./articles/texas-arrests-felons-who-voted-illegally-in-2026.html" class="group grid grid-cols-[1fr_104px] gap-4 py-5">
+                        <div class="min-w-0">
+                            <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Election Integrity</span>
+                            <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Texas Arrests Felons Who Voted Illegally in 2026, and the Investigation Isn&#x27;t Over</h4>
+                            <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">3 min read</p>
+                        </div>
+                        <div class="overflow-hidden"><img alt="A Texas voting booth with a ballot and an American flag, under investigation" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./tup-felons-illegal-voting-arrests.webp"/></div>
+                    </a>
+                    <a href="./articles/harris-county-clerk-race-targeted-voter-ads-stopped.html" class="group grid grid-cols-[1fr_104px] gap-4 py-5">
+                        <div class="min-w-0">
+                            <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Election Integrity</span>
+                            <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Harris County Clerk Caught Targeting Voter Ads by Race, and Texas Shut It Down</h4>
+                            <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">3 min read</p>
+                        </div>
+                        <div class="overflow-hidden"><img alt="A phone showing a get-out-the-vote ad beside the Houston skyline" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./tup-harris-county-race-targeted-ads.webp"/></div>
+                    </a>
                     <a href="./articles/supreme-court-lets-texas-check-citizenship-on-voter-rolls.html" class="group grid grid-cols-[1fr_104px] gap-4 py-5">
                         <div class="min-w-0">
                             <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Election Integrity</span>
@@ -972,22 +1044,6 @@
                             <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">2 min read</p>
                         </div>
                         <div class="overflow-hidden"><img alt="The Texas flag flying over Corpus Christi" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./hb-613-universal-background-checks-texas.webp"/></div>
-                    </a>
-                    <a href="./articles/hb-173-sb-80-under-21-rifle-ban-texas.html" class="group grid grid-cols-[1fr_104px] gap-4 py-5">
-                        <div class="min-w-0">
-                            <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Second Amendment</span>
-                            <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Adults at 18, Suspects Until 21: HB 173 and SB 80 Target Young Texans</h4>
-                            <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">2 min read</p>
-                        </div>
-                        <div class="overflow-hidden"><img alt="A legislative chamber with rows of desks" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./board-room-hero.webp"/></div>
-                    </a>
-                    <a href="./articles/hb-236-muslim-heritage-day-texas.html" class="group grid grid-cols-[1fr_104px] gap-4 py-5">
-                        <div class="min-w-0">
-                            <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Faith &amp; Values</span>
-                            <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">HB 236 Asks Texas to Declare February 4 Muslim Heritage Day. Lawmakers Should Say No.</h4>
-                            <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">2 min read</p>
-                        </div>
-                        <div class="overflow-hidden"><img alt="The Texas flag flying over Corpus Christi" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-500" src="./hb-236-muslim-heritage-day-texas.webp"/></div>
                     </a>
                     </div>
                 </div>

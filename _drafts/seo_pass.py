@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "supreme-court-ar-15-ban-case-what-texans-need-to-know": [
+  ("When will the Supreme Court rule on the AR-15 ban cases?", "A decision in Khaya v. Cook County and Grant v. Higgins is expected by the end of June or early July 2027."),
+  ("Does Texas ban AR-15s?", "No. Texas has no ban on AR-15s or similar semiautomatic rifles. Connecticut, Cook County, Illinois, ten other states and Washington, D.C. have such laws."),
+  ("Which Texas bills could the AR-15 ruling affect?", "House Bill 173 and Senate Bill 80, filed for the 2027 session, would restrict semiautomatic rifles for adults under 21. The Court's ruling will shape whether laws like these survive a challenge.")],
+ "immigrant-households-264-billion-welfare-report": [
+  ("How much welfare did immigrant households receive in 2023?", "The Center for Immigration Studies estimates immigrant-headed households received $264.2 billion in means-tested welfare in 2023, an average of $13,435 per household compared with $7,649 for native-born households."),
+  ("Which program drives most of the immigrant welfare gap?", "Medicaid. Immigrant-headed households averaged $9,959 in Medicaid benefits compared with $5,401 for native-born households, about 80 percent of the difference."),
+  ("What is Texas Executive Order GA-46?", "Signed by Governor Greg Abbott in August 2024, GA-46 requires hospitals enrolled in Medicaid or CHIP to ask patients about immigration status and report the cost of care for illegal immigrants to the state. Patients may decline to answer.")],
  "texas-democrats-filed-a-wave-of-gun-bills-on-day-one": [
   ("What gun bills were filed in Texas for the 2027 session?", "On November 9, 2026, Texas Democrats filed bills including HB 218 (red flag orders), HB 613 (background checks on every private gun transfer), HB 173 (no semiautomatic rifle transfers to anyone under 21) and SB 80 (an under-21 \"assault weapon\" ban)."),
   ("When does the 2027 Texas legislative session start?", "The 90th Texas Legislature convenes January 12, 2027, and the regular session runs through May 31, 2027.")],
