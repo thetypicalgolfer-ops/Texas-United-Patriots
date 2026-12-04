@@ -96,7 +96,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, "articles", "*.html"))):
              {"@type": "ListItem", "position": 2, "name": "Texas News", "item": SITE + "/news.html"},
              {"@type": "ListItem", "position": 3, "name": title, "item": url}]}] + ([faq_ld] if faq_ld else [])
     tag = '<script type="application/ld+json" data-seo>' + json.dumps(lds) + "</script>"
-    s = re.sub(r'<script type="application/ld\+json" data-seo>.*?</script>\n?', "", s, flags=re.S)
+    s = re.sub(r'[ \t]*<script type="application/ld\+json" data-seo>.*?</script>\n?', "", s, flags=re.S)  # eat its indent too, or every run adds 4 spaces
     s = s.replace("</head>", "    " + tag + "\n</head>", 1)
     open(p, "w").write(s)
 # home: say what TUP is and what it raises money for
