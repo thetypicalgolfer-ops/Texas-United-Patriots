@@ -8,6 +8,7 @@
     <meta name="description" content="Texas United Patriots is a grassroots movement fighting for faith, family, and freedom — investigative reporting, the issues that matter, and accountability for the leaders shaping Texas." />
     <meta name="author" content="Texas United Patriots" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="preload" as="image" href="./texas_wave_poster.webp" fetchpriority="high" />
     <link rel="canonical" href="https://texasunitedpatriots.org/" />
 
     <!-- Open Graph -->
@@ -712,13 +713,16 @@
         <!-- High-Impact Hero Section -->
         <section class="hero-section relative min-h-screen flex items-end md:items-center overflow-hidden bg-black">
             <div class="absolute inset-0 z-0">
-                <video id="heroVidA" autoplay muted playsinline
+                <!-- Fast first load (Bart, 2026-12-04): the poster shows the flag instantly; the video is
+                     fast-start, silent, ~0.9 MB (0.5 MB on phones); the second copy (seamless loop) only
+                     loads after the first can play. -->
+                <video id="heroVidA" autoplay muted playsinline loop preload="auto" poster="./texas_wave_poster.webp"
                     class="hero-video absolute inset-0 w-full h-full object-cover object-center opacity-80 transition-opacity duration-1000">
-                    <source src="./texas_wave.mp4" type="video/mp4" />
+                    <source src="./texas_wave_v2.mp4" type="video/mp4" media="(min-width: 768px)" />
+                    <source src="./texas_wave_v2_m.mp4" type="video/mp4" />
                 </video>
-                <video id="heroVidB" muted playsinline
+                <video id="heroVidB" muted playsinline loop preload="none" poster="./texas_wave_poster.webp"
                     class="hero-video absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000">
-                    <source src="./texas_wave.mp4" type="video/mp4" />
                 </video>
                 <div class="absolute inset-0 hero-overlay"></div>
             </div>
@@ -1455,15 +1459,24 @@
                 const vidA = document.getElementById('heroVidA');
                 const vidB = document.getElementById('heroVidB');
                 const FADE_TIME = 1; // seconds before end to start crossfade
-                // The flag waves all day, no matter what (Bart, 2026-12-04: it stopped after
-                // Join the Movement → Back). The browser restores the page from its back/forward
-                // cache with the video paused, so every return to the page restarts it.
-                let active = vidA, idle = vidB, fading = false;
+                // The flag waves all day, no matter what (Bart, 2026-12-04). Two rules keep it fast and
+                // always visible: never crossfade to a copy that isn't ready (the flag used to vanish
+                // on a first visit), and never restart a video that is still downloading.
+                let active = vidA, idle = vidB, fading = false, bReady = false, wasRestored = false;
 
                 function playSafe(v) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
+                // Load the second copy only after the first can play, from the same (now cached) file.
+                vidA.addEventListener('canplaythrough', function once() {
+                    vidA.removeEventListener('canplaythrough', once);
+                    vidB.src = vidA.currentSrc;
+                    vidB.preload = 'auto';
+                    vidB.load();
+                });
+                vidB.addEventListener('canplaythrough', function () { bReady = true; });
+
                 function swap() {
-                    if (fading) return;
+                    if (fading || !bReady || idle.readyState < 3) return; // not ready: the active copy just loops
                     fading = true;
                     idle.currentTime = 0;
                     playSafe(idle);
@@ -1474,7 +1487,6 @@
                 }
 
                 [vidA, vidB].forEach(function (v) {
-                    v.loop = true; // safety net: even if a crossfade is missed, it never stops at the end
                     v.addEventListener('timeupdate', function () {
                         if (v === active && !fading && v.duration && v.currentTime >= v.duration - FADE_TIME) swap();
                     });
@@ -1497,20 +1509,20 @@
                     playSafe(active);
                 }
 
-                window.addEventListener('pageshow', function () { wake(true); });
+                window.addEventListener('pageshow', function (e) { if (e.persisted) { wasRestored = true; wake(true); } });
                 window.addEventListener('focus', function () { wake(false); });
                 document.addEventListener('visibilitychange', function () { wake(true); });
 
-                // Watchdog: if the flag hasn't moved in 2 seconds while the page is on screen,
-                // restart it; if that doesn't take, reload the video from the start.
+                // Watchdog: only for a video that has already downloaded and played. If the flag
+                // hasn't moved in 2 seconds, restart it; after Back, reload it if that didn't take.
                 let lastT = -1, stuck = 0;
                 setInterval(function () {
-                    if (document.hidden || fading) { stuck = 0; return; }
+                    if (document.hidden || fading || active.readyState < 3 || active.networkState === 2) { stuck = 0; lastT = -1; return; }
                     const t = active.currentTime;
                     if (t === lastT) {
                         stuck++;
                         if (stuck === 1) wake(true);
-                        else { active.load(); playSafe(active); stuck = 0; }
+                        else if (wasRestored) { active.load(); playSafe(active); stuck = 0; }
                     } else stuck = 0;
                     lastT = t;
                 }, 2000);
