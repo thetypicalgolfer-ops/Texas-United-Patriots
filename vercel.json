@@ -9,6 +9,46 @@
       "source": "/articles/texas-rewrote-history-class-nothing-changes-until-2030.html",
       "destination": "/news.html",
       "permanent": true
+    },
+    {
+      "source": "/gear/christian-for-texas.html",
+      "destination": "/gear.html",
+      "permanent": false
+    },
+    {
+      "source": "/gear/come-and-take-it.html",
+      "destination": "/gear.html",
+      "permanent": false
+    },
+    {
+      "source": "/gear/dont-tread-on-me.html",
+      "destination": "/gear.html",
+      "permanent": false
+    },
+    {
+      "source": "/gear/keep-texas-clean.html",
+      "destination": "/gear.html",
+      "permanent": false
+    },
+    {
+      "source": "/gear/moms-for-texas.html",
+      "destination": "/gear.html",
+      "permanent": false
+    },
+    {
+      "source": "/gear/proud-to-be-texan.html",
+      "destination": "/gear.html",
+      "permanent": false
+    },
+    {
+      "source": "/gear/remember-the-alamo.html",
+      "destination": "/gear.html",
+      "permanent": false
+    },
+    {
+      "source": "/gear/shall-not-be-infringed.html",
+      "destination": "/gear.html",
+      "permanent": false
     }
   ]
 }
