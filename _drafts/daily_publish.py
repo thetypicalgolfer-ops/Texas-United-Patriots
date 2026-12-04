@@ -37,6 +37,75 @@ def md5(p):
     return hashlib.md5(open(p, "rb").read()).hexdigest()
 
 
+_PAGES = {}
+
+
+def page_text(url):
+    """A source page as plain lowercase text, fetched once per run ('' if the site won't serve it)."""
+    if url not in _PAGES:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36",
+                                                       "Accept": "text/html,application/xhtml+xml"})
+            raw = urllib.request.urlopen(req, timeout=25).read(3_000_000).decode("utf-8", "ignore")
+            raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+            _PAGES[url] = norm(html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+        except Exception:
+            _PAGES[url] = ""
+    return _PAGES[url]
+
+
+def norm(t):
+    t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u2014", "-").replace("\u2013", "-")
+    return re.sub(r"\s+", " ", t).strip().lower()
+
+
+def unverified_quotes(a):
+    """Every direct quote must appear word for word on one of the story's own fact sources.
+    A quote with an ellipsis is checked piece by piece."""
+    text = norm(" ".join([a["lead"]] + [t for _, t in a["body"]]))
+    quotes = [q for q in re.findall(r'"([^"]{12,})"', text)]
+    if not quotes:
+        return []
+    pages = [page_text(u) for n, u in a["sources"] if not n.startswith("Photo:")]
+    bad = []
+    for q in quotes:
+        parts = [p.strip(" .,;:") for p in re.split(r"\.\.\.|\u2026", q) if len(p.strip(" .,;:")) >= 8]
+        if not all(any(p in pg for pg in pages if pg) for p in parts):
+            bad.append(q[:70])
+    if bad and not any(pages):
+        return [f"none of its sources could be read to check its quotes ({', '.join(b[:40] for b in bad)}); add a source that can be read"]
+    return [f'quote not found word for word in its listed sources: "{b}"' for b in bad]
+
+
+# Words that start capitalized phrases without being a person's name (places, institutions, the movement itself).
+NOT_NAMES = set("""a an the and or of for in on at to by with from this that these those it its his her their our we you
+texas texans texan united patriots america american americans states state u.s us federal national senate house
+supreme court courts congress legislature republicans republican democrats democratic democrat president governor
+lieutenant attorney general secretary department justice judge senator senators representative rep sen gov chief
+county city school schools district university college act law bill initiative amendment constitution party
+god god's january february march april may june july august september october november december monday tuesday
+wednesday thursday friday saturday sunday north south east west new old san santa fort el la los las st saint
+washington austin houston dallas antonio paso worth arlington plano lubbock waco""".split())
+
+
+def unsourced_names(a):
+    """Every person named in the story must appear in at least one of its fact sources (catches a claim
+    pinned on someone the sources never mention). A 'name' is two or three capitalized words in a row."""
+    text = " ".join([a["lead"]] + [t for _, t in a["body"]])
+    pages = [page_text(u) for n, u in a["sources"] if not n.startswith("Photo:")]
+    if not any(pages):
+        return []  # nothing readable; unverified_quotes reports that case
+    bad = []
+    for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][a-z]+(?:\s[A-Z]\.)?(?:\s[A-Z][a-z'\-]+){1,2})\b", text):
+        words_ = [w for w in re.split(r"\s", m.group(1)) if not re.fullmatch(r"[A-Z]\.", w)]
+        if any(w.lower().rstrip("'s") in NOT_NAMES for w in words_):
+            continue
+        last = words_[-1].lower()
+        if not any(last in pg for pg in pages if pg) and m.group(1) not in bad:
+            bad.append(m.group(1))
+    return [f"names someone its sources never mention: {', '.join(bad[:6])}"] if bad else []
+
+
 def validate(paths):
     errs, existing = [], json.load(open("_drafts/articles.json"))
     taken = {x["slug"] for x in existing}
@@ -84,6 +153,8 @@ def validate(paths):
             errs.append(f"{name}: needs exactly one 'Photo: <author>, <license>, via <site>' source with a license in {PHOTO_LICENSES}")
         elif not re.search(r"(commons\.wikimedia\.org|\.gov|\.mil)(/|$)", photo[0][1]):
             errs.append(f"{name}: photo credit must link to its Wikimedia Commons or government page")
+        errs += [f"{name}: {e}" for e in unverified_quotes(a)]
+        errs += [f"{name}: {e}" for e in unsourced_names(a)]
         if not (isinstance(a["faq"], list) and 2 <= len(a["faq"]) <= 3 and all(len(x) == 2 and x[0].strip() and x[1].strip() for x in a["faq"])):
             errs.append(f"{name}: faq must be 2-3 [question, answer] pairs")
         for f, want in ((f"{s}.webp", (1600, 900)), (f"{s}_og.jpg", (1200, 630))):
