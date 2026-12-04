@@ -55,6 +55,8 @@ export default async function handler(req, res) {
       const row = {
         id, name, email,
         article: clean(b.article, 200),
+        city: clean(b.city, 80),   // homepage Join form (2026-12-04)
+        zip: clean(b.zip, 10),
         source: clean(b.source, 20) || "form",
         referrer: clean(b.referrer, 300),
         at: new Date().toISOString(),

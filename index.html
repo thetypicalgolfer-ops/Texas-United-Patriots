@@ -1127,100 +1127,84 @@
             </div>
         </section>
 
-        <section class="py-20 md:py-32 bg-[#0a0c10] text-white relative overflow-hidden">
-            <!-- Decorative background elements -->
-            <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/10 -skew-x-12 translate-x-1/4"></div>
-            <div class="container mx-auto px-6 md:px-12 relative z-10">
-                <div class="flex flex-col lg:flex-row gap-12 lg:gap-20">
-                    <div class="lg:w-1/2">
-                        <h2
-                            class="reveal reveal-up font-headline font-black text-5xl md:text-7xl leading-none mb-6 md:mb-8 uppercase">
-                            Join Our<br />Patriot Team</h2>
-                        <p class="reveal reveal-up text-white/60 text-lg md:text-xl leading-relaxed mb-10 md:mb-12 max-w-lg"
-                            style="transition-delay: 0.15s;">
-                            The radical establishment has unlimited resources. We have you. Sign up to volunteer,
-                            receive movement updates, and stand with Texans in every county.
-                        </p>
-                        <ul class="stagger space-y-5 md:space-y-6 mb-10 md:mb-12">
-                            <li class="reveal reveal-left flex items-center gap-4">
-                                <span class="material-symbols-outlined text-primary flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                                <span class="font-headline font-bold text-lg uppercase tracking-wider">Receive movement
-                                    updates</span>
-                            </li>
-                            <li class="reveal reveal-left flex items-center gap-4">
-                                <span class="material-symbols-outlined text-primary flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                                <span class="font-headline font-bold text-lg uppercase tracking-wider">Volunteer
-                                    opportunities in your area</span>
-                            </li>
-                            <li class="reveal reveal-left flex items-center gap-4">
-                                <span class="material-symbols-outlined text-primary flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                                <span class="font-headline font-bold text-lg uppercase tracking-wider">Invitations to local
-                                    meetups and town halls</span>
-                            </li>
-                        </ul>
+        <!-- Join Our Patriot Team (Bart, 2026-12-04: "too big and clunky… look and feel like a professional news
+             outlet"). The old form here had no action and no handler, so every sign-up was lost; it now saves to
+             /api/readers (same list as the article wall, shown in /members-admin.html) with source "home-join". -->
+        <section class="tup-joinbox" id="join">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="tj-grid">
+                    <div class="tj-copy">
+                        <span class="tj-kick">Join the movement</span>
+                        <h2>Join Our Patriot Team</h2>
+                        <p>The radical establishment has unlimited resources. We have you. Sign up to volunteer, get movement updates and stand with Texans in every county.</p>
+                        <ul class="tj-perks"><li>Movement updates</li><li>Volunteer opportunities near you</li><li>Local meetups and town halls</li></ul>
                     </div>
-                    <div class="lg:w-1/2">
-                        <div class="reveal reveal-right bg-white p-7 md:p-12 text-on-surface shadow-2xl">
-                            <h3 class="font-headline font-black text-2xl uppercase tracking-tighter mb-8">Fuel the
-                                Resistance</h3>
-                            <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="space-y-2">
-                                    <label
-                                        class="text-lg uppercase font-bold tracking-wider text-on-surface-variant">First
-                                        Name</label>
-                                    <input
-                                        class="w-full bg-slate-50 border-slate-200 focus:ring-primary focus:border-primary px-4 py-3 text-lg"
-                                        type="text" />
-                                </div>
-                                <div class="space-y-2">
-                                    <label
-                                        class="text-lg uppercase font-bold tracking-wider text-on-surface-variant">Last
-                                        Name</label>
-                                    <input
-                                        class="w-full bg-slate-50 border-slate-200 focus:ring-primary focus:border-primary px-4 py-3 text-lg"
-                                        type="text" />
-                                </div>
-                                <div class="md:col-span-2 space-y-2">
-                                    <label
-                                        class="text-lg uppercase font-bold tracking-wider text-on-surface-variant">Email
-                                        Address</label>
-                                    <input
-                                        class="w-full bg-slate-50 border-slate-200 focus:ring-primary focus:border-primary px-4 py-3 text-lg"
-                                        type="email" />
-                                </div>
-                                <div class="space-y-2">
-                                    <label
-                                        class="text-lg uppercase font-bold tracking-wider text-on-surface-variant">City</label>
-                                    <input
-                                        class="w-full bg-slate-50 border-slate-200 focus:ring-primary focus:border-primary px-4 py-3 text-lg"
-                                        type="text" />
-                                </div>
-                                <div class="space-y-2">
-                                    <label
-                                        class="text-lg uppercase font-bold tracking-wider text-on-surface-variant">Zip
-                                        Code</label>
-                                    <input
-                                        class="w-full bg-slate-50 border-slate-200 focus:ring-primary focus:border-primary px-4 py-3 text-lg"
-                                        type="text" />
-                                </div>
-                                <button
-                                    class="md:col-span-2 bg-primary text-on-primary font-headline font-black py-5 text-lg uppercase tracking-[0.08em] hover:bg-primary-container transition-all mt-4">
-                                    Send Message
-                                </button>
-                                <p
-                                    class="md:col-span-2 text-base text-on-surface-variant leading-tight uppercase opacity-60">
-                                    By providing your information, you are consenting to receive communications from
-                                    Texas United Patriots. Message &amp; data rates may apply.
-                                </p>
-                            </form>
+                    <form class="tj-card" id="joinForm" novalidate>
+                        <h3>Fuel the Resistance</h3>
+                        <div class="tj-fields">
+                            <label class="tj-f"><span>First name</span><input id="jFirst" name="first" type="text" autocomplete="given-name" required /></label>
+                            <label class="tj-f"><span>Last name</span><input id="jLast" name="last" type="text" autocomplete="family-name" /></label>
+                            <label class="tj-f tj-wide"><span>Email address</span><input id="jEmail" name="email" type="email" autocomplete="email" inputmode="email" required /></label>
+                            <label class="tj-f"><span>City</span><input id="jCity" name="city" type="text" autocomplete="address-level2" /></label>
+                            <label class="tj-f"><span>ZIP code</span><input id="jZip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" /></label>
                         </div>
-                    </div>
+                        <button type="submit" id="jBtn">Join the Team</button>
+                        <p class="tj-msg" id="jMsg" role="status" aria-live="polite"></p>
+                        <p class="tj-fine">By signing up you agree to receive communications from Texas United Patriots. See our <a href="./privacy.html">Privacy Policy</a>.</p>
+                    </form>
                 </div>
             </div>
         </section>
+        <style>
+            .tup-joinbox{background:#0b1b33;color:#fff;padding:48px 0;border-top:5px solid #bf0a30}
+            .tup-joinbox .tj-grid{display:grid;gap:28px;max-width:1100px;margin:0 auto;align-items:center}
+            .tup-joinbox .tj-kick{display:block;font:700 13px/1 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ff8a9a;margin-bottom:10px}
+            .tup-joinbox h2{font:700 clamp(30px,4vw,46px)/1.02 "Oswald",sans-serif;text-transform:uppercase;margin:0 0 12px;text-wrap:balance}
+            .tup-joinbox .tj-copy p{font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.45;color:#d6deea;margin:0 0 16px;max-width:44ch}
+            .tup-joinbox .tj-perks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+            .tup-joinbox .tj-perks li{font:600 14px/1.2 "Oswald",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:7px}
+            .tup-joinbox .tj-perks li::before{content:"";width:7px;height:7px;background:#bf0a30;flex:none}
+            .tup-joinbox .tj-card{background:#fff;color:#0b1b33;padding:22px;border-top:4px solid #bf0a30;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+            .tup-joinbox h3{font:700 20px/1.1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px}
+            .tup-joinbox .tj-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+            .tup-joinbox .tj-wide{grid-column:1 / -1}
+            .tup-joinbox .tj-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+            .tup-joinbox .tj-f span{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4a5568}
+            .tup-joinbox .tj-f input{width:100%;height:44px;padding:0 12px;font:400 16px/1 "Public Sans",system-ui,sans-serif;color:#0b1b33;background:#f6f8fb;border:1px solid #cfd6e0;border-radius:0}
+            .tup-joinbox .tj-f input:focus{outline:none;border-color:#0b1b33;box-shadow:0 0 0 3px rgba(191,10,48,.18);background:#fff}
+            .tup-joinbox button{width:100%;height:48px;margin-top:14px;background:#bf0a30;color:#fff;border:0;font:700 16px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+            .tup-joinbox button:hover{background:#9a0826}
+            .tup-joinbox button:disabled{opacity:.6;cursor:wait}
+            .tup-joinbox .tj-msg{margin:10px 0 0;font:600 15px/1.35 "Public Sans",system-ui,sans-serif;min-height:0}
+            .tup-joinbox .tj-msg.err{color:#bf0a30}
+            .tup-joinbox .tj-msg.ok{color:#14653a}
+            .tup-joinbox .tj-fine{margin:10px 0 0;font:400 12px/1.4 "Public Sans",system-ui,sans-serif;color:#6b7280}
+            .tup-joinbox .tj-fine a{color:#0b1b33;text-decoration:underline}
+            @media (min-width:1024px){.tup-joinbox{padding:64px 0}.tup-joinbox .tj-grid{grid-template-columns:1.1fr 1fr;gap:56px}.tup-joinbox .tj-card{padding:28px}}
+        </style>
+        <script>
+            (function () {
+                var f = document.getElementById('joinForm'); if (!f) return;
+                var msg = document.getElementById('jMsg'), btn = document.getElementById('jBtn');
+                function say(t, ok) { msg.textContent = t; msg.className = 'tj-msg ' + (ok ? 'ok' : 'err'); }
+                f.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var first = f.first.value.trim(), last = f.last.value.trim(), email = f.email.value.trim();
+                    if (!first) { say('Please enter your first name.'); f.first.focus(); return; }
+                    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter a valid email address.'); f.email.focus(); return; }
+                    btn.disabled = true; btn.textContent = 'Joining…'; say('', true);
+                    fetch('/api/readers', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: (first + ' ' + last).trim(), email: email, city: f.city.value.trim(), zip: f.zip.value.trim(),
+                            source: 'home-join', referrer: document.referrer || '' }) })
+                        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+                        .then(function (d) {
+                            if (d && d.ok) { f.querySelector('.tj-fields').hidden = true; btn.hidden = true; say("You're in, " + first + '. Welcome to the movement.', true); }
+                            else { btn.disabled = false; btn.textContent = 'Join the Team'; say((d && d.error) || 'Something went wrong. Please try again.'); }
+                        })
+                        .catch(function () { btn.disabled = false; btn.textContent = 'Join the Team'; say('No connection. Please try again.'); });
+                });
+            })();
+        </script>
 
         <!-- Detailed Newsletter/CTA -->
         <!-- ============================ SUPPORT / DONATIONS ============================
