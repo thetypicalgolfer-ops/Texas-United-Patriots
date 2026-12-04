@@ -44,7 +44,7 @@
 
   /* ── THE PAID WALL, STEP 1 (Bart, 2026-11-29: "we want to start charging people to read articles by
      signing them up just like the Wall Street Journal"). The membership is the Stripe Payment Link Brenda
-     forwarded: Texas United Patriots Monthly Membership, 30 days free, then $2.99/month. The reader gives her
+     forwarded: Texas United Patriots Monthly Membership, 7 days free (Bart, 2026-12-04; was 30), then $2.99/month. The reader gives her
      name + email (still saved to the Sheet and /api/readers), goes to Stripe with her email filled in, and
      Stripe sends her back to /member-welcome.html, which marks this browser a member.
      STILL A SOFT WALL: the text is in the page, and the member mark is not checked against Stripe. The hard
@@ -229,7 +229,7 @@
     '<div class="tup-inner">',
     '  <p class="tup-h" id="tup-title"><b>Subscribe</b> to keep reading.</p>',
     '  <div class="tup-rule"></div>',
-    '  <p class="tup-sub">Texas United Patriots membership. Your first 30 days are free, then $2.99 a month.</p>',
+    '  <p class="tup-sub">Texas United Patriots membership. Your first 7 days are free, then $2.99 a month.</p>',
     '  <form id="tup-form" novalidate>',
     '    <div class="tup-field"><label for="tup-name">First name</label>',
     '      <input id="tup-name" name="name" type="text" autocomplete="given-name" required /></div>',

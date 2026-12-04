@@ -1,5 +1,5 @@
 // Texas United Patriots paid membership, checked against Stripe (Bart, 2026-12-02: "make it all LIVE right away").
-// The membership is Rick's Stripe Payment Link: 30 days free, then $2.99/month. This is the server half of the wall:
+// The membership is Rick's Stripe Payment Link: 7 days free (was 30 until 2026-12-04), then $2.99/month. This is the server half of the wall:
 //   POST {session_id}  → Stripe sends her back from checkout to /member-welcome.html?session_id=…; the session must be
 //                        complete with an active or trialing subscription. This browser gets a signed member pass.
 //   POST {email}       → "Already a member? Restore access": any active or trialing subscription on that email.
