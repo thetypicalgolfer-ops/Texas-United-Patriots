@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "texas-7-5-billion-border-reimbursement": [
+  ("How much did the federal government reimburse Texas for border security?", "The U.S. Department of Homeland Security approved $7.5 billion to reimburse Texas for Operation Lone Star spending. Governor Abbott announced the award on September 18, 2026."),
+  ("Is Operation Lone Star ending now that Texas got paid back?", "No. Governor Abbott said the operation continues. In October 2026 he pointed to a slight uptick in border crossings and a migrant caravan being tracked in southern Mexico."),
+  ("How much has Texas spent on border security in total?", "Texas has spent more than $11 billion on Operation Lone Star since 2021. The $7.5 billion reimbursement covers direct border security costs.")],
+ "texas-democrats-file-bill-to-repeal-school-choice": [
+  ("What is Senate Bill 294?", "SB 294, filed by Sen. Royce West, D-Dallas, with nine co-sponsors, would repeal the Texas Education Freedom Accounts program effective September 1, 2027."),
+  ("How many Texas students use the Education Freedom Accounts program?", "More than 110,000 students are enrolled in the program, which launched for the 2025-26 school year."),
+  ("Will the repeal bill pass when the Legislature meets in 2027?", "It faces long odds. Democrats control the Texas House, but Republicans kept control of the Texas Senate in the 2026 election, and the GOP created the program only one session earlier.")],
  "supreme-court-ar-15-ban-case-what-texans-need-to-know": [
   ("When will the Supreme Court rule on the AR-15 ban cases?", "A decision in Khaya v. Cook County and Grant v. Higgins is expected by the end of June or early July 2027."),
   ("Does Texas ban AR-15s?", "No. Texas has no ban on AR-15s or similar semiautomatic rifles. Connecticut, Cook County, Illinois, ten other states and Washington, D.C. have such laws."),
