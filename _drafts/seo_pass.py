@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "fort-hood-shooter-nidal-hasan-executed-firing-squad": [
+  ("When was Nidal Hasan executed?", "Nidal Hasan was executed by firing squad on Saturday, December 5, 2026, at Fort Hood, Texas, and was pronounced dead at 1:17 p.m. CST."),
+  ("Why was Nidal Hasan sentenced to death?", "Hasan, a former Army major and psychiatrist, killed 13 people and wounded more than 30 others in a November 5, 2009 shooting at Fort Hood. A court-martial convicted him on all counts in 2013 and sentenced him to death."),
+  ("Was this the first U.S. military execution in decades?", "Yes. It was the U.S. military's first execution since 1961 and its first carried out by firing squad since World War II.")],
+ "laredo-trucking-owner-indicted-unauthorized-foreign-drivers": [
+  ("Who is Armando Martinez Varela?", "He is the 56-year-old owner of VMS Transport LLC, a Laredo, Texas trucking company indicted in November 2026 on federal charges tied to hiring unauthorized foreign drivers."),
+  ("What is cabotage, and why does it matter here?", "Cabotage is hauling freight between two points inside the same country. A B-1 visa allows a foreign driver to bring international freight into the U.S., but not to haul domestic-only loads, which prosecutors say VMS Transport's drivers were doing."),
+  ("What charges does Varela face?", "Employing unauthorized workers, encouraging or inducing unlawful entry or residence, harboring unauthorized immigrants, and making false statements to federal investigators, with a maximum penalty of 10 years in prison and a $250,000 fine.")],
  "texas-7-5-billion-border-reimbursement": [
   ("How much did the federal government reimburse Texas for border security?", "The U.S. Department of Homeland Security approved $7.5 billion to reimburse Texas for Operation Lone Star spending. Governor Abbott announced the award on September 18, 2026."),
   ("Is Operation Lone Star ending now that Texas got paid back?", "No. Governor Abbott said the operation continues. In October 2026 he pointed to a slight uptick in border crossings and a migrant caravan being tracked in southern Mexico."),
