@@ -128,6 +128,7 @@
         @view-transition { navigation: auto; }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
     </style>
+<link rel="stylesheet" href="./sponsor-ed.css" />
 <style id="tup-bar">
 .tup-bar{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:#002868!important;box-shadow:0 6px 22px rgba(0,16,48,.28)!important}
 .tup-logo{display:flex!important;align-items:center;gap:18px;color:#fff!important;text-decoration:none;background:#002868;padding:12px 40px 12px 32px;flex:none;width:min(39%,720px)}
@@ -244,62 +245,62 @@
     </div>
 
 
-    <!-- Hero -->
-    <header class="relative pt-36 pb-16 md:pt-40 md:pb-20 bg-[#0a0c10] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-30"><img src="./texas_flag_hero.png" alt="" class="w-full h-full object-cover"/></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
-        <div class="container mx-auto px-6 md:px-12 relative z-10">
-            <span class="inline-flex items-center gap-2 bg-primary text-on-primary px-3 py-1 mb-6 font-headline font-bold text-lg tracking-[0.08em] uppercase">
-                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">handshake</span>Sponsors</span>
-            <h1 class="font-headline font-black text-5xl sm:text-6xl md:text-7xl leading-[0.9] tracking-tighter uppercase mb-6">Proud<br/>Sponsors.</h1>
-            <p class="font-body italic text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl leading-snug">Texas businesses, churches and clubs who stand with the movement. <strong class="not-italic font-headline font-bold uppercase tracking-[0.12em] text-white">Support them.</strong></p>
-            <a href="./become-a-sponsor.html" class="inline-block mt-8 bg-primary text-on-primary px-7 py-4 font-headline font-bold text-lg uppercase tracking-[0.1em] hover:bg-primary-container transition-colors">Advertise with TUP</a>
+    <!-- Sponsors page, editorial layout (Bart, 2026-12-06: "more professional like a big news agency"). Styles: /sponsor-ed.css -->
+    <header class="ed-hero">
+        <div class="ed-wrap">
+            <p class="ed-kick">Sponsors &amp; Advertising</p>
+            <h1 class="ed-h1">The businesses that stand with Texas.</h1>
+            <p class="ed-dek">Texas businesses, churches and clubs that support Texas United Patriots. Support them, or put your own name in front of our readers.</p>
+            <a href="./become-a-sponsor.html" class="ed-btn">Advertise with TUP</a>
         </div>
     </header>
 
     <!-- Directory -->
-    <section class="py-14 md:py-20 bg-surface">
-        <div class="container mx-auto px-6 md:px-12">
-            <h2 class="font-headline font-black text-4xl md:text-5xl uppercase tracking-tight">Our sponsors</h2>
-            <p class="mt-3 font-body text-lg text-on-surface/70 max-w-2xl">Tap any sponsor to go straight to their page.</p>
-            <div id="spChips" class="mt-8 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Sponsor categories"></div>
-            <div id="spGrid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <section class="ed-sec">
+        <div class="ed-wrap">
+            <div class="ed-sechead"><h2 class="ed-h2">Sponsor directory</h2><p class="ed-note">Tap a sponsor to visit their website.</p></div>
+            <div id="spChips" class="ed-tabs" role="tablist" aria-label="Sponsor categories"></div>
+            <div id="spGrid" class="ed-dir"></div>
+            <div id="spOpen" class="ed-open"></div>
         </div>
     </section>
 
     <!-- Advertise -->
-    <section id="advertise" class="py-16 md:py-24 bg-[#0a0c10] text-white">
-        <div class="container mx-auto px-6 md:px-12">
-            <span class="font-headline font-bold text-lg tracking-[0.12em] uppercase text-[#ff4d5e]">Advertise with TUP</span>
-            <h2 class="mt-2 font-headline font-black text-4xl md:text-6xl uppercase tracking-tight leading-[0.95]">Put your name<br/>in front of Texas patriots.</h2>
-            <p class="mt-5 font-body text-lg md:text-xl text-white/75 max-w-3xl">Texas United Patriots publishes new Texas news every morning and reaches readers and members who care about faith, family and freedom. Gun stores, gear makers, churches, clubs and local businesses: this is your audience.</p>
-            <div id="spTiers" class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4"></div>
-            <p class="mt-4 font-body text-white/50">Billed monthly. Cancel any time. Presenting Partner is a custom quote with a 3-month minimum.</p>
-            <div class="mt-10 border-t border-white/10 pt-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+    <section id="advertise" class="ed-rates">
+        <div class="ed-wrap">
+            <p class="ed-kick">Advertise with TUP</p>
+            <h2 class="ed-h2">Put your name in front of Texas readers.</h2>
+            <p class="ed-dek">Texas United Patriots publishes new Texas news every morning for readers and members who care about faith, family and freedom. Gun stores, gear makers, churches, clubs and local businesses: this is your audience.</p>
+            <ul class="ed-why">
+                <li><b>Every morning</b><span>Two new Texas stories, published every day.</span></li>
+                <li><b>Clearly labeled</b><span>Sponsors are always marked as sponsors, so readers trust what they see.</span></li>
+                <li><b>Month to month</b><span>Local tiers are billed monthly. Cancel any time.</span></li>
+            </ul>
+            <div id="spTiers" class="ed-card"></div>
+            <p class="ed-fine">Prices are per month. Presenting Partner is a custom quote with a 3-month minimum.</p>
+            <div class="ed-cta">
                 <div>
-                    <p class="font-headline font-bold text-xl uppercase tracking-wide">Ready to sponsor?</p>
-                    <p class="mt-1 font-body text-white/70">Pick a tier, tell us about your business, and we'll get your card up. Questions: <a class="underline text-white" href="mailto:hello@texasunitedpatriots.org">hello@texasunitedpatriots.org</a></p>
+                    <p class="ed-cta-h">Ready to sponsor?</p>
+                    <p>Pick a tier, tell us about your business, and we'll get your listing up. Questions: <a href="mailto:hello@texasunitedpatriots.org">hello@texasunitedpatriots.org</a></p>
                 </div>
-                <a href="./become-a-sponsor.html" class="inline-block bg-primary text-on-primary px-8 py-4 font-headline font-bold text-lg uppercase tracking-[0.1em] text-center hover:bg-primary-container transition-colors">Become a sponsor</a>
+                <a href="./become-a-sponsor.html" class="ed-btn">Become a sponsor</a>
             </div>
-            <p class="mt-8 font-body text-sm text-white/45">Sponsorships are paid advertising. Sponsors don't direct what Texas United Patriots publishes, and a listing isn't an endorsement by TUP.</p>
+            <p class="ed-fine">Sponsorships are paid advertising. Sponsors don't direct what Texas United Patriots publishes, and a listing isn't an endorsement by TUP.</p>
         </div>
     </section>
 
     <script src="./sponsor-tiers.js"></script>
     <script>
     (function () {
-      // Priced tiers (Bart, 2026-12-06). Prices and Stripe links: /sponsor-tiers.js. Each card opens the sign-up form.
+      // Priced tiers (Bart, 2026-12-06). Prices and Stripe links: /sponsor-tiers.js. Each tier opens the sign-up form.
       var box = document.getElementById("spTiers"); if (!box) return;
       function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
       box.innerHTML = (window.TUP_SPONSOR_TIERS || []).map(function (t) {
-        return '<a href="./become-a-sponsor.html?tier=' + t.id + '" class="relative flex flex-col p-7 transition-colors ' + (t.best ? 'border-2 border-primary bg-primary/20 hover:bg-primary/30' : 'border border-white/15 hover:border-white/40') + '">' +
-          (t.best ? '<span class="absolute -top-3 left-6 bg-primary text-white px-3 py-0.5 font-headline font-bold text-sm uppercase tracking-[0.12em]">Most popular</span>' : '') +
-          '<span class="material-symbols-outlined text-3xl ' + (t.best ? 'text-white' : 'text-[#ff4d5e]') + '"' + (t.best ? ' style="font-variation-settings: \'FILL\' 1;"' : '') + '>' + esc(t.icon) + '</span>' +
-          '<span class="mt-3 font-headline font-bold text-2xl uppercase tracking-wide">' + esc(t.name) + '</span>' +
-          (t.quote ? '<span class="mt-2 font-body text-lg text-white/60">Starting at</span>' : '') + '<span class="' + (t.quote ? '' : 'mt-2') + ' flex flex-wrap items-baseline gap-1">' + '<span class="font-headline font-black text-5xl tracking-tight">$' + t.price.toLocaleString("en-US") + '</span><span class="font-body text-lg text-white/60">/ ' + esc(t.per) + '</span></span>' +
-          '<ul class="mt-5 space-y-2 font-body text-white/80 flex-1">' + t.perks.map(function (p) { return '<li class="flex gap-2"><span class="material-symbols-outlined text-[#ff4d5e] text-xl">check</span><span>' + esc(p) + '</span></li>'; }).join("") + '</ul>' +
-          '<span class="mt-6 block text-center ' + (t.best ? 'bg-white text-primary' : 'bg-primary text-white') + ' px-4 py-3 font-headline font-bold uppercase tracking-[0.1em]">' + (t.quote ? 'Request a quote' : 'Choose ' + esc(t.name)) + ' &rarr;</span></a>';
+        return '<a href="./become-a-sponsor.html?tier=' + t.id + '" class="ed-tier' + (t.best ? ' is-best' : '') + '">' +
+          '<span class="ed-tier-top"><span class="ed-tier-name">' + esc(t.name) + '</span>' + (t.best ? '<span class="ed-tag">Most popular</span>' : '') + '</span>' +
+          '<span class="ed-price">' + '$' + t.price.toLocaleString("en-US") + (t.quote ? '+' : '') + '<small>/ ' + esc(t.per) + '</small></span>' +
+          '<ul class="ed-perks">' + t.perks.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>' +
+          '<span class="ed-more">' + (t.quote ? 'Request a quote' : 'Choose this tier') + ' &rarr;</span></a>';
       }).join("");
     })();
     </script>
@@ -307,28 +308,24 @@
     <script>
     (function () {
       var CATS = [["all","All"],["guns","Gun stores & ranges"],["gear","Gear & clothing"],["church","Churches & ministries"],["club","Political clubs"],["local","Local business"]];
-      var ICON = { guns: "target", gear: "apparel", church: "church", club: "flag", local: "storefront" };
       var list = (window.TUP_SPONSORS || []).slice().sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name); });
-      var chips = document.getElementById("spChips"), grid = document.getElementById("spGrid"), cur = "all";
+      var chips = document.getElementById("spChips"), grid = document.getElementById("spGrid"), openBox = document.getElementById("spOpen"), cur = "all";
       function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
       function label(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === id) return CATS[i][1]; return ""; }
       function draw() {
-        chips.innerHTML = CATS.map(function (c) { var on = c[0] === cur; return '<button type="button" role="tab" aria-selected="' + on + '" data-cat="' + c[0] + '" class="shrink-0 px-4 py-2 font-headline font-bold uppercase tracking-[0.08em] text-base border-2 ' + (on ? 'bg-primary border-primary text-white' : 'border-on-surface/15 text-on-surface/70 hover:border-primary') + '">' + c[1] + '</button>'; }).join("");
+        chips.innerHTML = CATS.map(function (c) { return '<button type="button" role="tab" aria-selected="' + (c[0] === cur) + '" data-cat="' + c[0] + '">' + c[1] + '</button>'; }).join("");
         var rows = list.filter(function (s) { return cur === "all" || s.category === cur; });
-        var html = rows.map(function (s) {
-          var logo = s.logo ? '<img src="' + esc(s.logo) + '" alt="" class="h-14 w-14 object-contain bg-white border border-on-surface/10">' : '<span class="h-14 w-14 flex items-center justify-center bg-primary text-white material-symbols-outlined text-3xl">' + (ICON[s.category] || "storefront") + '</span>';
-          return '<a href="' + esc(s.url) + '" target="_blank" rel="sponsored noopener" class="group block bg-white border-2 ' + (s.featured ? 'border-primary' : 'border-on-surface/10') + ' p-6 hover:border-primary transition-colors">' +
-            '<div class="flex items-center gap-4">' + logo + '<div class="min-w-0"><p class="font-headline font-bold text-2xl uppercase tracking-wide leading-tight">' + esc(s.name) + '</p><p class="font-body text-sm text-on-surface/60">' + esc(label(s.category)) + (s.city ? ' · ' + esc(s.city) : '') + '</p></div></div>' +
-            (s.blurb ? '<p class="mt-4 font-body text-on-surface/80">' + esc(s.blurb) + '</p>' : '') +
-            '<p class="mt-4 font-headline font-bold uppercase tracking-[0.1em] text-primary">Visit ' + esc(s.name) + ' &rarr;</p>' + (s.featured ? '<span class="mt-3 inline-block bg-primary text-white px-2 py-0.5 text-xs font-headline font-bold uppercase tracking-[0.1em]">Featured sponsor</span>' : '') + '</a>';
-        }).join("");
+        grid.innerHTML = rows.length ? rows.map(function (s) {
+          var logo = s.logo ? '<img src="' + esc(s.logo) + '" alt="">' : esc(s.name.charAt(0));
+          return '<a href="' + esc(s.url) + '" target="_blank" rel="sponsored noopener" class="ed-sp"><span class="ed-sp-logo">' + logo + '</span><span class="ed-sp-body">' +
+            '<span class="ed-meta">' + esc(label(s.category)) + (s.city ? ' · ' + esc(s.city) : '') + (s.featured ? ' <span class="ed-tag">Featured</span>' : '') + '</span>' +
+            '<span class="ed-sp-name">' + esc(s.name) + '</span>' + (s.blurb ? '<span class="ed-sp-blurb">' + esc(s.blurb) + '</span>' : '') +
+            '<span class="ed-more">Visit website &rarr;</span></span></a>';
+        }).join("") : '<p class="ed-empty">No sponsors in this category yet.</p>';
         var open = (cur === "all" ? CATS.slice(1) : CATS.filter(function (c) { return c[0] === cur; })).filter(function (c) { return !list.some(function (s) { return s.category === c[0]; }); });
-        html += open.map(function (c) {
-          return '<a href="./become-a-sponsor.html?cat=' + c[0] + '" class="block border-2 border-dashed border-on-surface/20 p-6 hover:border-primary transition-colors"><span class="material-symbols-outlined text-3xl text-primary">' + ICON[c[0]] + '</span><p class="mt-3 font-headline font-bold text-2xl uppercase tracking-wide">' + c[1] + '</p><p class="mt-1 font-body text-on-surface/60">This spot is open. Be the first ' + c[1].toLowerCase() + ' sponsor.</p><p class="mt-4 font-headline font-bold uppercase tracking-[0.1em] text-primary">Advertise here &rarr;</p></a>';
-        }).join("");
-        // Always end with a filled card, so the grid never shows an empty gap (Bart's no-blank-space rule).
-        html += '<a href="./become-a-sponsor.html" class="flex flex-col justify-center bg-primary text-white p-6 hover:bg-primary-container transition-colors"><span class="material-symbols-outlined text-4xl" style="font-variation-settings: \'FILL\' 1;">campaign</span><p class="mt-3 font-headline font-black text-3xl uppercase tracking-tight leading-none">Your business here</p><p class="mt-2 font-body text-white/85">Reach Texas patriots every day.</p><p class="mt-4 font-headline font-bold uppercase tracking-[0.1em]">Become a sponsor &rarr;</p></a>';
-        grid.innerHTML = html;
+        openBox.innerHTML = open.length ? '<p class="ed-label">Open sponsor spots</p><div class="ed-open-list">' + open.map(function (c) {
+          return '<a class="ed-row" href="./become-a-sponsor.html?cat=' + c[0] + '"><span>' + c[1] + '</span><span class="ed-more">Be the first &rarr;</span></a>';
+        }).join("") + '</div>' : '';
       }
       chips.addEventListener("click", function (e) { var b = e.target.closest("[data-cat]"); if (!b) return; cur = b.getAttribute("data-cat"); draw(); });
       draw();

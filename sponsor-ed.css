@@ -1,0 +1,155 @@
+/* Sponsors + Become a Sponsor: editorial style (Bart, 2026-12-06: "the sponsor page on the phone seems too big and
+   blocky and clunky I'd like it to be more professional like a big news agency").
+   Newsreader serif for headlines and text, Libre Franklin for labels and buttons, hairline rules instead of boxes,
+   one accent red. Shared by sponsors.html and become-a-sponsor.html. */
+:root{--ed-ink:#141414;--ed-gray:#5c5b57;--ed-soft:#8a8882;--ed-rule:#e4e1da;--ed-paper:#f7f5f0;--ed-red:#b3122e;--ed-maroon:#5d0011}
+.ed-wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+@media(min-width:768px){.ed-wrap{padding:0 40px}}
+
+.ed-kick{display:flex;align-items:center;gap:10px;font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ed-red);margin:0}
+.ed-kick::before{content:"";width:28px;height:2px;background:var(--ed-red)}
+.ed-kick a{color:inherit;text-decoration:none}
+.ed-kick a:hover{text-decoration:underline}
+.ed-h1{font:700 clamp(34px,8.4vw,60px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.02em;color:var(--ed-ink);margin:16px 0 0;max-width:15em;text-wrap:balance}
+.ed-h2{font:700 clamp(26px,5.6vw,40px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.015em;color:var(--ed-ink);margin:14px 0 0;text-wrap:balance}
+.ed-dek{font:400 clamp(18px,2.6vw,21px)/1.5 Newsreader,Georgia,serif;color:var(--ed-gray);margin:14px 0 0;max-width:38em}
+.ed-note{font:400 15px/1.4 "Libre Franklin",sans-serif;color:var(--ed-soft);margin:6px 0 0}
+.ed-fine{font:400 13.5px/1.55 "Libre Franklin",sans-serif;color:var(--ed-soft);margin:16px 0 0;max-width:60em}
+.ed-fine a{color:inherit;text-decoration:underline}
+
+.ed-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ed-maroon);color:#fff;font:700 14px/1 "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:15px 22px;border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:background .2s}
+.ed-btn:hover{background:#87001d}
+.ed-btn:disabled{opacity:.6;cursor:default}
+.ed-more{font:700 13px/1 "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ed-red)}
+.ed-tag{display:inline-block;font:700 10.5px/1 "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ed-red);border:1px solid currentColor;padding:4px 6px;border-radius:2px;white-space:nowrap}
+
+/* hero */
+.ed-hero{background:var(--ed-paper);border-bottom:1px solid var(--ed-rule);padding:124px 0 40px}
+@media(min-width:768px){.ed-hero{padding:168px 0 64px}}
+.ed-hero .ed-btn{margin-top:26px}
+
+/* sections */
+.ed-sec{background:#fff;padding:44px 0 52px}
+@media(min-width:768px){.ed-sec{padding:72px 0 80px}}
+.ed-sechead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;border-bottom:2px solid var(--ed-ink);padding-bottom:12px}
+.ed-sechead .ed-h2{margin:0;font-size:clamp(24px,4.4vw,32px)}
+.ed-label{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ed-ink);margin:0}
+
+/* category tabs */
+.ed-tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--ed-rule);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ed-tabs::-webkit-scrollbar{display:none}
+.ed-tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 0 12px;font:600 13px/1 "Libre Franklin",sans-serif;letter-spacing:.04em;color:var(--ed-gray);cursor:pointer;white-space:nowrap}
+.ed-tabs button:hover{color:var(--ed-ink)}
+.ed-tabs button[aria-selected="true"]{color:var(--ed-ink);border-bottom-color:var(--ed-red)}
+
+/* sponsor directory */
+.ed-dir{display:grid;grid-template-columns:1fr}
+@media(min-width:768px){.ed-dir{grid-template-columns:1fr 1fr;column-gap:48px}}
+.ed-sp{display:flex;gap:16px;padding:24px 0;border-bottom:1px solid var(--ed-rule);text-decoration:none;color:inherit}
+.ed-sp-logo{flex:none;width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:var(--ed-paper);border:1px solid var(--ed-rule);font:700 26px/1 Newsreader,serif;color:var(--ed-maroon);overflow:hidden}
+.ed-sp-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.ed-sp-body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ed-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:600 11.5px/1.2 "Libre Franklin",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ed-soft)}
+.ed-sp-name{font:700 22px/1.15 Newsreader,Georgia,serif;color:var(--ed-ink)}
+.ed-sp:hover .ed-sp-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ed-sp-blurb{font:400 16.5px/1.5 Newsreader,Georgia,serif;color:var(--ed-gray)}
+.ed-sp .ed-more{margin-top:4px}
+.ed-empty{font:italic 400 17px/1.5 Newsreader,serif;color:var(--ed-gray);padding:22px 0;border-bottom:1px solid var(--ed-rule);margin:0}
+
+/* open spots */
+.ed-open{margin-top:36px}
+.ed-open-list{display:grid;grid-template-columns:1fr;margin-top:10px;border-top:1px solid var(--ed-ink)}
+@media(min-width:768px){.ed-open-list{grid-template-columns:1fr 1fr;column-gap:48px}}
+.ed-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--ed-rule);text-decoration:none;color:var(--ed-ink);font:500 17.5px/1.3 Newsreader,Georgia,serif}
+.ed-row .ed-more{flex:none;font-size:12px}
+.ed-row:hover .ed-more{text-decoration:underline}
+
+/* rates */
+.ed-rates{background:var(--ed-paper);border-top:1px solid var(--ed-rule);padding:48px 0 56px;scroll-margin-top:90px}
+@media(min-width:768px){.ed-rates{padding:80px 0 88px}}
+.ed-why{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr;border-top:1px solid var(--ed-rule)}
+@media(min-width:768px){.ed-why{grid-template-columns:repeat(3,1fr);column-gap:40px}}
+.ed-why li{padding:14px 0;border-bottom:1px solid var(--ed-rule)}
+.ed-why b{display:block;font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ed-ink)}
+.ed-why span{display:block;margin-top:6px;font:400 16.5px/1.45 Newsreader,serif;color:var(--ed-gray)}
+
+.ed-card{margin-top:32px;background:#fff;border:1px solid var(--ed-rule);display:grid;grid-template-columns:1fr}
+@media(min-width:768px){.ed-card{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.ed-card{grid-template-columns:repeat(4,1fr)}}
+.ed-tier{position:relative;display:flex;flex-direction:column;padding:22px 20px 22px 22px;border-top:1px solid var(--ed-rule);text-decoration:none;color:inherit;text-align:left;background:#fff;font:inherit;width:100%;transition:background .2s}
+.ed-tier:first-child{border-top:0}
+@media(min-width:768px){
+  .ed-tier{padding:28px 26px;border-top:0;border-left:1px solid var(--ed-rule)}
+  .ed-tier:nth-child(2n+1){border-left:0}
+  .ed-tier:nth-child(n+3){border-top:1px solid var(--ed-rule)}
+}
+@media(min-width:1100px){
+  .ed-tier:nth-child(2n+1){border-left:1px solid var(--ed-rule)}
+  .ed-tier:first-child{border-left:0}
+  .ed-tier:nth-child(n+3){border-top:0}
+}
+.ed-tier:hover{background:#fcfbf8}
+.ed-tier.is-best::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ed-red)}
+@media(min-width:768px){.ed-tier.is-best::before{right:0;bottom:auto;width:auto;height:3px}}
+.ed-tier-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.ed-tier-name{font:700 20px/1.2 Newsreader,Georgia,serif;color:var(--ed-ink)}
+.ed-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:8px;font:700 34px/1.1 Newsreader,Georgia,serif;color:var(--ed-ink);letter-spacing:-.01em}
+.ed-price small{font:500 14px/1 "Libre Franklin",sans-serif;letter-spacing:.02em;color:var(--ed-soft)}
+.ed-perks{list-style:none;margin:14px 0 0;padding:0;flex:1}
+.ed-perks li{position:relative;padding:5px 0 5px 18px;font:400 15.5px/1.45 Newsreader,Georgia,serif;color:var(--ed-gray)}
+.ed-perks li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--ed-red);opacity:.75}
+.ed-tier .ed-more{margin-top:16px}
+
+/* rates: sign-up page radio version */
+.ed-tier[role="radio"]{cursor:pointer;padding-left:52px}
+@media(min-width:768px){.ed-tier[role="radio"]{padding-left:26px;padding-top:58px}}
+.ed-dot{position:absolute;left:20px;top:25px;width:20px;height:20px;border-radius:50%;border:1.5px solid #b9b5ac;background:#fff}
+@media(min-width:768px){.ed-dot{left:26px;top:26px}}
+.ed-tier[aria-checked="true"]{background:#fbf4f5}
+.ed-tier[aria-checked="true"] .ed-dot{border-color:var(--ed-red);box-shadow:inset 0 0 0 4px #fff;background:var(--ed-red)}
+.ed-tier[aria-checked="true"] .ed-more{color:var(--ed-ink)}
+.ed-tier:focus-visible{outline:2px solid var(--ed-red);outline-offset:-2px}
+
+.ed-cta{margin-top:40px;padding-top:28px;border-top:2px solid var(--ed-ink);display:grid;gap:18px}
+@media(min-width:768px){.ed-cta{grid-template-columns:1fr auto;align-items:center}}
+.ed-cta-h{font:700 24px/1.2 Newsreader,serif;color:var(--ed-ink);margin:0}
+.ed-cta p:not(.ed-cta-h){font:400 16.5px/1.5 Newsreader,serif;color:var(--ed-gray);margin:6px 0 0}
+.ed-cta a:not(.ed-btn){color:var(--ed-ink);text-decoration:underline}
+
+/* sign-up form */
+.ed-step{display:flex;align-items:center;gap:12px}
+.ed-step span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ed-ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px/1 "Libre Franklin",sans-serif}
+.ed-step .ed-h2{margin:0;font-size:clamp(24px,4.6vw,32px)}
+.ed-form{margin-top:22px;background:#fff;border:1px solid var(--ed-rule);padding:22px;display:grid;gap:20px}
+@media(min-width:768px){.ed-form{padding:36px;grid-template-columns:1fr 1fr;column-gap:24px}}
+.ed-form .full{grid-column:1/-1}
+.ed-sub{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ed-ink);border-top:1px solid var(--ed-rule);padding-top:22px;margin:4px 0 0}
+.bs-lb{display:block;font:600 13px/1.2 "Libre Franklin",sans-serif;letter-spacing:.02em;color:var(--ed-ink);margin-bottom:7px}
+.bs-lb em{font-style:normal;color:var(--ed-red)}
+.bs-in{width:100%;border:1px solid #cfcbc2;border-radius:2px;background:#fff;padding:12px 14px;font:400 17px/1.4 Newsreader,Georgia,serif;color:var(--ed-ink)}
+.bs-in::placeholder{color:#a3a09a}
+.bs-in:focus{border-color:var(--ed-ink);outline:none;box-shadow:0 0 0 1px var(--ed-ink)}
+.bs-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ed-check{display:flex;align-items:flex-start;gap:12px;font:400 15.5px/1.5 Newsreader,serif;color:var(--ed-gray)}
+.ed-check input{margin-top:4px;width:18px;height:18px;flex:none;color:var(--ed-maroon);border-color:#b9b5ac;border-radius:2px}
+.ed-check a{color:var(--ed-ink);text-decoration:underline}
+.ed-hint{font:400 15px/1.5 Newsreader,serif;color:var(--ed-soft);margin:0}
+.ed-sum{margin-top:22px;background:var(--ed-ink);color:#fff;padding:20px 22px;display:grid;gap:16px}
+@media(min-width:768px){.ed-sum{grid-template-columns:1fr auto;align-items:center;padding:24px 30px}}
+.ed-sum .ed-label{color:rgba(255,255,255,.6)}
+.ed-sum-t{font:700 21px/1.25 Newsreader,serif;margin:8px 0 0}
+.ed-sum .ed-btn{background:#fff;color:var(--ed-maroon)}
+.ed-sum .ed-btn:hover{background:#f1e6e7}
+.ed-msg{font:600 15px/1.4 "Libre Franklin",sans-serif;color:var(--ed-red);margin:14px 0 0}
+.ed-done{margin-top:32px;background:#fff;border:1px solid var(--ed-rule);border-top:3px solid var(--ed-red);padding:28px 22px}
+@media(min-width:768px){.ed-done{padding:44px}}
+.ed-done p{font:400 18px/1.55 Newsreader,serif;color:var(--ed-gray);margin:12px 0 0;max-width:40em}
+.ed-done strong{color:var(--ed-ink)}
+.ed-done .ed-btn{margin-top:24px}
+
+/* desktop: "Most popular" rides the red bar so every price lines up */
+@media(min-width:768px){
+  .ed-tier.is-best .ed-tag{position:absolute;top:0;left:26px;transform:translateY(-50%);background:var(--ed-red);color:#fff;border-color:var(--ed-red);z-index:1}
+}
+@media(min-width:1100px){.ed-price{font-size:30px}}
+.ed-price{white-space:nowrap}

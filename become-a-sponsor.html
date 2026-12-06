@@ -128,6 +128,7 @@
         @view-transition { navigation: auto; }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
     </style>
+<link rel="stylesheet" href="./sponsor-ed.css" />
 <style id="tup-bar">
 .tup-bar{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:#002868!important;box-shadow:0 6px 22px rgba(0,16,48,.28)!important}
 .tup-logo{display:flex!important;align-items:center;gap:18px;color:#fff!important;text-decoration:none;background:#002868;padding:12px 40px 12px 32px;flex:none;width:min(39%,720px)}
@@ -244,42 +245,27 @@
     </div>
 
 
-    <!-- Become a sponsor (Bart, 2026-12-06): tiers with prices + the sign-up form. Tiers and Stripe links: /sponsor-tiers.js -->
-    <style>
-      .bs-tier{cursor:pointer;text-align:left;transition:border-color .2s,box-shadow .2s,transform .2s}
-      .bs-tier:hover{transform:translateY(-2px)}
-      .bs-tier[aria-checked="true"]{border-color:#5d0011;box-shadow:0 0 0 2px #5d0011}
-      .bs-tier[aria-checked="true"] .bs-pick{background:#5d0011;color:#fff;border-color:#5d0011}
-      .bs-in{width:100%;border:1px solid #cbd5e1;background:#fff;padding:.8rem 1rem;font-family:Newsreader,serif;font-size:1.15rem;color:#1a1c1c}
-      .bs-in:focus{border-color:#5d0011;outline:none;box-shadow:0 0 0 1px #5d0011}
-      .bs-lb{display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
-      .bs-lb em{font-style:normal;color:#5d0011}
-      .bs-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-    </style>
-    <header class="relative pt-36 pb-14 md:pt-40 md:pb-16 bg-[#0a0c10] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-30"><img src="./texas_flag_hero.png" alt="" class="w-full h-full object-cover"/></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
-        <div class="container mx-auto px-6 md:px-12 relative z-10">
-            <a href="./sponsors.html" class="inline-flex items-center gap-2 bg-primary text-on-primary px-3 py-1 mb-6 font-headline font-bold text-lg tracking-[0.08em] uppercase">
-                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">handshake</span>Sponsors</a>
-            <h1 class="font-headline font-black text-5xl sm:text-6xl md:text-7xl leading-[0.9] tracking-tighter uppercase mb-6">Become a<br/>sponsor.</h1>
-            <p class="font-body italic text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl leading-snug">Put your business in front of Texas patriots every day. <strong class="not-italic font-headline font-bold uppercase tracking-[0.12em] text-white">Pick a tier, tell us about you.</strong></p>
+    <!-- Become a sponsor (Bart, 2026-12-06): tiers with prices + the sign-up form. Tiers and Stripe links: /sponsor-tiers.js.
+         Editorial layout (Bart: "more professional like a big news agency"). Styles: /sponsor-ed.css -->
+    <header class="ed-hero">
+        <div class="ed-wrap">
+            <p class="ed-kick"><a href="./sponsors.html">Sponsors</a></p>
+            <h1 class="ed-h1">Become a sponsor.</h1>
+            <p class="ed-dek">Put your business in front of Texas readers every day. Pick a tier, tell us about your business, and we'll take it from there.</p>
         </div>
     </header>
 
-    <section class="py-14 md:py-20 bg-surface">
-        <div class="container mx-auto px-6 md:px-12 max-w-6xl">
-            <span class="font-headline font-bold text-lg tracking-[0.12em] uppercase text-primary">Step 1</span>
-            <h2 class="mt-1 font-headline font-black text-4xl md:text-5xl uppercase tracking-tight">Choose your tier</h2>
-            <div id="bsTiers" class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4" role="radiogroup" aria-label="Sponsorship tiers"></div>
-            <p class="mt-4 font-body text-on-surface/60">Billed monthly. Cancel any time. Presenting Partner is a custom quote with a 3-month minimum.</p>
+    <section class="ed-sec">
+        <div class="ed-wrap">
+            <div class="ed-step"><span>1</span><h2 class="ed-h2">Choose a tier</h2></div>
+            <div id="bsTiers" class="ed-card" role="radiogroup" aria-label="Sponsorship tiers"></div>
+            <p class="ed-fine">Prices are per month. Local tiers are billed monthly; cancel any time. Presenting Partner is a custom quote with a 3-month minimum.</p>
 
-            <form id="bsForm" class="mt-14 relative" novalidate>
-                <span class="font-headline font-bold text-lg tracking-[0.12em] uppercase text-primary">Step 2</span>
-                <h2 class="mt-1 font-headline font-black text-4xl md:text-5xl uppercase tracking-tight">Tell us about your business</h2>
-                <p class="mt-3 font-body text-lg text-on-surface/70 max-w-2xl">This is what goes on your sponsor card. We review every sponsor before the card goes live.</p>
-                <div class="mt-8 bg-white border border-on-surface/10 p-6 md:p-10 grid gap-6 md:grid-cols-2">
-                    <div class="md:col-span-2"><label class="bs-lb" for="bsBusiness">Business name <em>*</em></label><input id="bsBusiness" name="business" class="bs-in" autocomplete="organization" maxlength="100" required/></div>
+            <form id="bsForm" class="relative" style="margin-top:48px" novalidate>
+                <div class="ed-step"><span>2</span><h2 class="ed-h2">Tell us about your business</h2></div>
+                <p class="ed-dek" style="font-size:17px">This is what goes on your sponsor listing. We review every sponsor before it goes live.</p>
+                <div class="ed-form">
+                    <div class="full"><label class="bs-lb" for="bsBusiness">Business name <em>*</em></label><input id="bsBusiness" name="business" class="bs-in" autocomplete="organization" maxlength="100" required/></div>
                     <div><label class="bs-lb" for="bsCategory">Kind of business <em>*</em></label>
                         <select id="bsCategory" name="category" class="bs-in" required>
                             <option value="">Choose one</option>
@@ -290,31 +276,31 @@
                             <option value="local">Local business</option>
                         </select></div>
                     <div><label class="bs-lb" for="bsCity">City <em>*</em></label><input id="bsCity" name="city" class="bs-in" autocomplete="address-level2" maxlength="80" placeholder="San Antonio" required/></div>
-                    <div class="md:col-span-2"><label class="bs-lb" for="bsWebsite">Website</label><input id="bsWebsite" name="website" class="bs-in" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com"/></div>
-                    <div class="md:col-span-2"><label class="bs-lb" for="bsAbout">What does your business do? <em>*</em></label><textarea id="bsAbout" name="about" class="bs-in" rows="4" maxlength="600" placeholder="Two or three sentences. This becomes the text on your sponsor card." required></textarea></div>
-                    <div class="md:col-span-2 border-t border-on-surface/10 pt-6"><p class="font-headline font-bold text-xl uppercase tracking-wide">Who should we talk to?</p></div>
-                    <div class="md:col-span-2"><label class="bs-lb" for="bsContact">Your name <em>*</em></label><input id="bsContact" name="contact" class="bs-in" autocomplete="name" maxlength="100" required/></div>
+                    <div class="full"><label class="bs-lb" for="bsWebsite">Website</label><input id="bsWebsite" name="website" class="bs-in" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com"/></div>
+                    <div class="full"><label class="bs-lb" for="bsAbout">What does your business do? <em>*</em></label><textarea id="bsAbout" name="about" class="bs-in" rows="4" maxlength="600" placeholder="Two or three sentences. This becomes the text on your listing." required></textarea></div>
+                    <p class="full ed-sub">Who should we talk to?</p>
+                    <div class="full"><label class="bs-lb" for="bsContact">Your name <em>*</em></label><input id="bsContact" name="contact" class="bs-in" autocomplete="name" maxlength="100" required/></div>
                     <div><label class="bs-lb" for="bsEmail">Email <em>*</em></label><input id="bsEmail" name="email" class="bs-in" type="email" inputmode="email" autocomplete="email" maxlength="160" required/></div>
                     <div><label class="bs-lb" for="bsPhone">Phone <em>*</em></label><input id="bsPhone" name="phone" class="bs-in" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required/></div>
-                    <div class="md:col-span-2"><label class="bs-lb" for="bsNotes">Anything else?</label><textarea id="bsNotes" name="notes" class="bs-in" rows="2" maxlength="600" placeholder="Questions, how you heard about us, anything."></textarea></div>
+                    <div class="full"><label class="bs-lb" for="bsNotes">Anything else?</label><textarea id="bsNotes" name="notes" class="bs-in" rows="2" maxlength="600" placeholder="Questions, how you heard about us, anything."></textarea></div>
                     <div class="bs-hp" aria-hidden="true"><label for="bsHp">Company site</label><input id="bsHp" name="company_site" tabindex="-1" autocomplete="off"/></div>
-                    <p class="md:col-span-2 font-body text-on-surface/70"><span class="material-symbols-outlined align-middle text-primary">image</span> Got a logo? After you sign up, reply to our email with it and we'll put it on your card.</p>
-                    <label class="md:col-span-2 flex items-start gap-3 font-body text-lg text-on-surface/80"><input id="bsAgree" type="checkbox" class="mt-1.5 h-5 w-5 text-primary border-slate-400 focus:ring-primary"/><span>I understand a sponsorship is paid advertising billed monthly until I cancel (Presenting Partner packages have a 3-month minimum), that TUP reviews every sponsor before it goes live, and that a listing isn't an endorsement by TUP. See our <a href="./terms.html" class="underline text-primary">terms</a>.</span></label>
+                    <p class="full ed-hint">Have a logo? After you sign up, reply to our email with it and we'll add it to your listing.</p>
+                    <label class="full ed-check"><input id="bsAgree" type="checkbox"/><span>I understand a sponsorship is paid advertising billed monthly until I cancel (Presenting Partner packages have a 3-month minimum), that TUP reviews every sponsor before it goes live, and that a listing isn't an endorsement by TUP. See our <a href="./terms.html">terms</a>.</span></label>
                 </div>
-                <div class="mt-8 bg-[#0a0c10] text-white p-6 md:p-8 grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
-                    <div><p class="font-headline font-bold text-lg uppercase tracking-[0.12em] text-white/60">Your tier</p><p id="bsSummary" class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">Pick a tier above</p></div>
-                    <button id="bsSubmit" type="submit" class="bg-primary text-on-primary px-8 py-4 font-headline font-bold text-lg uppercase tracking-[0.1em] hover:bg-primary-container transition-colors disabled:opacity-60">Become a sponsor</button>
+                <div class="ed-sum">
+                    <div><p class="ed-label">Your tier</p><p id="bsSummary" class="ed-sum-t">Pick a tier above</p></div>
+                    <button id="bsSubmit" type="submit" class="ed-btn">Become a sponsor</button>
                 </div>
-                <p id="bsMsg" class="mt-4 font-headline text-xl text-primary" role="alert"></p>
+                <p id="bsMsg" class="ed-msg" role="alert"></p>
             </form>
 
-            <div id="bsDone" class="hidden mt-14 bg-white border-2 border-primary p-8 md:p-12" role="status" tabindex="-1">
-                <span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
-                <h2 class="mt-3 font-headline font-black text-4xl md:text-5xl uppercase tracking-tight">Thank you, <span id="bsDoneName"></span>.</h2>
-                <p class="mt-4 font-body text-xl text-on-surface/80 max-w-2xl">We got your sponsorship request for <strong id="bsDoneBiz"></strong> (<span id="bsDoneTier"></span>). We'll email <strong id="bsDoneEmail"></strong> <span id="bsDoneNext">to finish payment and get your logo, then your card goes live on the Sponsors page.</span></p>
-                <a href="./sponsors.html" class="inline-block mt-8 bg-primary text-on-primary px-7 py-4 font-headline font-bold text-lg uppercase tracking-[0.1em] hover:bg-primary-container transition-colors">Back to sponsors</a>
+            <div id="bsDone" class="hidden ed-done" role="status" tabindex="-1">
+                <p class="ed-kick" style="margin:0">Request received</p>
+                <h2 class="ed-h2">Thank you, <span id="bsDoneName"></span>.</h2>
+                <p>We got your sponsorship request for <strong id="bsDoneBiz"></strong> (<span id="bsDoneTier"></span>). We'll email <strong id="bsDoneEmail"></strong> <span id="bsDoneNext">to finish payment and get your logo, then your listing goes live on the Sponsors page.</span></p>
+                <a href="./sponsors.html" class="ed-btn">Back to sponsors</a>
             </div>
-            <p class="mt-10 font-body text-sm text-on-surface/50">Sponsorships are paid advertising. Sponsors don't direct what Texas United Patriots publishes, and a listing isn't an endorsement by TUP. Questions: <a class="underline" href="mailto:hello@texasunitedpatriots.org">hello@texasunitedpatriots.org</a></p>
+            <p class="ed-fine" style="margin-top:36px">Sponsorships are paid advertising. Sponsors don't direct what Texas United Patriots publishes, and a listing isn't an endorsement by TUP. Questions: <a href="mailto:hello@texasunitedpatriots.org">hello@texasunitedpatriots.org</a></p>
         </div>
     </section>
 
@@ -332,13 +318,11 @@
       function draw() {
         box.innerHTML = TIERS.map(function (t) {
           var on = t.id === pick;
-          return '<button type="button" role="radio" aria-checked="' + on + '" data-tier="' + t.id + '" class="bs-tier relative flex flex-col bg-white border-2 ' + (t.best ? 'border-primary/40' : 'border-on-surface/10') + ' p-7">' +
-            (t.best ? '<span class="absolute -top-3 left-6 bg-primary text-white px-3 py-0.5 font-headline font-bold text-sm uppercase tracking-[0.12em]">Most popular</span>' : '') +
-            '<span class="material-symbols-outlined text-3xl text-primary">' + esc(t.icon) + '</span>' +
-            '<span class="mt-3 font-headline font-bold text-2xl uppercase tracking-wide">' + esc(t.name) + '</span>' +
-            (t.quote ? '<span class="mt-2 font-body text-lg text-on-surface/60">Starting at</span>' : '') + '<span class="' + (t.quote ? '' : 'mt-2') + ' flex flex-wrap items-baseline gap-1">' + '<span class="font-headline font-black text-5xl tracking-tight">$' + t.price.toLocaleString("en-US") + '</span><span class="font-body text-lg text-on-surface/60">/ ' + esc(t.per) + '</span></span>' +
-            '<ul class="mt-5 space-y-2 font-body text-lg text-on-surface/80 flex-1">' + t.perks.map(function (p) { return '<li class="flex gap-2"><span class="material-symbols-outlined text-primary text-xl mt-0.5">check</span><span>' + esc(p) + '</span></li>'; }).join("") + '</ul>' +
-            '<span class="bs-pick mt-6 block text-center border-2 border-primary text-primary px-4 py-3 font-headline font-bold uppercase tracking-[0.1em]">' + (on ? 'Selected' : t.quote ? 'Request a quote' : 'Choose ' + esc(t.name)) + '</span></button>';
+          return '<button type="button" role="radio" aria-checked="' + on + '" data-tier="' + t.id + '" class="ed-tier' + (t.best ? ' is-best' : '') + '"><span class="ed-dot" aria-hidden="true"></span>' +
+            '<span class="ed-tier-top"><span class="ed-tier-name">' + esc(t.name) + '</span>' + (t.best ? '<span class="ed-tag">Most popular</span>' : '') + '</span>' +
+            '<span class="ed-price">' + '$' + t.price.toLocaleString("en-US") + (t.quote ? '+' : '') + '<small>/ ' + esc(t.per) + '</small></span>' +
+            '<ul class="ed-perks">' + t.perks.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>' +
+            '<span class="ed-more">' + (on ? 'Selected' : t.quote ? 'Request a quote' : 'Choose this tier') + '</span></button>';
         }).join("");
         var t = tier(pick);
         document.getElementById("bsSummary").textContent = t ? t.name + " · " + price(t) : "Pick a tier above";
