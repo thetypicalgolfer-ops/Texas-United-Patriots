@@ -258,6 +258,11 @@
             </form>
             <p id="adminMsg" class="mt-4 font-headline text-lg text-primary" role="status"></p>
             <div id="readersBox" class="hidden mt-10">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="font-headline font-black text-3xl uppercase tracking-tight">Sponsor Sign-Ups <span id="sponsorCount" class="text-primary"></span></h2>
+                    <button id="sponsorsCsv" type="button" class="border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2">Download CSV</button>
+                </div>
+                <ul id="sponsorList" class="mt-4 mb-14 divide-y divide-slate-200 border-y border-slate-200"></ul>
                 <div class="flex flex-wrap items-end justify-between gap-3">
                     <h2 class="font-headline font-black text-3xl uppercase tracking-tight">Reader Sign-Ups <span id="readerCount" class="text-primary"></span></h2>
                     <button id="readersCsv" type="button" class="border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2">Download CSV</button>
@@ -298,6 +303,29 @@
         a.download = "tup-reader-signups-" + new Date().toISOString().slice(0, 10) + ".csv";
         a.click();
       });
+      var sponsors = [], TIER = { listing: "Sponsor Listing", featured: "Featured Sponsor", news: "News Sponsor" };
+      function loadSponsors() {
+        fetch("/api/sponsors?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.ok) return;
+          sponsors = d.sponsors;
+          document.getElementById("sponsorCount").textContent = "(" + sponsors.length + ")";
+          document.getElementById("sponsorList").innerHTML = sponsors.length ? sponsors.map(function (x) {
+            return '<li class="py-4"><p class="font-headline font-black text-lg">' + esc(x.business) + ' <span class="text-primary">' + esc(TIER[x.tier] || x.tier) + '</span></p>' +
+              '<p class="font-body text-xl text-on-surface-variant">' + esc(x.about) + '</p>' +
+              '<p class="font-body text-xl break-all">' + esc(x.contact) + ' · <a class="underline" href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a> · <a class="underline" href="tel:' + esc(x.phone) + '">' + esc(x.phone) + '</a>' + (x.website ? ' · <a class="underline" target="_blank" rel="noopener" href="' + esc(x.website) + '">' + esc(x.website) + '</a>' : '') + '</p>' +
+              (x.notes ? '<p class="font-body text-lg text-on-surface-variant italic">' + esc(x.notes) + '</p>' : '') +
+              '<p class="font-headline text-base uppercase tracking-[0.12em] text-on-surface-variant">' + new Date(x.at).toLocaleString() + ' · ' + esc(x.category) + ' · ' + esc(x.city) + '</p></li>';
+          }).join("") : '<li class="py-3 font-body text-xl text-on-surface-variant">No sponsor sign-ups yet.</li>';
+        }).catch(function () {});
+      }
+      document.getElementById("sponsorsCsv").addEventListener("click", function () {
+        var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+        var rows = [["Signed up", "Tier", "Business", "Category", "City", "Website", "What they do", "Contact", "Email", "Phone", "Notes"]].concat(sponsors.map(function (x) { return [x.at, TIER[x.tier] || x.tier, x.business, x.category, x.city, x.website, x.about, x.contact, x.email, x.phone, x.notes]; }));
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv" }));
+        a.download = "tup-sponsor-signups-" + new Date().toISOString().slice(0, 10) + ".csv";
+        a.click();
+      });
       var cards = [];
       function loadCards() {
         fetch("/api/cards?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
@@ -319,6 +347,7 @@
       });
       function load() {
         if (!key) return;
+        loadSponsors();
         loadReaders();
         loadCards();
         fetch("/api/members?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
