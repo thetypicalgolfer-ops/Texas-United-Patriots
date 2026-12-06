@@ -271,8 +271,8 @@
         <div class="container mx-auto px-6 md:px-12 max-w-6xl">
             <span class="font-headline font-bold text-lg tracking-[0.12em] uppercase text-primary">Step 1</span>
             <h2 class="mt-1 font-headline font-black text-4xl md:text-5xl uppercase tracking-tight">Choose your tier</h2>
-            <div id="bsTiers" class="mt-8 grid gap-5 md:grid-cols-3" role="radiogroup" aria-label="Sponsorship tiers"></div>
-            <p class="mt-4 font-body text-on-surface/60">Billed monthly. Cancel any time.</p>
+            <div id="bsTiers" class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4" role="radiogroup" aria-label="Sponsorship tiers"></div>
+            <p class="mt-4 font-body text-on-surface/60">Billed monthly. Cancel any time. Presenting Partner is a custom quote with a 3-month minimum.</p>
 
             <form id="bsForm" class="mt-14 relative" novalidate>
                 <span class="font-headline font-bold text-lg tracking-[0.12em] uppercase text-primary">Step 2</span>
@@ -299,7 +299,7 @@
                     <div class="md:col-span-2"><label class="bs-lb" for="bsNotes">Anything else?</label><textarea id="bsNotes" name="notes" class="bs-in" rows="2" maxlength="600" placeholder="Questions, how you heard about us, anything."></textarea></div>
                     <div class="bs-hp" aria-hidden="true"><label for="bsHp">Company site</label><input id="bsHp" name="company_site" tabindex="-1" autocomplete="off"/></div>
                     <p class="md:col-span-2 font-body text-on-surface/70"><span class="material-symbols-outlined align-middle text-primary">image</span> Got a logo? After you sign up, reply to our email with it and we'll put it on your card.</p>
-                    <label class="md:col-span-2 flex items-start gap-3 font-body text-lg text-on-surface/80"><input id="bsAgree" type="checkbox" class="mt-1.5 h-5 w-5 text-primary border-slate-400 focus:ring-primary"/><span>I understand a sponsorship is paid advertising billed monthly until I cancel, that TUP reviews every sponsor before it goes live, and that a listing isn't an endorsement by TUP. See our <a href="./terms.html" class="underline text-primary">terms</a>.</span></label>
+                    <label class="md:col-span-2 flex items-start gap-3 font-body text-lg text-on-surface/80"><input id="bsAgree" type="checkbox" class="mt-1.5 h-5 w-5 text-primary border-slate-400 focus:ring-primary"/><span>I understand a sponsorship is paid advertising billed monthly until I cancel (Presenting Partner packages have a 3-month minimum), that TUP reviews every sponsor before it goes live, and that a listing isn't an endorsement by TUP. See our <a href="./terms.html" class="underline text-primary">terms</a>.</span></label>
                 </div>
                 <div class="mt-8 bg-[#0a0c10] text-white p-6 md:p-8 grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
                     <div><p class="font-headline font-bold text-lg uppercase tracking-[0.12em] text-white/60">Your tier</p><p id="bsSummary" class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">Pick a tier above</p></div>
@@ -311,7 +311,7 @@
             <div id="bsDone" class="hidden mt-14 bg-white border-2 border-primary p-8 md:p-12" role="status" tabindex="-1">
                 <span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
                 <h2 class="mt-3 font-headline font-black text-4xl md:text-5xl uppercase tracking-tight">Thank you, <span id="bsDoneName"></span>.</h2>
-                <p class="mt-4 font-body text-xl text-on-surface/80 max-w-2xl">We got your sponsorship request for <strong id="bsDoneBiz"></strong> (<span id="bsDoneTier"></span>). We'll email <strong id="bsDoneEmail"></strong> to finish payment and get your logo, then your card goes live on the Sponsors page.</p>
+                <p class="mt-4 font-body text-xl text-on-surface/80 max-w-2xl">We got your sponsorship request for <strong id="bsDoneBiz"></strong> (<span id="bsDoneTier"></span>). We'll email <strong id="bsDoneEmail"></strong> <span id="bsDoneNext">to finish payment and get your logo, then your card goes live on the Sponsors page.</span></p>
                 <a href="./sponsors.html" class="inline-block mt-8 bg-primary text-on-primary px-7 py-4 font-headline font-bold text-lg uppercase tracking-[0.1em] hover:bg-primary-container transition-colors">Back to sponsors</a>
             </div>
             <p class="mt-10 font-body text-sm text-on-surface/50">Sponsorships are paid advertising. Sponsors don't direct what Texas United Patriots publishes, and a listing isn't an endorsement by TUP. Questions: <a class="underline" href="mailto:hello@texasunitedpatriots.org">hello@texasunitedpatriots.org</a></p>
@@ -327,6 +327,8 @@
       var box = document.getElementById("bsTiers"), form = document.getElementById("bsForm"), msg = document.getElementById("bsMsg"), btn = document.getElementById("bsSubmit");
       function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
       function tier(id) { return TIERS.filter(function (t) { return t.id === id; })[0]; }
+      function price(t) { return (t.quote ? "starting at $" : "$") + t.price.toLocaleString("en-US") + " / " + t.per; }
+      function btnText() { var t = tier(pick); return t && t.quote ? "Request a quote" : "Become a sponsor"; }
       function draw() {
         box.innerHTML = TIERS.map(function (t) {
           var on = t.id === pick;
@@ -334,12 +336,13 @@
             (t.best ? '<span class="absolute -top-3 left-6 bg-primary text-white px-3 py-0.5 font-headline font-bold text-sm uppercase tracking-[0.12em]">Most popular</span>' : '') +
             '<span class="material-symbols-outlined text-3xl text-primary">' + esc(t.icon) + '</span>' +
             '<span class="mt-3 font-headline font-bold text-2xl uppercase tracking-wide">' + esc(t.name) + '</span>' +
-            '<span class="mt-2 flex items-baseline gap-1"><span class="font-headline font-black text-5xl tracking-tight">$' + t.price + '</span><span class="font-body text-lg text-on-surface/60">/ ' + esc(t.per) + '</span></span>' +
+            (t.quote ? '<span class="mt-2 font-body text-lg text-on-surface/60">Starting at</span>' : '') + '<span class="' + (t.quote ? '' : 'mt-2') + ' flex flex-wrap items-baseline gap-1">' + '<span class="font-headline font-black text-5xl tracking-tight">$' + t.price.toLocaleString("en-US") + '</span><span class="font-body text-lg text-on-surface/60">/ ' + esc(t.per) + '</span></span>' +
             '<ul class="mt-5 space-y-2 font-body text-lg text-on-surface/80 flex-1">' + t.perks.map(function (p) { return '<li class="flex gap-2"><span class="material-symbols-outlined text-primary text-xl mt-0.5">check</span><span>' + esc(p) + '</span></li>'; }).join("") + '</ul>' +
-            '<span class="bs-pick mt-6 block text-center border-2 border-primary text-primary px-4 py-3 font-headline font-bold uppercase tracking-[0.1em]">' + (on ? 'Selected' : 'Choose ' + esc(t.name)) + '</span></button>';
+            '<span class="bs-pick mt-6 block text-center border-2 border-primary text-primary px-4 py-3 font-headline font-bold uppercase tracking-[0.1em]">' + (on ? 'Selected' : t.quote ? 'Request a quote' : 'Choose ' + esc(t.name)) + '</span></button>';
         }).join("");
         var t = tier(pick);
-        document.getElementById("bsSummary").textContent = t ? t.name + " · $" + t.price + " / " + t.per : "Pick a tier above";
+        document.getElementById("bsSummary").textContent = t ? t.name + " · " + price(t) : "Pick a tier above";
+        if (!btn.disabled) btn.textContent = btnText();
       }
       box.addEventListener("click", function (e) { var b = e.target.closest("[data-tier]"); if (!b) return; pick = b.getAttribute("data-tier"); msg.textContent = ""; draw(); });
       if (cat) document.getElementById("bsCategory").value = cat;
@@ -357,15 +360,16 @@
           .then(function (d) {
             if (!d.ok) throw new Error(d.error || "Something went wrong. Please try again.");
             var t = tier(pick);
-            if (t && t.link) { location.href = t.link + (t.link.indexOf("?") < 0 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(data.email) + "&client_reference_id=" + encodeURIComponent(d.id || ""); return; }
+            if (t && t.link && !t.quote) { location.href = t.link + (t.link.indexOf("?") < 0 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(data.email) + "&client_reference_id=" + encodeURIComponent(d.id || ""); return; }
             form.classList.add("hidden");
             document.getElementById("bsDoneName").textContent = data.contact.split(" ")[0];
             document.getElementById("bsDoneBiz").textContent = data.business;
-            document.getElementById("bsDoneTier").textContent = t.name + ", $" + t.price + " / " + t.per;
+            document.getElementById("bsDoneTier").textContent = t.name + ", " + price(t);
+            if (t.quote) document.getElementById("bsDoneNext").textContent = "with a custom quote for your package, and we'll call you to go over it.";
             document.getElementById("bsDoneEmail").textContent = data.email;
             var done = document.getElementById("bsDone"); done.classList.remove("hidden"); done.scrollIntoView({ behavior: "smooth", block: "start" }); done.focus({ preventScroll: true });
           })
-          .catch(function (x) { msg.textContent = x.message || "We couldn't send that. Please try again."; btn.disabled = false; btn.textContent = "Become a sponsor"; });
+          .catch(function (x) { msg.textContent = x.message || "We couldn't send that. Please try again."; btn.disabled = false; btn.textContent = btnText(); });
       });
     })();
     </script>

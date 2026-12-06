@@ -303,7 +303,7 @@
         a.download = "tup-reader-signups-" + new Date().toISOString().slice(0, 10) + ".csv";
         a.click();
       });
-      var sponsors = [], TIER = { listing: "Sponsor Listing", featured: "Featured Sponsor", news: "News Sponsor" };
+      var sponsors = [], TIER = { listing: "Sponsor Listing", featured: "Featured Sponsor", news: "News Sponsor", partner: "Presenting Partner (quote)" };
       function loadSponsors() {
         fetch("/api/sponsors?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
           if (!d.ok) return;

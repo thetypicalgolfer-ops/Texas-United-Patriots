@@ -7,7 +7,7 @@ import { get, list, put } from "@vercel/blob";
 import crypto from "node:crypto";
 
 const PREFIX = "sponsor-apps/";
-const TIERS = new Set(["listing", "featured", "news"]);
+const TIERS = new Set(["listing", "featured", "news", "partner"]);
 const CATS = new Set(["guns", "gear", "church", "club", "local"]);
 const isAdmin = (req) => {
   const k = String(req.headers["x-admin-key"] || "");
