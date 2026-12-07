@@ -153,3 +153,18 @@
 }
 @media(min-width:1100px){.ed-price{font-size:30px}}
 .ed-price{white-space:nowrap}
+
+/* hero photo (Bart, 2026-12-06: "i still want the hero image up on the sponsor page it look lame if its just white"):
+   the Texas flag behind the headline, darkened so the white type reads. */
+.ed-hero{position:relative;overflow:hidden;background:#0a0c10;border-bottom:0;color:#fff;padding:136px 0 52px}
+@media(min-width:768px){.ed-hero{padding:190px 0 90px}}
+.ed-hero::before{content:"";position:absolute;inset:0;background:url("texas_flag_hero.png") center/cover no-repeat;opacity:.42}
+.ed-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.55) 0%,rgba(10,12,16,.82) 100%)}
+@media(min-width:768px){.ed-hero::after{background:linear-gradient(90deg,rgba(10,12,16,.96) 0%,rgba(10,12,16,.8) 50%,rgba(10,12,16,.25) 100%)}}
+.ed-hero .ed-wrap{position:relative;z-index:1}
+.ed-hero .ed-kick{color:#ff6b80}
+.ed-hero .ed-kick::before{background:#ff6b80}
+.ed-hero .ed-h1{color:#fff}
+.ed-hero .ed-dek{color:rgba(255,255,255,.82)}
+.ed-hero .ed-btn{background:#bf0a30}
+.ed-hero .ed-btn:hover{background:#d61a40}
