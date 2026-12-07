@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "supreme-court-home-prayer-case-grand-university-heights": [
+  ("When does the Supreme Court hear Grand v. City of University Heights?", "Oral argument is scheduled for December 9, 2026. A ruling is expected before the Court's term ends next summer."),
+  ("What is the case actually about?", "The Court is deciding whether Daniel Grand had to finish an Ohio city's zoning and permit process before suing over a cease-and-desist letter that threatened him with prosecution for hosting a home prayer group, or whether he could go straight to federal court once the city threatened him."),
+  ("Does this case affect Texas?", "Texas has no comparable case before the Court, but the ruling will set the rule nationwide for how cities can use zoning threats against home Bible studies, prayer groups and similar private religious gatherings.")],
+ "texas-teacher-certification-survives-dei-review": [
+  ("What did the Texas State Board for Educator Certification decide?", "On December 3, 2026, it concluded that National Board Certification does not violate the state's DEI ban, so certified teachers keep qualifying for raises of up to $9,000 under the Teacher Incentive Allotment."),
+  ("How many Texas teachers hold National Board Certification?", "Roughly 1,200 out of about 382,000 Texas teachers, less than 1 percent, hold the credential."),
+  ("Is the Teacher Incentive Allotment program guaranteed to continue?", "Not necessarily. Governor-elect Gina Hinojosa has said she wants to shift toward a pay model that raises salaries for all teachers, which could change how the allotment works when the Legislature convenes January 12, 2027.")],
  "fort-hood-shooter-nidal-hasan-executed-firing-squad": [
   ("When was Nidal Hasan executed?", "Nidal Hasan was executed by firing squad on Saturday, December 5, 2026, at Fort Hood, Texas, and was pronounced dead at 1:17 p.m. CST."),
   ("Why was Nidal Hasan sentenced to death?", "Hasan, a former Army major and psychiatrist, killed 13 people and wounded more than 30 others in a November 5, 2009 shooting at Fort Hood. A court-martial convicted him on all counts in 2013 and sentenced him to death."),
