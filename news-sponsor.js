@@ -1,5 +1,5 @@
 /* TUP "Brought to you by" line on the daily Texas news (Bart, 2026-12-06: "build the brought to you by line and
-   push it"). The perk the News Sponsor ($249) and Presenting Partner tiers sell.
+   push it"). The perk the News Sponsor ($500) and Presenting Partner tiers sell.
 
    Where it shows: every article page (under the share bar, above the story) and the home page Breaking band.
    Who it shows: sponsors in /sponsors.js marked news: true (News Sponsor) or news: "partner" (Presenting Partner).
