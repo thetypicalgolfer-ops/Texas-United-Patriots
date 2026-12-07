@@ -1218,7 +1218,7 @@
                 opts.sort(function (a, b) { return (a.m === 'monthly' ? 0 : 1) - (b.m === 'monthly' ? 0 : 1) || b.p.years - a.p.years; });
                 var pick = opts.length ? (opts.filter(function (x) { return x.p.best; })[0] || opts[0]).key : null;
                 function termLine(x) {
-                    if (x.m === 'full') return 'Renews at the same price every ' + (x.p.years === 1 ? 'year' : x.p.years + ' years') + ' until you cancel.';
+                    if (x.m === 'full') return (x.o.trialDays ? x.o.trialDays + ' days free, then ' + money(x.o.price) + '. ' : '') + 'Renews at the same price every ' + (x.p.years === 1 ? 'year' : x.p.years + ' years') + ' until you cancel.';
                     var start = x.o.trialDays ? x.o.trialDays + ' days free, then ' + money(x.o.price) + '/month.' : money(x.o.price) + '/month.';
                     return x.p.years === 1 ? start + ' Renews monthly until you cancel.' : start + ' You agree to ' + x.p.years * 12 + ' monthly payments, then it continues month to month until you cancel.';
                 }

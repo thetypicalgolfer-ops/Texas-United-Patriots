@@ -280,7 +280,7 @@
         .mp-price b { font: 700 30px/1 'Oswald', sans-serif; letter-spacing: -.01em; }
         .mp-price span { font: 500 14px/1 'Public Sans', sans-serif; color: #47464f; }
         .mp-sub { margin-top: 6px; font: 400 14px/1.4 'Public Sans', sans-serif; color: #47464f; }
-        .mp-save { margin-top: 8px; display: inline-block; font: 700 12px/1 'Public Sans', sans-serif; color: #0f6b2f; background: #e7f4ea; padding: 5px 8px; border-radius: 4px; }
+        .mp-save { margin-top: 8px; margin-right: 6px; display: inline-block; font: 700 12px/1 'Public Sans', sans-serif; color: #0f6b2f; background: #e7f4ea; padding: 5px 8px; border-radius: 4px; }
         .mp-trial { margin-top: 8px; display: inline-block; font: 700 12px/1 'Public Sans', sans-serif; color: #5d0011; background: #fbe9ea; padding: 5px 8px; border-radius: 4px; }
         .mp-form { margin-top: 20px; background: #0a0c10; color: #fff; border-radius: 10px; padding: 20px 18px; display: grid; gap: 12px; }
         @media (min-width: 768px) { .mp-form { padding: 26px 28px; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 14px; } .mp-form .mp-note, .mp-form .mp-err { grid-column: 1 / -1; } }
@@ -347,6 +347,7 @@
           var months = p.years * 12, save = p.monthly.price * months - o.price;
           sub = "Billed " + (p.years === 1 ? "once a year" : "once every " + p.years + " years") + " &middot; " + money(o.price / months) + "/mo";
           if (save >= 1) extra = '<span class="mp-save">Save ' + money(save) + "</span>";
+          if (o.trialDays) extra += '<span class="mp-trial">First ' + o.trialDays + " days free</span>";
         }
         b.innerHTML = (p.best ? '<span class="mp-badge">Best value</span>' : "") +
           '<span class="mp-top"><span class="mp-term">' + term(p.years) + '</span><span class="mp-dot" aria-hidden="true"></span></span>' +
@@ -367,7 +368,7 @@
         });
         var sel = PLANS.filter(function (p) { return p.id === pick; })[0];
         document.getElementById("mpPlanNote").textContent = !sel ? "" : mode === "full"
-          ? "Renews at the same price at the end of each term until you cancel."
+          ? (sel.full.trialDays ? sel.full.trialDays + " days free, then " + money(sel.full.price) + ". " : "") + "Renews at the same price at the end of each term until you cancel."
           : sel.years === 1 ? "Renews monthly until you cancel."
           : "You agree to " + sel.years * 12 + " monthly payments of " + money(sel.monthly.price) + ", then it continues month to month until you cancel.";
         var both = on("monthly").length && on("full").length;
