@@ -154,6 +154,46 @@
             .flip.is-flipped .flip-back { visibility: visible; }
             .flip.is-flipped .flip-front { visibility: hidden; }
         }
+
+        /* Compact, editorial issue cards (Bart, 2026-12-07: "too clunky and big… way too big on the phone…
+           make it look professional"). Smaller type and padding, no giant watermark icon, a thin red rule,
+           priority as a small tag. Tailwind's CDN styles load after this, so the overrides are scoped to .flip. */
+        .flip .flip-face { padding: 1.5rem 1.6rem 1.25rem; border-top: 3px solid #bf0a30; }
+        .flip .flip-mark { display: none; }
+        .flip .flip-face > .flex { gap: .8rem; margin-bottom: .85rem; align-items: center; }
+        .flip .flip-face > .flex > .material-symbols-outlined { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: #f3f5f8; color: #bf0a30; }
+        .flip .flip-back > .flex > .material-symbols-outlined { background: rgba(255,255,255,.08); color: #fff; }
+        .flip .flip-face h2, .flip .flip-face h3 { font-size: 1.2rem; line-height: 1.15; letter-spacing: .01em; font-weight: 800; }
+        .flip .flip-lead { font-size: 1.2rem; line-height: 1.4; margin-bottom: 1.1rem; max-width: 36ch; color: #334155; }
+        .flip .flip-back > p { font-size: 1rem; line-height: 1.6; margin-bottom: 1.1rem; color: rgba(255,255,255,.88); }
+        .flip .flip-foot { padding-top: .8rem; border-top: 1px solid #e2e8f0; gap: 10px; }
+        .flip .flip-back .flip-foot { border-top-color: rgba(255,255,255,.14); }
+        .flip .flip-foot > p { font-size: .72rem; line-height: 1; letter-spacing: .14em; padding: .4rem .55rem; background: #fbe9ec; color: #9a0826; }
+        .flip .flip-back .flip-foot > p { background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
+        .flip .flip-cue { font-size: 12px; letter-spacing: .12em; }
+        .flip .flip-cue .material-symbols-outlined { font-size: 16px; }
+        .flip:hover .flip-front, .flip:focus-visible .flip-front { box-shadow: 0 14px 30px -16px rgba(11, 27, 51, .35); }
+        .issues-sec { padding-block: 4rem; }
+        .issues-grid { max-width: 1120px; margin-inline: auto; gap: 1.25rem; }
+        @media (max-width: 767px) {
+            .flip .flip-face { align-self: start; }
+            .flip .flip-in { height: auto; transition: transform 550ms cubic-bezier(0.7, 0, 0.3, 1), height 550ms cubic-bezier(0.7, 0, 0.3, 1); }
+            .flip .flip-face[aria-hidden="true"] { pointer-events: none; }
+            .flip .flip-front .flip-lead { flex: none; }
+            .flip .flip-front .flip-foot { margin-top: auto; }
+        }
+        @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .flip .flip-in { transition: none; } }
+        @media (max-width: 640px) {
+            .issues-sec { padding-block: 2rem 2.5rem; }
+            .issues-grid { gap: .85rem; }
+            .flip .flip-face { padding: 1.05rem 1.1rem .95rem; }
+            .flip .flip-face > .flex { gap: .65rem; margin-bottom: .6rem; }
+            .flip .flip-face > .flex > .material-symbols-outlined { width: 34px; height: 34px; font-size: 19px; }
+            .flip .flip-face h2, .flip .flip-face h3 { font-size: 1.02rem; }
+            .flip .flip-lead { font-size: 1.05rem; margin-bottom: .8rem; }
+            .flip .flip-back > p { font-size: .94rem; line-height: 1.55; margin-bottom: .8rem; }
+            .flip .flip-foot { padding-top: .65rem; }
+        }
     </style>
 <style id="tup-bar">
 .tup-bar{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:#002868!important;box-shadow:0 6px 22px rgba(0,16,48,.28)!important}
@@ -284,9 +324,9 @@
 
     <!-- Issues Grid -->
     <main>
-        <section class="py-24 bg-white">
+        <section class="issues-sec bg-white">
             <div class="container mx-auto px-6 md:px-12">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="issues-grid grid grid-cols-1 md:grid-cols-2">
 
                     <div class="reveal reveal-up flip" role="button" tabindex="0" aria-pressed="false" aria-label="Education & Parental Rights: tap to read the full issue">
                         <div class="flip-in">
@@ -677,12 +717,25 @@
 
     <script>
         // Issue cards: tap/click or Enter/Space flips the card; tap again flips it back.
+        // On a phone (one column) the card is only as tall as the side showing, and grows or shrinks as it flips.
+        var oneCol = window.matchMedia('(max-width: 767px)');
+        function fitCard(card) {
+            var inner = card.querySelector('.flip-in');
+            if (!oneCol.matches) { inner.style.height = ''; return; }
+            var face = card.querySelector(card.classList.contains('is-flipped') ? '.flip-back' : '.flip-front');
+            inner.style.height = face.offsetHeight + 'px';
+        }
+        function fitAll() { document.querySelectorAll('.flip').forEach(fitCard); }
+        window.addEventListener('resize', fitAll);
+        window.addEventListener('load', fitAll);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
         document.querySelectorAll('.flip').forEach(function (card) {
             function toggle() {
                 var on = card.classList.toggle('is-flipped');
                 card.setAttribute('aria-pressed', on ? 'true' : 'false');
                 card.querySelector('.flip-front').setAttribute('aria-hidden', on ? 'true' : 'false');
                 card.querySelector('.flip-back').setAttribute('aria-hidden', on ? 'false' : 'true');
+                fitCard(card);
             }
             card.addEventListener('click', toggle);
             card.addEventListener('keydown', function (e) {
