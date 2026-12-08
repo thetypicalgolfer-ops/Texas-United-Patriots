@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "supreme-court-parents-right-to-sue-gender-secrecy-law": [
+  ("What is International Partners for Ethical Care v. Ferguson about?", "It is a Supreme Court case asking whether parents have the legal right to sue over a Washington state law that lets shelters avoid telling parents when a runaway teen is seeking gender-related care."),
+  ("Did the Supreme Court rule on whether Washington's law is constitutional?", "No. The justices only considered whether the parents have standing to sue in the first place. Lower courts said the parents had not shown real harm because none of their own children had used the law. A ruling on standing is expected by late June or early July 2027."),
+  ("Does Texas have a law like Washington's?", "No, but the Supreme Court's ruling on when parents can sue over a law that sidelines them could affect how every state's runaway-youth and shelter laws, including any in Texas, can be challenged in court.")],
+ "washington-judge-blocks-girls-sports-initiative": [
+  ("What did Washington's Initiative 638 do?", "It required students to verify the sex they were assigned at birth before joining a girls' school sports team, through a genetic test, hormone test, or physical exam. Voters approved it on November 3, 2026, with about 56 percent of the vote."),
+  ("Why did a judge block it?", "Opponents sued, arguing the measure violates privacy and equal-rights protections in the Washington state constitution. A superior court judge issued a temporary order blocking the law hours before it was due to take effect on December 3, 2026. The block is not a final ruling."),
+  ("Does Texas have a similar law?", "Yes. Texas House Bill 25, signed by Governor Greg Abbott in October 2021 and in effect since January 2022, requires public school students to compete on sports teams according to the biological sex on their original birth certificate.")],
  "supreme-court-home-prayer-case-grand-university-heights": [
   ("When does the Supreme Court hear Grand v. City of University Heights?", "Oral argument is scheduled for December 9, 2026. A ruling is expected before the Court's term ends next summer."),
   ("What is the case actually about?", "The Court is deciding whether Daniel Grand had to finish an Ohio city's zoning and permit process before suing over a cease-and-desist letter that threatened him with prosecution for hosting a home prayer group, or whether he could go straight to federal court once the city threatened him."),
