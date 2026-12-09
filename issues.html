@@ -106,6 +106,9 @@
         @media (min-width: 640px) { .share-bar { flex-direction: row; align-items: center; } }
         .share-bar .share-label { font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.3em; text-transform: uppercase; color: #5d0011; }
         .share-bar .share-icons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        /* Phones: the strip is centred, so centre the buttons under the label (Bart, 2026-12-09); the label's
+           letter-spacing leaves a trailing gap, padded back so the words sit truly centred. */
+        @media (max-width: 639px) { .text-center > .share-bar .share-icons { justify-content: center; } .text-center > .share-bar .share-label { padding-left: 0.3em; } }
         .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e5e7eb; background: #fff; color: #1a1c1c; transition: all 0.2s ease; cursor: pointer; }
         .share-btn:hover { color: #fff; border-color: transparent; transform: translateY(-2px); }
         .share-btn svg { width: 18px; height: 18px; fill: currentColor; }
