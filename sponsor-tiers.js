@@ -6,17 +6,18 @@
 // price: whole dollars a month (for a quote tier, the starting price shown as "From $1,000").
 // link: Rick's Stripe Payment Link for that tier. Blank = the sign-up is saved and TUP emails the sponsor to pay;
 // filled = after the form is saved, the sponsor goes straight to Stripe to pay.
+// Links from Samantha (Stripe), 2026-12-09, each checked live: $99 / $249 / $500 billed monthly, no trial.
 window.TUP_SPONSOR_TIERS = [
   {
-    id: "listing", name: "Sponsor Listing", price: 99, per: "month", icon: "storefront", link: "",
+    id: "listing", name: "Sponsor Listing", price: 99, per: "month", icon: "storefront", link: "https://buy.stripe.com/fZu4gA7L47gPg3x14f4Rq05",
     perks: ["Your business on the TUP Sponsors page", "Your logo, city and what you do", "One tap straight to your website", "Listed in your category"],
   },
   {
-    id: "featured", name: "Featured Sponsor", price: 249, per: "month", icon: "star", best: true, link: "",
+    id: "featured", name: "Featured Sponsor", price: 249, per: "month", icon: "star", best: true, link: "https://buy.stripe.com/4gM5kE5CW6cLbNhbIT4Rq06",
     perks: ["Everything in Sponsor Listing", "Top of the Sponsors page", "Bigger card with the Featured badge", "First in your category"],
   },
   {
-    id: "news", name: "News Sponsor", price: 500, per: "month", icon: "newspaper", link: "",
+    id: "news", name: "News Sponsor", price: 500, per: "month", icon: "newspaper", link: "https://buy.stripe.com/8x28wQ5CW6cL3gL4gr4Rq07",
     perks: ["Everything in Featured Sponsor", "\"Brought to you by\" your business on our daily Texas news", "Your name in front of every morning's readers"],
   },
   // Bigger companies (Bart, 2026-12-06: "for like big companies, how can we work this out?… yes add the presenting

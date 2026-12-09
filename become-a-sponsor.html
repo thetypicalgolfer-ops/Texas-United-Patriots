@@ -279,7 +279,7 @@
         </div>
     </section>
 
-    <script src="./sponsor-tiers.js"></script>
+    <script src="./sponsor-tiers.js?v=2"></script>
     <script>
     (function () {
       var TIERS = window.TUP_SPONSOR_TIERS || [];
@@ -289,7 +289,7 @@
       function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
       function tier(id) { return TIERS.filter(function (t) { return t.id === id; })[0]; }
       function price(t) { return (t.quote ? "starting at $" : "$") + t.price.toLocaleString("en-US") + " / " + t.per; }
-      function btnText() { var t = tier(pick); return t && t.quote ? "Request a quote" : "Become a sponsor"; }
+      function btnText() { var t = tier(pick); return t && t.quote ? "Request a quote" : t && t.link ? "Continue to secure payment" : "Become a sponsor"; }
       function draw() {
         box.innerHTML = TIERS.map(function (t) {
           var on = t.id === pick;
