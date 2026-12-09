@@ -93,6 +93,19 @@ for a in A + extra:
             break
     write(f, s)
 
+# 4b. Speed: the first photo on a page loads first (article heroes, news fronts, homepage)
+def first_photo_first(f, pick):
+    s = open(f).read()
+    m = pick(s)
+    if not m or "fetchpriority" in m.group(0):
+        return
+    tag = m.group(0).replace(' loading="lazy"', "").replace("<img ", '<img fetchpriority="high" ', 1)
+    write(f, s[:m.start()] + tag + s[m.end():])
+for f in glob.glob("articles/*.html"):
+    first_photo_first(f, lambda s: re.search(r'<img\b[^>]*h-\[50vh\][^>]*>', s) or re.search(r'<img\b[^>]*>', s[s.find("<main"):] and s) )
+for f in ["news.html"] + glob.glob("news/*.html"):
+    first_photo_first(f, lambda s: re.search(r'<img\b[^>]*>', s))
+
 # 5. WebSite schema on the homepage (site name in Google results)
 idx = open("index.html").read()
 if "data-website-ld" not in idx:
