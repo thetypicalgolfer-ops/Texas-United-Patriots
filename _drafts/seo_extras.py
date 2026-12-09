@@ -106,6 +106,32 @@ for f in glob.glob("articles/*.html"):
 for f in ["news.html", "national.html"] + glob.glob("news/*.html"):
     first_photo_first(f, lambda s: re.search(r'<img\b[^>]*>', s))
 
+# 4c. Dates back on every story (Bart, 2026-12-09: "put the dates back on"; reverses the 2026-11-30 no-dates rule).
+#     Always rewritten from the story list (or the page's own datePublished), so a page copied from a template
+#     can never keep the template's date.
+for f in glob.glob("articles/*.html"):
+    s = open(f).read()
+    slug = os.path.basename(f)[:-5]
+    a = next((x for x in A if x["slug"] == slug), None)
+    if a:
+        d = iso(a["date"])
+    else:
+        m = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', s)
+        if not m:
+            continue
+        d = datetime.date.fromisoformat(m.group(1))
+    tag = (f'<time data-pubdate datetime="{d.isoformat()}" class="font-headline font-bold text-lg uppercase tracking-wider '
+           f'text-on-surface-variant">{d.strftime("%B")} {d.day}, {d.year}</time>\n                            <span data-pubdate-sep class="text-slate-300">|</span>\n                            ')
+    s2 = re.sub(r'<time data-pubdate[^>]*>[^<]*</time>\s*<span data-pubdate-sep[^>]*>\|</span>\s*', "", s)
+    s2, n = re.subn(r'<div class="flex (?:flex-wrap )?items-center gap-4 mb-10 border-b border-slate-200 pb-8">(\s*)(<span class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant">\d+ min read</span>)',
+                    lambda m: '<div class="flex flex-wrap items-center gap-4 mb-10 border-b border-slate-200 pb-8">' + m.group(1) + tag + m.group(2), s2, count=1)
+    if not n:
+        print("no byline found:", f)
+    # on phones the byline wraps after the read time: hide the divider that would start the second line
+    s2 = re.sub(r'<span class="text-slate-300">\|</span>(\s*<span class="font-headline font-bold text-lg uppercase tracking-wider text-primary">)',
+                r'<span class="hidden sm:inline text-slate-300">|</span>\1', s2, count=1)
+    write(f, s2)
+
 # 5. WebSite schema on the homepage (site name in Google results)
 idx = open("index.html").read()
 if "data-website-ld" not in idx:
@@ -129,4 +155,49 @@ if pick:
     assert marker in nat
     nat = nat.replace(marker, grid + marker, 1)
 write("national.html", nat)
+# 7. Phones get phone-size photos (Bart, 2026-12-09: "do the next speed step"). Each local .webp wider than 600 px
+#     gets 480/800/1200-wide copies (<name>-w480.webp …, made with ffmpeg, which the daily job already uses), and
+#     every <img> showing it gets srcset + sizes so a phone downloads only the size it needs.
+import subprocess
+WIDTHS = (480, 800, 1200)
+def width_of(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
+    try:
+        return int(r.stdout.strip().split()[0])
+    except Exception:
+        return 0
+_w = {}
+def variants(name):
+    """[(file, width), …] smallest first, including the original; [] if the photo is too small to bother."""
+    if name in _w:
+        return _w[name]
+    src = name + ".webp"
+    W = width_of(src) if os.path.exists(src) else 0
+    out = []
+    if W > 600:
+        for w in WIDTHS:
+            if w < W:
+                v = f"{name}-w{w}.webp"
+                if not os.path.exists(v):
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", f"scale={w}:-2", "-c:v", "libwebp", "-quality", "72", v], check=True)
+                out.append((v, w))
+        out.append((src, W))
+    _w[name] = out
+    return out
+IMG = re.compile(r'<img\b[^>]*\bsrc="(\./|\.\./)?([A-Za-z0-9_-]+)\.webp"[^>]*>')
+for f in glob.glob("*.html") + glob.glob("articles/*.html") + glob.glob("news/*.html"):
+    s = open(f).read()
+    def add_srcset(m):
+        tag, pre, name = m.group(0), m.group(1) or "", m.group(2)
+        if "srcset=" in tag or re.search(r"-w\d+$", name):
+            return tag
+        vs = variants(name)
+        if not vs:
+            return tag
+        sizes = "100vw" if "h-[50vh]" in tag else "(min-width: 1024px) 50vw, 100vw"
+        ss = ", ".join(f"{pre}{v} {w}w" for v, w in vs)
+        return tag.replace("<img ", f'<img srcset="{ss}" sizes="{sizes}" ', 1)
+    write(f, IMG.sub(add_srcset, s))
+
 print(f"seo_extras: {len(A)} articles · sitemap +{add.count('<url>')} · news-sitemap {len(fresh)} · feed {min(30, len(A))} · national +{len(pick)}")

@@ -176,7 +176,7 @@ def build_page(a):
     tpl = open(f"articles/{SRC}.html").read()
     old_t = re.search(r"<title>(.*?) — Texas United Patriots</title>", tpl).group(1)
     old_d = re.search(r'<meta name="description" content="([^"]*)"', tpl).group(1)
-    old_img = re.search(r'<img (?:fetchpriority="high" )?alt="[^"]*" class="w-full h-\[50vh\] object-cover" src="\.\./[^"]+"/>', tpl).group(0)  # seo_extras adds fetchpriority
+    old_img = re.search(r'<img [^>]*?alt="[^"]*" class="w-full h-\[50vh\] object-cover" src="\.\./[^"]+"/>', tpl).group(0)  # seo_extras adds srcset/sizes/fetchpriority
     old_label = re.search(r'uppercase px-3 py-1 mb-6">([^<]+)</span>', tpl).group(1)
     tpl = re.sub(r'\s*<script type="application/ld\+json" data-seo>.*?</script>', "", tpl, flags=re.S)
     s = tpl.replace(old_t, E(a["title"].strip())).replace(old_d, E(a["desc"].strip()))
