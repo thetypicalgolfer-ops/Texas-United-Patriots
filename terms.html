@@ -92,6 +92,9 @@
 .tup-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#bf0a30;transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .tup-menu a:hover::after,.tup-menu a.text-primary::after{transform:scaleX(1)}
 .tup-red{flex:1;background:#bf0a30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,2vw,40px);font:700 clamp(17px,1.15vw,22px) "Libre Franklin","Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.tup-acts{display:flex;align-items:center;gap:clamp(14px,1.4vw,26px)}
+.tup-signin{color:#fff!important;text-decoration:none;white-space:nowrap;font-weight:800;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;line-height:1}
+.tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
 .tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
@@ -144,7 +147,7 @@
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./members.html">Members</a>
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./gear.html">Gear</a>
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./about.html">About</a></div>
-            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><a class="tup-join" href="./members.html">Join the Movement</a></div>
+            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><span class="tup-acts"><a class="tup-signin" href="/sign-in.html">Sign in</a><a class="tup-join" href="./members.html">Join the Movement</a></span></div>
         </div>
     </nav>
     <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden fixed top-3 right-4 text-primary p-2 z-[80]"><span class="hamburger"><span></span><span></span><span></span></span></button>
@@ -193,6 +196,7 @@
             </a>
         </nav>
         <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+<a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
         </div>
     </div>
@@ -245,6 +249,7 @@
                 </ul>
                 <p><strong>Commitment plans.</strong> If you choose the 2-year or 3-year monthly plan, you agree to pay the monthly rate for the full 24 or 36 months. Those lower monthly rates are offered only in exchange for that commitment. After the commitment ends, your membership continues month to month at the same rate until you cancel.</p>
                 <p><strong>Renewal.</strong> Paid-in-full plans renew automatically at the end of each term, at the same price, unless you cancel before the renewal date. Monthly plans are charged every month to the payment method you gave at checkout. The 1-year monthly plan and every paid-in-full plan start with a 7-day free trial: you enter your card when you join, and your first charge ($2.99, or the full $29.99, $49.99 or $59.99) is made when the 7 days end unless you cancel first. Any other trial is shown at checkout.</p>
+                <p><strong>Signing in and devices.</strong> A membership is for one person. You sign in with the email you joined with and a password, on up to 3 devices at a time. To use a new device when 3 are signed in, you sign one of them out. Up to 6 new devices can be added to a membership in any 30 days, and a device not used for 60 days is signed out automatically. Sharing your sign-in with other people is not allowed, and we may reset or end a membership that is shared.</p>
                 <p>Payments are processed by Stripe. To cancel, use &ldquo;Manage or cancel&rdquo; on our <a href="./contact.html">Membership Help page</a>. Your access continues until the end of the period you have paid for. Prices may change, and we will tell you before any change applies to you.</p>
                 <h2>Third-Party Links</h2>
                 <p>This website may contain links to third-party websites. We do not control and are not responsible for the content, policies, or practices of any third-party site. Links are provided for convenience only and do not constitute an endorsement.</p>

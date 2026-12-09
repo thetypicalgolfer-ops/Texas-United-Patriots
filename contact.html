@@ -5,13 +5,13 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Membership Help — Texas United Patriots</title>
-    <meta name="description" content="Manage your Texas United Patriots membership: restore your access, change your plan, or cancel." />
+    <meta name="description" content="Manage your Texas United Patriots membership: sign in, change your plan, or cancel." />
     <link rel="canonical" href="https://texasunitedpatriots.org/contact.html" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Texas United Patriots" />
     <meta property="og:title" content="Membership Help — Texas United Patriots" />
-    <meta property="og:description" content="Manage your Texas United Patriots membership: restore your access, change your plan, or cancel." />
+    <meta property="og:description" content="Manage your Texas United Patriots membership: sign in, change your plan, or cancel." />
     <meta property="og:url" content="https://texasunitedpatriots.org/contact.html" />
     <meta property="og:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Texas United Patriots: faith, family and freedom in the Lone Star State" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Membership Help — Texas United Patriots" />
-    <meta name="twitter:description" content="Manage your Texas United Patriots membership: restore your access, change your plan, or cancel." />
+    <meta name="twitter:description" content="Manage your Texas United Patriots membership: sign in, change your plan, or cancel." />
     <meta name="twitter:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
     <link
         href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Libre+Franklin:wght@600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@900&family=Public+Sans:wght@400;700;800;900&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap"
@@ -92,6 +92,9 @@
 .tup-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#bf0a30;transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .tup-menu a:hover::after,.tup-menu a.text-primary::after{transform:scaleX(1)}
 .tup-red{flex:1;background:#bf0a30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,2vw,40px);font:700 clamp(17px,1.15vw,22px) "Libre Franklin","Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.tup-acts{display:flex;align-items:center;gap:clamp(14px,1.4vw,26px)}
+.tup-signin{color:#fff!important;text-decoration:none;white-space:nowrap;font-weight:800;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;line-height:1}
+.tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
 .tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
@@ -144,7 +147,7 @@
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./members.html">Members</a>
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./gear.html">Gear</a>
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./about.html">About</a></div>
-            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><a class="tup-join" href="./members.html">Join the Movement</a></div>
+            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><span class="tup-acts"><a class="tup-signin" href="/sign-in.html">Sign in</a><a class="tup-join" href="./members.html">Join the Movement</a></span></div>
         </div>
     </nav>
     <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden fixed top-3 right-4 text-primary p-2 z-[80]"><span class="hamburger"><span></span><span></span><span></span></span></button>
@@ -193,6 +196,7 @@
             </a>
         </nav>
         <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+<a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
         </div>
     </div>
@@ -212,7 +216,7 @@
                 Membership Help
             </h1>
             <p class="font-body italic text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl leading-snug">
-                Manage your Texas United Patriots membership: restore your access, change your plan, or cancel.
+                Manage your Texas United Patriots membership: sign in, change your plan, or cancel.
             </p>
         </div>
     </header>
@@ -223,11 +227,11 @@
     <section class="py-14 md:py-20 bg-white">
         <div class="container mx-auto px-6 md:px-12">
             <div class="grid md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
-                <a href="./member-welcome.html?restore=1" class="mh-card">
+                <a href="./sign-in.html" class="mh-card">
                     <span class="material-symbols-outlined mh-ic" style="font-variation-settings: 'FILL' 1;">lock_open</span>
-                    <span class="mh-t">Restore my access</span>
-                    <span class="mh-d">Already a member? Get back into the stories with the email you joined with.</span>
-                    <span class="mh-go">Restore access &rarr;</span>
+                    <span class="mh-t">Sign in</span>
+                    <span class="mh-d">Already a member? Sign in with your email and password on up to 3 devices, and see or sign out your devices.</span>
+                    <span class="mh-go">Sign in &rarr;</span>
                 </a>
                 <a href="./members.html" class="mh-card">
                     <span class="material-symbols-outlined mh-ic" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>

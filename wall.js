@@ -242,7 +242,7 @@
     // this guard once: with no client ids set the sheet showed an "or" leading to blank
     // space — a control implying a choice that does not exist.
     (HAS_PROVIDERS ? '  <div class="tup-or">or</div>' : ''),
-    '  <p class="tup-fine">Renews at $2.99 a month after your free month until you cancel. Already a member? <a href="/member-welcome.html?restore=1">Restore access</a>.</p>',
+    '  <p class="tup-fine">Renews at $2.99 a month after your free month until you cancel. Already a member? <a href="/sign-in.html">Sign in</a>.</p>',
     '  <p class="tup-fine">By continuing, you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>. We use your name and email to send you our updates. We do not sell your personal information.</p>',
     '  <div id="tup-providers"></div>',
     '</div>',

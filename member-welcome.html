@@ -113,6 +113,9 @@
 .tup-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#bf0a30;transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .tup-menu a:hover::after,.tup-menu a.text-primary::after{transform:scaleX(1)}
 .tup-red{flex:1;background:#bf0a30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,2vw,40px);font:700 clamp(17px,1.15vw,22px) "Libre Franklin","Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.tup-acts{display:flex;align-items:center;gap:clamp(14px,1.4vw,26px)}
+.tup-signin{color:#fff!important;text-decoration:none;white-space:nowrap;font-weight:800;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;line-height:1}
+.tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
 .tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
@@ -165,7 +168,7 @@
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./members.html">Members</a>
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./gear.html">Gear</a>
             <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./about.html">About</a></div>
-            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><a class="tup-join" href="./members.html">Join the Movement</a></div>
+            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><span class="tup-acts"><a class="tup-signin" href="/sign-in.html">Sign in</a><a class="tup-join" href="./members.html">Join the Movement</a></span></div>
         </div>
     </nav>
     <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden fixed top-3 right-4 text-primary p-2 z-[80]"><span class="hamburger"><span></span><span></span><span></span></span></button>
@@ -209,6 +212,7 @@
             </a>
         </nav>
         <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+<a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
         </div>
 
@@ -218,61 +222,31 @@
     <p class="text-xs font-bold tracking-[0.25em] uppercase text-[#bf0a30]" id="mw-kicker">Texas United Patriots</p>
     <h1 class="mt-3 font-headline text-4xl md:text-5xl font-black text-[#002868]" id="mw-title">One moment…</h1>
     <p class="mt-5 text-lg leading-relaxed text-slate-700" id="mw-text">Confirming your membership.</p>
-    <form id="mw-form" class="mt-8 text-left" hidden novalidate>
-      <label for="mw-email" class="block text-xs font-bold tracking-[0.2em] uppercase text-slate-600">The email you joined with</label>
-      <input id="mw-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required class="mt-2 w-full border border-slate-300 px-4 py-4 text-lg" placeholder="you@example.com">
-      <p id="mw-err" class="mt-3 text-sm text-[#bf0a30]" role="alert"></p>
-      <button type="submit" id="mw-btn" class="mt-4 w-full bg-[#002868] text-white font-bold uppercase tracking-[0.15em] text-sm px-8 py-4">Restore my access</button>
-      <p class="mt-4 text-sm text-slate-500 text-center">Not a member yet? Open any story and tap Join to start your free month.</p>
-    </form>
+    
     <a id="mw-go" href="/news.html" class="mt-8 inline-block bg-[#002868] text-white font-bold uppercase tracking-[0.15em] text-sm px-8 py-4" hidden>Keep reading</a>
     <p class="mt-6 text-sm text-slate-500" id="mw-fine" hidden>Your first 7 days are free, then $2.99 a month until you cancel.</p>
   </div>
 </main>
 <script>
-/* Where Stripe sends a new member after checkout, and "Already a member? Restore access" from the wall
-   (Bart, 2026-11-29; checked against Rick's Stripe from 2026-12-02). With ?session_id=… (Stripe's
-   {CHECKOUT_SESSION_ID}) her checkout is confirmed with Stripe; otherwise she restores with the email she joined
-   with. Either way /api/membership gives this browser a signed member pass, and she goes back to her story. */
+/* Where Stripe sends a new member after checkout (Bart, 2026-11-29; checked against Rick's Stripe from 2026-12-02).
+   With ?session_id=… (Stripe's {CHECKOUT_SESSION_ID}) her checkout is confirmed with Stripe and this device joins
+   her account; then she creates her password on /sign-in.html (Bart, 2026-12-09: sign in on up to 3 devices).
+   Without it, or for the old "Restore access" links, she goes to the sign-in page. */
 (function(){
   var $ = function (id) { return document.getElementById(id); };
-  var back = "/news.html";
-  try { var p = JSON.parse(localStorage.getItem("tup_member_pending") || "null"); if (p && /^\/articles\//.test(p.path)) back = p.path; } catch (e) {}
-  function welcome(title, text) {
-    $("mw-title").textContent = title; $("mw-text").textContent = text;
-    $("mw-form").hidden = true; $("mw-go").hidden = false; $("mw-go").href = back; $("mw-fine").hidden = false;
-    try { localStorage.removeItem("tup_member_pending"); } catch (e) {}
-  }
-  function askEmail(title, text) {
-    $("mw-title").textContent = title; $("mw-text").textContent = text; $("mw-form").hidden = false;
-    try { var r = JSON.parse(localStorage.getItem("tup_reader_v1") || "null"); if (r && r.email) $("mw-email").value = r.email; } catch (e) {}
-  }
-  function post(body) {
-    return fetch("/api/membership", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
-  }
   var sid = (location.search.match(/[?&]session_id=([^&]+)/) || [])[1];
-  if (sid) {
-    post({ session_id: decodeURIComponent(sid) }).then(function (j) {
-      if (j.ok) welcome("Welcome, member.", "Your membership is active. Every story on Texas United Patriots is open to you now.");
-      else askEmail("Almost there.", (j.error || "We couldn't confirm that checkout.") + " Enter the email you joined with.");
-    }, function () { askEmail("Almost there.", "We couldn't reach the membership system. Enter the email you joined with."); });
-  } else {
-    fetch("/api/membership", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.member) welcome("Welcome back.", "Your membership is active on this device. Every story is open to you.");
-      else askEmail(/restore=1/.test(location.search) ? "Restore your access." : "Welcome, member.", /restore=1/.test(location.search) ? "Enter the email you joined with and every story opens on this device." : "Thanks for joining. Enter the email you used at checkout to open every story on this device.");
-    }, function () { askEmail("Restore your access.", "Enter the email you joined with."); });
+  function stop(title, text) {
+    $("mw-title").textContent = title; $("mw-text").textContent = text;
+    $("mw-go").hidden = false; $("mw-go").href = "/sign-in.html"; $("mw-go").textContent = "Go to sign in";
   }
-  $("mw-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = $("mw-email").value.trim(), btn = $("mw-btn");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("mw-err").textContent = "Enter the email you joined with."; return; }
-    $("mw-err").textContent = ""; btn.disabled = true; btn.textContent = "Checking…";
-    post({ email: email }).then(function (j) {
-      if (j.ok) welcome("Welcome back.", "Your membership is active on this device. Every story is open to you.");
-      else { $("mw-err").textContent = j.error || "We couldn't find a membership for that email."; btn.disabled = false; btn.textContent = "Restore my access"; }
-    }, function () { $("mw-err").textContent = "We couldn't reach the membership system. Try again in a minute."; btn.disabled = false; btn.textContent = "Restore my access"; });
-  });
+  if (!sid) { location.replace("/sign-in.html"); return; }
+  fetch("/api/membership", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: decodeURIComponent(sid) }) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+    .then(function (j) {
+      if (j.ok) { location.replace("/sign-in.html?welcome=1"); return; }
+      if (j.full) return stop("Already signed in on 3 devices.", "Your membership is active. Sign in on this device and choose which of your 3 devices to replace.");
+      stop("Almost there.", (j.error || "We couldn't confirm that checkout.") + " If you already have a password, sign in.");
+    }, function () { stop("Almost there.", "We couldn't reach the membership system. Try again in a minute, or sign in."); });
 })();
 </script>
     <footer class="tf">

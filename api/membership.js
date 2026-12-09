@@ -1,38 +1,63 @@
 // Texas United Patriots paid membership, checked against Stripe (Bart, 2026-12-02: "make it all LIVE right away").
-// The membership is Rick's Stripe Payment Link: 7 days free (was 30 until 2026-12-04), then $2.99/month. This is the server half of the wall:
-//   POST {session_id}  → Stripe sends her back from checkout to /member-welcome.html?session_id=…; the session must be
-//                        complete with an active or trialing subscription. This browser gets a signed member pass.
-//   POST {email}       → "Already a member? Restore access": any active or trialing subscription on that email.
-//   GET                → is this browser a member? The pass is re-checked with Stripe once a day, so a cancelled
-//                        membership closes within a day.
-// The pass is an HttpOnly cookie signed with TUP_MEMBER_SECRET: { c: Stripe customer id, v: last verified (ms) }.
-// STRIPE_SECRET_KEY is Rick's restricted key, read-only on Customers, Subscriptions and Checkout Sessions.
+// Member sign-in on up to 3 devices (Bart, 2026-12-09: "members can already sign in… if they use different devices…
+// limit each member to 3 devices to avoid sharing… we don't want them sending out free… to every Tom, Dick and
+// Harry"). Every membership has an account: the email she joined with, a password, and at most 3 devices. A 4th
+// device must replace one of them, and at most 6 new devices can join one membership in any 30 days (her first 3
+// plus 3 changes), so one login can't be passed around by signing out and in. A device nobody has used for 60 days
+// frees its spot by itself.
+//
+//   GET                         → is this browser a member? (the wall). The pass is re-checked with Stripe daily
+//                                 and against her device list every 15 minutes, so a removed device closes fast.
+//   GET  ?account=1             → her account on this device: email, password set?, devices (this one marked).
+//   POST {session_id}           → Stripe sends her back from checkout; this device joins her account.
+//   POST {action:"signin", email, password}         → sign in on this device.
+//   POST {action:"replace", ticket, remove}         → her 3 spots are full: swap one out for this device.
+//   POST {action:"set_password", password, current?} → create (first time, on a signed-in device) or change it.
+//   POST {action:"remove", id}  → sign another device out.     POST {action:"signout"} → sign this device out.
+//   POST {action:"claim", email} → ONLY for a membership with no password and no signed-in device (joined before
+//                                  2026-12-09, or reset by Membership Help): the one-time setup by email, and she
+//                                  creates a password right away.
+//   POST {action:"admin", email, reset?} + x-admin-key → look up a member's sign-in, or reset it (Membership Help).
+//
+// The pass is an HttpOnly cookie signed with TUP_MEMBER_SECRET: { c: Stripe customer, d: device id, v: last Stripe
+// check, k: last device check }. Accounts are private blobs: accounts/<customer>.json, and account-email/<hash>.json
+// points an email at its customer. STRIPE_SECRET_KEY is Rick's restricted key, read-only on Customers, Subscriptions
+// and Checkout Sessions.
 import crypto from "node:crypto";
+import { get, put } from "@vercel/blob";
 
 const COOKIE = "tup_m";
-const MAX_AGE = 400 * 86400; // the pass lives long; it's re-verified daily
-const RECHECK_MS = 86400 * 1000;
+const MAX_AGE = 400 * 86400; // the pass lives long; it's re-verified
+const RECHECK_MS = 86400 * 1000; // Stripe: once a day
+const DEVICE_CHECK_MS = 15 * 60 * 1000; // her device list: every 15 minutes
+export const MAX_DEVICES = 3;
+export const MAX_NEW = 6; // new devices per 30 days: her first 3 plus 3 changes
+const NEW_WINDOW = 30 * 86400 * 1000;
+const STALE_MS = 60 * 86400 * 1000; // unused this long: the spot frees itself
+const LOCK_FAILS = 8, LOCK_MS = 15 * 60 * 1000; // wrong passwords before a 15-minute pause
 const LIVE = new Set(["active", "trialing", "past_due"]); // past_due: Stripe is still retrying her card
 
 const secret = () => process.env.TUP_MEMBER_SECRET || "";
 const sign = (body) => crypto.createHmac("sha256", secret()).update(body).digest("base64url");
-function makePass(customer) {
-  const body = Buffer.from(JSON.stringify({ c: customer, v: Date.now() })).toString("base64url");
-  return `${body}.${sign(body)}`;
-}
-function readPass(req) {
-  const m = String(req.headers.cookie || "").match(new RegExp(`(?:^|; )${COOKIE}=([^;]+)`));
-  if (!m || !secret()) return null;
-  const [body, mac] = m[1].split(".");
+const seal = (obj) => { const body = Buffer.from(JSON.stringify(obj)).toString("base64url"); return `${body}.${sign(body)}`; };
+function unseal(token) {
+  if (!token || !secret()) return null;
+  const [body, mac] = String(token).split(".");
   if (!body || !mac) return null;
   const want = sign(body);
   if (mac.length !== want.length || !crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(want))) return null;
-  try { const p = JSON.parse(Buffer.from(body, "base64url").toString()); return typeof p.c === "string" ? p : null; } catch { return null; }
+  try { return JSON.parse(Buffer.from(body, "base64url").toString()); } catch { return null; }
 }
-const setPass = (res, customer) =>
-  res.setHeader("Set-Cookie", `${COOKIE}=${makePass(customer)}; Max-Age=${MAX_AGE}; Path=/; HttpOnly; Secure; SameSite=Lax`);
+function readPass(req) {
+  const m = String(req.headers.cookie || "").match(new RegExp(`(?:^|; )${COOKIE}=([^;]+)`));
+  const p = m ? unseal(m[1]) : null;
+  return p && typeof p.c === "string" ? p : null;
+}
+const setPass = (res, p) =>
+  res.setHeader("Set-Cookie", `${COOKIE}=${seal({ c: p.c, d: p.d, v: p.v ?? Date.now(), k: p.k ?? Date.now() })}; Max-Age=${MAX_AGE}; Path=/; HttpOnly; Secure; SameSite=Lax`);
 const clearPass = (res) => res.setHeader("Set-Cookie", `${COOKIE}=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax`);
 
+/* ── Stripe ───────────────────────────────────────────────────────────────────────── */
 async function stripe(path) {
   const r = await fetch(`https://api.stripe.com/v1/${path}`, {
     headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` },
@@ -56,6 +81,107 @@ async function customerIsMember(customer) {
   const subs = await stripe(`subscriptions?customer=${encodeURIComponent(customer)}&status=all&limit=20`);
   return (subs.data || []).some((s) => LIVE.has(s.status));
 }
+async function memberCustomerForEmail(email) {
+  const found = await stripe(`customers?email=${encodeURIComponent(email)}&limit=10`);
+  for (const c of found.data || []) if (await customerIsMember(c.id)) return c.id;
+  return null;
+}
+
+/* ── Accounts (private blobs) ─────────────────────────────────────────────────────── */
+const emailKey = (email) => crypto.createHash("sha256").update(email.toLowerCase()).digest("hex").slice(0, 32);
+const acctPath = (c) => `accounts/${c.replace(/[^A-Za-z0-9_]/g, "")}.json`;
+const opts = (extra) => ({ access: "private", contentType: "application/json", addRandomSuffix: false, ...extra });
+async function readBlob(path) {
+  try {
+    const r = await get(path, { access: "private", useCache: false });
+    if (!r || r.statusCode !== 200) return null;
+    return { data: JSON.parse(await new Response(r.stream).text()), etag: r.blob.etag };
+  } catch (e) {
+    if (e?.name === "BlobNotFoundError" || /not.?found/i.test(String(e?.message))) return null;
+    throw e;
+  }
+}
+async function loadAccount(c) { const r = await readBlob(acctPath(c)); return r ? { acct: r.data, etag: r.etag } : null; }
+async function saveAccount(acct, etag) {
+  await put(acctPath(acct.c), JSON.stringify(acct), opts(etag ? { ifMatch: etag } : { allowOverwrite: true }));
+  await put(`account-email/${emailKey(acct.email)}.json`, JSON.stringify({ c: acct.c }), opts({ allowOverwrite: true }));
+}
+async function customerForEmail(email) { const r = await readBlob(`account-email/${emailKey(email)}.json`); return r?.data?.c || null; }
+// Change an account safely: read, change, write only if nobody else wrote in between (one retry).
+async function update(c, fn) {
+  for (let i = 0; i < 2; i++) {
+    const cur = await loadAccount(c);
+    if (!cur) return null;
+    const out = await fn(cur.acct);
+    try { await saveAccount(cur.acct, cur.etag); return { acct: cur.acct, out }; }
+    catch (e) { if (i === 1 || !/precondition|etag|match/i.test(String(e?.message) + e?.name)) throw e; }
+  }
+}
+async function emailForCustomer(c) { const cu = await stripe(`customers/${encodeURIComponent(c)}`); return String(cu.email || "").toLowerCase(); }
+async function ensureAccount(c, email) {
+  const cur = await loadAccount(c);
+  if (cur) return cur.acct;
+  const acct = { c, email: email || (await emailForCustomer(c)), pw: null, devices: [], adds: [], fails: [], created: new Date().toISOString() };
+  await saveAccount(acct, null);
+  return acct;
+}
+
+/* ── Devices ──────────────────────────────────────────────────────────────────────── */
+function deviceName(ua) {
+  ua = String(ua || "");
+  const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet")
+    : /Macintosh|Mac OS X/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows computer" : /CrOS/.test(ua) ? "Chromebook" : /Linux/.test(ua) ? "Linux computer" : "Device";
+  const br = /Edg\//.test(ua) ? "Edge" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "";
+  return br ? `${os} · ${br}` : os;
+}
+const now = () => Date.now();
+function prune(acct) { // forget devices unused for 60 days and old swap/fail records
+  const t = now();
+  acct.devices = (acct.devices || []).filter((d) => t - Date.parse(d.seen || d.added) < STALE_MS);
+  acct.adds = (acct.adds || []).filter((s) => t - Date.parse(s) < NEW_WINDOW);
+  acct.fails = (acct.fails || []).filter((s) => t - Date.parse(s) < LOCK_MS);
+}
+function addDevice(acct, req) {
+  const id = crypto.randomBytes(12).toString("base64url");
+  const iso = new Date().toISOString();
+  acct.adds.push(iso);
+  acct.devices.push({ id, name: deviceName(req.headers["user-agent"]), added: iso, seen: iso });
+  return id;
+}
+const publicDevices = (acct, mine) => (acct.devices || []).map((d) => ({ id: d.id, name: d.name, added: d.added, seen: d.seen, current: d.id === mine }));
+const swapsLeft = (acct) => Math.max(0, MAX_NEW - (acct.adds || []).length);
+const LIMIT = `This membership has added ${MAX_NEW} new devices in the last 30 days, which is the limit. Use one of your signed-in devices, or contact Membership Help and we'll sort it out.`;
+// Room on her account for this device? "full" = 3 devices signed in; "limit" = too many new devices this month.
+const room = (acct) => (acct.devices.length >= MAX_DEVICES ? "full" : acct.adds.length >= MAX_NEW ? "limit" : null);
+const fullTicket = (c) => seal({ t: "full", c, x: now() + 10 * 60 * 1000 });
+const full = (res, acct) => res.status(409).json({ ok: false, full: true, devices: publicDevices(acct, null), swapsLeft: swapsLeft(acct), ticket: fullTicket(acct.c),
+  error: `You're already signed in on ${MAX_DEVICES} devices. Pick one to sign out, and this device takes its place.` });
+// Put this device on her account (or report that her spots are full), then give it a pass.
+async function joinDevice(req, res, c, extra = {}) {
+  const r = await update(c, (acct) => { prune(acct); return room(acct) || addDevice(acct, req); });
+  if (r.out === "full") return full(res, r.acct);
+  if (r.out === "limit") return res.status(403).json({ ok: false, limit: true, error: LIMIT });
+  setPass(res, { c, d: r.out });
+  return res.json({ ok: true, member: true, needsPassword: !r.acct.pw, email: r.acct.email, ...extra });
+}
+
+/* ── Passwords ────────────────────────────────────────────────────────────────────── */
+const hashPw = (pw, salt = crypto.randomBytes(16).toString("base64url")) =>
+  new Promise((ok, no) => crypto.scrypt(pw, salt, 32, { N: 16384, r: 8, p: 1 }, (e, k) => (e ? no(e) : ok(`s1$${salt}$${k.toString("base64url")}`))));
+async function pwMatches(pw, stored) {
+  if (!stored) return false;
+  const [, salt, want] = stored.split("$");
+  const got = (await hashPw(pw, salt)).split("$")[2];
+  return got.length === want.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want));
+}
+const pwProblem = (pw) => (typeof pw !== "string" || pw.length < 8 ? "Use at least 8 characters for your password." : pw.length > 200 ? "That password is too long." : null);
+
+const isAdmin = (req) => {
+  const k = String(req.headers["x-admin-key"] || ""), want = process.env.ADMIN_KEY || "";
+  return want.length > 0 && k.length === want.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(want));
+};
+const cleanEmail = (v) => String(v || "").trim().toLowerCase().slice(0, 160);
+const okEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -63,34 +189,148 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const p = readPass(req);
+      const wantAccount = /[?&]account=1/.test(req.url || "");
       if (!p) return (await keyWorks()) ? res.json({ ok: true, member: false }) : res.status(503).json({ ok: false, member: false, error: "Membership check unavailable." });
-      if (Date.now() - (p.v || 0) < RECHECK_MS) return res.json({ ok: true, member: true });
-      if (await customerIsMember(p.c)) { setPass(res, p.c); return res.json({ ok: true, member: true }); }
-      clearPass(res);
-      return res.json({ ok: true, member: false, ended: true });
+      const t = now();
+      // A pass from before sign-in existed (no device): this device joins her account if there's room.
+      if (!p.d) {
+        await ensureAccount(p.c);
+        const r = await update(p.c, (acct) => { prune(acct); return room(acct) || addDevice(acct, req); });
+        if (r.out === "full" || r.out === "limit") { clearPass(res); return res.json({ ok: true, member: false, signin: true }); }
+        p.d = r.out; p.k = t; setPass(res, p);
+      } else if (wantAccount || t - (p.k || 0) >= DEVICE_CHECK_MS) {
+        const cur = await loadAccount(p.c);
+        const dev = cur?.acct.devices?.find((d) => d.id === p.d);
+        if (!dev) { clearPass(res); return res.json({ ok: true, member: false, signin: true, signedOut: true }); }
+        if (t - Date.parse(dev.seen) > 86400 * 1000) await update(p.c, (acct) => { const d = acct.devices.find((x) => x.id === p.d); if (d) d.seen = new Date().toISOString(); });
+        p.k = t; setPass(res, p);
+      }
+      if (t - (p.v || 0) >= RECHECK_MS) {
+        if (!(await customerIsMember(p.c))) { clearPass(res); return res.json({ ok: true, member: false, ended: true }); }
+        p.v = t; setPass(res, p);
+      }
+      if (!wantAccount) return res.json({ ok: true, member: true });
+      const { acct } = await loadAccount(p.c);
+      prune(acct);
+      return res.json({ ok: true, member: true, email: acct.email, hasPassword: !!acct.pw, devices: publicDevices(acct, p.d), max: MAX_DEVICES, swapsLeft: swapsLeft(acct) });
     }
     if (req.method !== "POST") { res.setHeader("Allow", "GET, POST"); return res.status(405).end(); }
     const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+    const action = String(b.action || (b.session_id ? "checkout" : b.email ? "legacy" : ""));
 
-    const sessionId = String(b.session_id || "");
-    if (sessionId) {
+    if (action === "checkout") {
+      const sessionId = String(b.session_id || "");
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(sessionId)) return res.status(400).json({ ok: false, error: "That link isn't valid." });
       const s = await stripe(`checkout/sessions/${encodeURIComponent(sessionId)}`).catch((e) => { if (e.status === 404) return null; throw e; });
       if (!s) return res.status(400).json({ ok: false, error: "That checkout link isn't valid." });
       const customer = typeof s.customer === "string" ? s.customer : s.customer?.id;
       if (s.status !== "complete" || !customer) return res.status(402).json({ ok: false, error: "That checkout isn't finished." });
       if (!(await customerIsMember(customer))) return res.status(402).json({ ok: false, error: "We couldn't find an active membership for that checkout." });
-      setPass(res, customer);
-      return res.json({ ok: true, member: true, email: s.customer_details?.email || "" });
+      const p = readPass(req);
+      if (p?.c === customer && p.d) { const cur = await loadAccount(customer); if (cur?.acct.devices.some((d) => d.id === p.d)) return res.json({ ok: true, member: true, needsPassword: !cur.acct.pw, email: cur.acct.email }); }
+      await ensureAccount(customer, String(s.customer_details?.email || "").toLowerCase());
+      return joinDevice(req, res, customer);
     }
 
-    const email = String(b.email || "").trim().toLowerCase().slice(0, 160);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return res.status(400).json({ ok: false, error: "Enter the email you joined with." });
-    const found = await stripe(`customers?email=${encodeURIComponent(email)}&limit=10`);
-    for (const c of found.data || []) {
-      if (await customerIsMember(c.id)) { setPass(res, c.id); return res.json({ ok: true, member: true }); }
+    if (action === "signin") {
+      const email = cleanEmail(b.email), password = String(b.password || "");
+      if (!okEmail(email)) return res.status(400).json({ ok: false, error: "Enter the email you joined with." });
+      if (!password) return res.status(400).json({ ok: false, error: "Enter your password." });
+      const c = await customerForEmail(email);
+      if (!c) {
+        // No account yet: a membership from before sign-in existed can set itself up once (see "claim").
+        const mc = await memberCustomerForEmail(email);
+        if (mc && !(await loadAccount(mc))) return res.status(409).json({ ok: false, claim: true, error: "Your membership doesn't have a password yet. Let's set one up now." });
+        return res.status(401).json({ ok: false, error: "That email and password don't match a membership." });
+      }
+      const cur = await loadAccount(c);
+      if (!cur) return res.status(401).json({ ok: false, error: "That email and password don't match a membership." });
+      prune(cur.acct);
+      if (cur.acct.fails.length >= LOCK_FAILS) return res.status(429).json({ ok: false, error: "Too many tries. Wait 15 minutes, then try again." });
+      if (!cur.acct.pw && !cur.acct.devices.length) return res.status(409).json({ ok: false, claim: true, error: "Your membership doesn't have a password yet. Let's set one up now." });
+      if (!cur.acct.pw) return res.status(409).json({ ok: false, noPassword: true, error: "This membership doesn't have a password yet. Open Texas United Patriots on the device where you joined to create one, or contact Membership Help." });
+      if (!(await pwMatches(password, cur.acct.pw))) {
+        await update(c, (acct) => { prune(acct); acct.fails.push(new Date().toISOString()); });
+        return res.status(401).json({ ok: false, error: "That email and password don't match a membership." });
+      }
+      if (!(await customerIsMember(c))) return res.status(402).json({ ok: false, ended: true, error: "This membership isn't active anymore. Join again to keep reading." });
+      await update(c, (acct) => { acct.fails = []; });
+      return joinDevice(req, res, c);
     }
-    return res.status(404).json({ ok: false, error: "We couldn't find an active membership for that email. Use the email you joined with." });
+
+    if (action === "replace") {
+      const tk = unseal(b.ticket);
+      if (!tk || tk.t !== "full" || typeof tk.c !== "string" || now() > tk.x) return res.status(400).json({ ok: false, error: "That took too long. Sign in again." });
+      const remove = String(b.remove || "");
+      const r = await update(tk.c, (acct) => {
+        prune(acct);
+        if (acct.adds.length >= MAX_NEW) return { err: LIMIT };
+        if (acct.devices.length < MAX_DEVICES) return addDevice(acct, req); // a spot opened up meanwhile
+        if (!acct.devices.some((d) => d.id === remove)) return { err: "Pick one of your devices." };
+        acct.devices = acct.devices.filter((d) => d.id !== remove);
+        return addDevice(acct, req);
+      });
+      if (!r) return res.status(400).json({ ok: false, error: "Sign in again." });
+      if (r.out?.err) return res.status(403).json({ ok: false, error: r.out.err });
+      setPass(res, { c: tk.c, d: r.out });
+      return res.json({ ok: true, member: true, needsPassword: !r.acct.pw, email: r.acct.email });
+    }
+
+    if (action === "claim") {
+      // One-time setup for a membership with no password and no signed-in device: from before 2026-12-09, or reset
+      // by Membership Help. Once she has a device or a password, the email alone never opens anything again.
+      const email = cleanEmail(b.email);
+      if (!okEmail(email)) return res.status(400).json({ ok: false, error: "Enter the email you joined with." });
+      const mc = await memberCustomerForEmail(email);
+      if (!mc) return res.status(404).json({ ok: false, error: "We couldn't find an active membership for that email. Use the email you joined with." });
+      const have = await loadAccount(mc);
+      if (have) { prune(have.acct); if (have.acct.pw || have.acct.devices.length) return res.status(409).json({ ok: false, error: "This membership is already set up. Sign in with your email and password, or contact Membership Help." }); }
+      else await ensureAccount(mc, email);
+      return joinDevice(req, res, mc);
+    }
+
+    if (action === "admin") {
+      if (!isAdmin(req)) return res.status(401).json({ ok: false, error: "Not allowed." });
+      const email = cleanEmail(b.email);
+      const c = (await customerForEmail(email)) || (await memberCustomerForEmail(email).catch(() => null));
+      const cur = c ? await loadAccount(c) : null;
+      if (!cur) return res.json({ ok: true, found: false, member: !!c });
+      if (b.reset) await update(c, (acct) => { acct.pw = null; acct.devices = []; acct.adds = []; acct.fails = []; });
+      const after = (await loadAccount(c)).acct; prune(after);
+      return res.json({ ok: true, found: true, email: after.email, hasPassword: !!after.pw, devices: publicDevices(after, null), swapsLeft: swapsLeft(after), reset: !!b.reset });
+    }
+
+    // Everything below needs this device to be signed in.
+    const p = readPass(req);
+    const cur = p?.d ? await loadAccount(p.c) : null;
+    if (!p || !cur || !cur.acct.devices.some((d) => d.id === p.d)) {
+      if (action === "legacy") return res.status(410).json({ ok: false, signin: true, error: "Sign in with your email and password." });
+      if (action === "signout") { clearPass(res); return res.json({ ok: true }); }
+      return res.status(401).json({ ok: false, signin: true, error: "Sign in first." });
+    }
+
+    if (action === "set_password") {
+      const problem = pwProblem(b.password);
+      if (problem) return res.status(400).json({ ok: false, error: problem });
+      if (cur.acct.pw && !(await pwMatches(String(b.current || ""), cur.acct.pw))) return res.status(403).json({ ok: false, error: "Your current password isn't right." });
+      const pw = await hashPw(b.password);
+      await update(p.c, (acct) => { acct.pw = pw; });
+      return res.json({ ok: true, email: cur.acct.email });
+    }
+    if (action === "remove" || action === "signout") {
+      const id = action === "signout" ? p.d : String(b.id || "");
+      const r = await update(p.c, (acct) => {
+        prune(acct);
+        if (!acct.devices.some((d) => d.id === id)) return { err: "That device is already signed out." };
+        acct.devices = acct.devices.filter((d) => d.id !== id);
+        return {};
+      });
+      if (r.out.err) return res.status(404).json({ ok: false, error: r.out.err });
+      if (action === "signout") clearPass(res);
+      return res.json({ ok: true, devices: publicDevices(r.acct, p.d), swapsLeft: swapsLeft(r.acct) });
+    }
+    if (action === "legacy") return res.json({ ok: true, member: true }); // already signed in here
+    return res.status(400).json({ ok: false, error: "Unknown request." });
   } catch (err) {
     console.error("tup membership:", err);
     return res.status(502).json({ ok: false, member: false, error: "We couldn't reach the membership system. Try again in a minute." });
