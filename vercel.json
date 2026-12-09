@@ -61,5 +61,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/watch",
+      "destination": "/watch.html"
+    }
   ]
 }

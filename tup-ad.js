@@ -6,7 +6,7 @@
       paused; scrolling back up past it leaves the sound alone. Not while it's full screen.
    4. Leaving full screen puts it back to the quiet loop, still playing.
    5. Full screen shows the whole video with black bars (tup-ad.css).
-   6. Share sends /watch.html (the phone's share sheet, or copy the link).
+   6. Share sends only the link /watch (the phone's share sheet, or copy the link); no extra text, so Messages/iMessage show just the preview card.
    Phones (<768 px wide) get the 9:16 cut, everything else 16:9. */
 (function () {
   var SRC = {
@@ -64,8 +64,8 @@
   document.querySelectorAll('[data-tup-ad-share]').forEach(function (b) {
     var label = b.querySelector('span');
     b.addEventListener('click', function () {
-      var url = location.origin + '/watch.html';
-      if (navigator.share) { navigator.share({ title: 'Texas news, told by Texans', text: 'Texas United Patriots: watch this', url: url }).catch(function () {}); return; }
+      var url = location.origin + '/watch';   // link only: chat apps then show just the card, no URL text
+      if (navigator.share) { navigator.share({ url: url }).catch(function () {}); return; }
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () {
         label.textContent = 'Link copied'; setTimeout(function () { label.textContent = 'Share'; }, 1800);
       }).catch(function () { window.prompt('Copy this link:', url); });
