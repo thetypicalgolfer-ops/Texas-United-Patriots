@@ -480,7 +480,7 @@
             if (!d.ok) { out.textContent = d.error || "Couldn't look that up."; return; }
             if (!d.found) { out.textContent = d.member ? "Active membership, but no sign-in set up yet. She can set it up herself on the Sign in page with her email." : "No active membership found for that email."; return; }
             out.innerHTML = (d.reset ? '<p class="text-primary font-bold">Reset done. Her password is cleared and every device is signed out. Tell her to go to texasunitedpatriots.org/sign-in.html, tap “Set up your sign-in”, enter her email, and create a new password.</p>' : "") +
-              '<p><b>' + esc(d.email) + '</b> · password ' + (d.hasPassword ? "set" : "not set") + ' · ' + d.devices.length + ' of 3 devices · ' + d.swapsLeft + ' new devices left this month</p>' +
+              '<p><b>' + esc(d.email) + '</b> · password ' + (d.hasPassword ? "set" : "not set") + ' · ' + d.devices.length + ' of 2 devices · ' + d.swapsLeft + ' new devices left this month</p>' +
               '<ul class="mt-2">' + d.devices.map(function (v) { return '<li>• ' + esc(v.name) + ' (added ' + new Date(v.added).toLocaleDateString() + ', last used ' + new Date(v.seen).toLocaleDateString() + ')</li>'; }).join("") + '</ul>' +
               (d.reset ? "" : '<button type="button" id="shReset" class="mt-4 border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2.5">Reset her sign-in</button>');
             var b = document.getElementById("shReset");

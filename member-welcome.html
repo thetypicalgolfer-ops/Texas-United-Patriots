@@ -230,7 +230,7 @@
 <script>
 /* Where Stripe sends a new member after checkout (Bart, 2026-11-29; checked against Rick's Stripe from 2026-12-02).
    With ?session_id=… (Stripe's {CHECKOUT_SESSION_ID}) her checkout is confirmed with Stripe and this device joins
-   her account; then she creates her password on /sign-in.html (Bart, 2026-12-09: sign in on up to 3 devices).
+   her account; then she creates her password on /sign-in.html (Bart, 2026-12-09: sign in on up to 2 devices).
    Without it, or for the old "Restore access" links, she goes to the sign-in page. */
 (function(){
   var $ = function (id) { return document.getElementById(id); };
@@ -244,7 +244,7 @@
     .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
     .then(function (j) {
       if (j.ok) { location.replace("/sign-in.html?welcome=1"); return; }
-      if (j.full) return stop("Already signed in on 3 devices.", "Your membership is active. Sign in on this device and choose which of your 3 devices to replace.");
+      if (j.full) return stop("Already signed in on 2 devices.", "Your membership is active. Sign in on this device and choose which of your 2 devices to replace.");
       stop("Almost there.", (j.error || "We couldn't confirm that checkout.") + " If you already have a password, sign in.");
     }, function () { stop("Almost there.", "We couldn't reach the membership system. Try again in a minute, or sign in."); });
 })();

@@ -263,7 +263,7 @@
 <main class="si" id="si">
   <p class="si-kick" id="si-kick">Members</p>
   <h1 id="si-title">Sign in</h1>
-  <p class="si-lead" id="si-lead">Sign in with the email you joined with and your password. Your membership works on up to 3 devices.</p>
+  <p class="si-lead" id="si-lead">Sign in with the email you joined with and your password. Your membership works on up to 2 devices.</p>
 
   <!-- Sign in -->
   <section class="si-card" id="v-signin" hidden>
@@ -288,9 +288,9 @@
     </form>
   </section>
 
-  <!-- 3 devices are full: pick one to replace -->
+  <!-- 2 devices are full: pick one to replace -->
   <section class="si-card" id="v-full" hidden>
-    <p class="si-note" id="full-note">You're already signed in on 3 devices. Pick the one you don't use anymore. It gets signed out, and this device takes its place.</p>
+    <p class="si-note" id="full-note">You're already signed in on 2 devices. Pick the one you don't use anymore. It gets signed out, and this device takes its place.</p>
     <form id="f-full">
       <ul class="si-devs" id="full-list"></ul>
       <button class="si-btn red si-sec" type="submit" id="b-full">Sign out that device and continue</button>
@@ -301,7 +301,7 @@
 
   <!-- Create a password -->
   <section class="si-card" id="v-create" hidden>
-    <p class="si-note">Create a password so you can sign in on your phone, tablet or computer. Your membership works on up to 3 devices.</p>
+    <p class="si-note">Create a password so you can sign in on your phone, tablet or computer. Your membership works on up to 2 devices.</p>
     <form id="f-create" novalidate>
       <div class="si-f"><label for="cr-email">Email</label><input id="cr-email" type="email" autocomplete="username" readonly></div>
       <div class="si-f"><label for="cr-pass">New password</label><div class="si-pw"><input id="cr-pass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"><button type="button" class="si-eye" data-eye="cr-pass">Show</button></div></div>
@@ -337,8 +337,8 @@
   </section>
 </main>
 <script>
-/* Member sign-in (Bart, 2026-12-09): "a way for the members to log in… only 3 devices max". The server
-   (/api/membership) owns every rule: email + password, 3 devices, at most 6 new devices in 30 days. */
+/* Member sign-in (Bart, 2026-12-09): "a way for the members to log in… only 3 devices max"; Rick and Samantha
+   made it 2. The server (/api/membership) owns every rule: email + password, 2 devices, at most 5 new devices in 30 days. */
 {
   const $ = (id) => document.getElementById(id);
   const VIEWS = ["v-signin", "v-claim", "v-full", "v-create", "v-account"];
@@ -373,7 +373,7 @@
       email = j.email || "";
       if (!j.hasPassword) { createPw(); return true; }
       head("Members", "You're signed in.", "Signed in as " + email + ". Every story on Texas United Patriots is open to you on this device.");
-      const devs = j.devices || [], max = j.max || 3;
+      const devs = j.devices || [], max = j.max || 2;
       $("ac-count").textContent = devs.length + " of " + max + " devices signed in";
       $("ac-meter").innerHTML = Array.from({ length: max }, (_, i) => '<span class="' + (i < devs.length ? "on" : "") + '"></span>').join("");
       const list = $("ac-list"); list.innerHTML = ""; devs.forEach((d) => list.appendChild(devRow(d, "acct")));
@@ -384,7 +384,7 @@
     }, () => false);
   }
   function signinView(msg) {
-    head("Members", "Sign in", "Sign in with the email you joined with and your password. Your membership works on up to 3 devices.");
+    head("Members", "Sign in", "Sign in with the email you joined with and your password. Your membership works on up to 2 devices.");
     try { const r = JSON.parse(localStorage.getItem("tup_reader_v1") || "null"); if (r && r.email && !$("si-email").value) $("si-email").value = r.email; } catch (e) {}
     $("e-signin").textContent = msg || "";
     show("v-signin");
@@ -396,7 +396,7 @@
   }
   function fullView(j) {
     ticket = j.ticket;
-    head("Members", "Choose a device to replace.", "Your membership is signed in on 3 devices already.");
+    head("Members", "Choose a device to replace.", "Your membership is signed in on 2 devices already.");
     const list = $("full-list"); list.innerHTML = ""; (j.devices || []).forEach((d) => list.appendChild(devRow(d, "pick")));
     $("full-left").textContent = typeof j.swapsLeft === "number" ? "You can add " + j.swapsLeft + " more new device" + (j.swapsLeft === 1 ? "" : "s") + " this month." : "";
     $("e-full").textContent = ""; show("v-full");

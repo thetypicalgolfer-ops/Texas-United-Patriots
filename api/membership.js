@@ -1,9 +1,9 @@
 // Texas United Patriots paid membership, checked against Stripe (Bart, 2026-12-02: "make it all LIVE right away").
-// Member sign-in on up to 3 devices (Bart, 2026-12-09: "members can already sign in… if they use different devices…
+// Member sign-in on up to 2 devices (Bart, 2026-12-09: "members can already sign in… if they use different devices…
 // limit each member to 3 devices to avoid sharing… we don't want them sending out free… to every Tom, Dick and
-// Harry"). Every membership has an account: the email she joined with, a password, and at most 3 devices. A 4th
-// device must replace one of them, and at most 6 new devices can join one membership in any 30 days (her first 3
-// plus 3 changes), so one login can't be passed around by signing out and in. A device nobody has used for 60 days
+// Harry"). Rick and Samantha, same day: 2 devices, not 3. Every membership has an account: the email she joined
+// with, a password, and at most 2 devices. A 3rd device must replace one of them, and at most 5 new devices can join
+// one membership in any 30 days (her first 2 plus 3 changes), so one login can't be passed around by signing out and in. A device nobody has used for 60 days
 // frees its spot by itself.
 //
 //   GET                         → is this browser a member? (the wall). The pass is re-checked with Stripe daily
@@ -30,8 +30,8 @@ const COOKIE = "tup_m";
 const MAX_AGE = 400 * 86400; // the pass lives long; it's re-verified
 const RECHECK_MS = 86400 * 1000; // Stripe: once a day
 const DEVICE_CHECK_MS = 15 * 60 * 1000; // her device list: every 15 minutes
-export const MAX_DEVICES = 3;
-export const MAX_NEW = 6; // new devices per 30 days: her first 3 plus 3 changes
+export const MAX_DEVICES = 2; // Rick and Samantha, 2026-12-09: 2 devices (was 3)
+export const MAX_NEW = MAX_DEVICES + 3; // new devices per 30 days: her first 2 plus 3 changes
 const NEW_WINDOW = 30 * 86400 * 1000;
 const STALE_MS = 60 * 86400 * 1000; // unused this long: the spot frees itself
 const LOCK_FAILS = 8, LOCK_MS = 15 * 60 * 1000; // wrong passwords before a 15-minute pause
@@ -138,6 +138,8 @@ const now = () => Date.now();
 function prune(acct) { // forget devices unused for 60 days and old swap/fail records
   const t = now();
   acct.devices = (acct.devices || []).filter((d) => t - Date.parse(d.seen || d.added) < STALE_MS);
+  // Over the limit (it went from 3 to 2 on 2026-12-09): keep the most recently used ones.
+  if (acct.devices.length > MAX_DEVICES) acct.devices = acct.devices.sort((a, b) => String(b.seen).localeCompare(String(a.seen))).slice(0, MAX_DEVICES);
   acct.adds = (acct.adds || []).filter((s) => t - Date.parse(s) < NEW_WINDOW);
   acct.fails = (acct.fails || []).filter((s) => t - Date.parse(s) < LOCK_MS);
 }
@@ -151,7 +153,7 @@ function addDevice(acct, req) {
 const publicDevices = (acct, mine) => (acct.devices || []).map((d) => ({ id: d.id, name: d.name, added: d.added, seen: d.seen, current: d.id === mine }));
 const swapsLeft = (acct) => Math.max(0, MAX_NEW - (acct.adds || []).length);
 const LIMIT = `This membership has added ${MAX_NEW} new devices in the last 30 days, which is the limit. Use one of your signed-in devices, or contact Membership Help and we'll sort it out.`;
-// Room on her account for this device? "full" = 3 devices signed in; "limit" = too many new devices this month.
+// Room on her account for this device? "full" = 2 devices signed in; "limit" = too many new devices this month.
 const room = (acct) => (acct.devices.length >= MAX_DEVICES ? "full" : acct.adds.length >= MAX_NEW ? "limit" : null);
 const fullTicket = (c) => seal({ t: "full", c, x: now() + 10 * 60 * 1000 });
 const full = (res, acct) => res.status(409).json({ ok: false, full: true, devices: publicDevices(acct, null), swapsLeft: swapsLeft(acct), ticket: fullTicket(acct.c),
@@ -200,6 +202,7 @@ export default async function handler(req, res) {
         p.d = r.out; p.k = t; setPass(res, p);
       } else if (wantAccount || t - (p.k || 0) >= DEVICE_CHECK_MS) {
         const cur = await loadAccount(p.c);
+        if (cur) prune(cur.acct);
         const dev = cur?.acct.devices?.find((d) => d.id === p.d);
         if (!dev) { clearPass(res); return res.json({ ok: true, member: false, signin: true, signedOut: true }); }
         if (t - Date.parse(dev.seen) > 86400 * 1000) await update(p.c, (acct) => { const d = acct.devices.find((x) => x.id === p.d); if (d) d.seen = new Date().toISOString(); });
