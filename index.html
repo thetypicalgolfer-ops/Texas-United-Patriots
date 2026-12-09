@@ -627,6 +627,7 @@
 }
 @media (prefers-reduced-motion:reduce){.tf-nav a{transition:none}}
 </style>
+<link rel="stylesheet" href="/tup-ad.css" />
 </head>
 
 <body class="tup-home bg-surface text-on-surface font-body selection:bg-tertiary-fixed-dim selection:text-tertiary">
@@ -1122,6 +1123,25 @@
                                 class="counter" data-target="1">0</span></div>
                         <p class="font-headline font-bold text-lg uppercase tracking-[0.08em] text-white/70 mt-2">
                             Conservative Movement</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TUP 40-second ad (Bart, 2026-12-09: "make the new ads live on the TUP site"). Shared player: tup-ad.css + tup-ad.js -->
+        <section class="tup-adband" aria-label="Watch the Texas United Patriots ad">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="ta-grid">
+                    <div class="ta-copy">
+                        <span class="ta-kick">Watch</span>
+                        <h2>Texas news, told <span class="ta-nb">by Texans.</span></h2>
+                        <p>January 12, the Texas Legislature goes back to work: 140 days and thousands of bills. Two new Texas stories every morning, straight talk and no Washington spin.</p>
+                        <a class="ta-btn" href="#join">Try it free for 7 days</a>
+                    </div>
+                    <div class="tup-ad" data-tup-ad>
+                        <video playsinline preload="none" poster="/tup-ad-poster-wide.jpg" title="Texas United Patriots: Texas news, told by Texans"></video>
+                        <button class="ta-play" type="button" aria-label="Play the 40-second video with sound"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <span class="ta-len">0:40</span>
                     </div>
                 </div>
             </div>
@@ -1828,6 +1848,7 @@
 
     </script>
 <script src="/news-sponsor.js" defer></script>
+<script src="/tup-ad.js" defer></script>
 </body>
 
 </html>

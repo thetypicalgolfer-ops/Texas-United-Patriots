@@ -1,0 +1,25 @@
+/* TUP 40-second ad band (Bart, 2026-12-09: "make the new ads live on the TUP site").
+   Used on index.html (above "Become a Member") and members.html (above the plans).
+   Phones get the 9:16 cut, everything else the 16:9 cut; nothing downloads until play (tup-ad.js). */
+.tup-adband{background:#0a0c10;color:#fff;padding:40px 0 44px;border-top:5px solid #bf0a30}
+@media (min-width:768px){.tup-adband{padding:64px 0 68px}}
+.tup-adband .ta-grid{display:grid;gap:24px;max-width:1180px;margin:0 auto;align-items:center}
+@media (min-width:900px){.tup-adband .ta-grid{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px}}
+.tup-adband .ta-kick{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 'Public Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb3b3}
+.tup-adband .ta-kick::before{content:"";width:22px;height:3px;background:#bf0a30}
+.tup-adband h2{margin-top:12px;font:700 32px/1.02 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+@media (min-width:768px){.tup-adband h2{font-size:46px}}
+.tup-adband .ta-nb{white-space:nowrap}
+.tup-adband p{margin-top:14px;font:400 17px/1.55 'Public Sans',sans-serif;color:rgba(255,255,255,.78);max-width:34em}
+.tup-adband .ta-btn{margin-top:22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:6px;background:#bf0a30;color:#fff;font:600 15px/1 'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background-color .2s cubic-bezier(.33,0,.67,1)}
+.tup-adband .ta-btn:hover{background:#d50d37}
+.tup-ad{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.tup-ad.is-tall{aspect-ratio:9/16;width:min(100%,calc(78vh * 9 / 16));margin:0 auto}
+.tup-ad video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.tup-ad .ta-play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 55%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tup-ad .ta-play span{width:84px;height:84px;border-radius:50%;background:#bf0a30;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .2s cubic-bezier(.33,0,.67,1)}
+.tup-ad .ta-play:hover span{transform:scale(1.06)}
+.tup-ad .ta-play svg{width:34px;height:34px;margin-left:5px;fill:#fff}
+.tup-ad .ta-len{position:absolute;left:14px;bottom:12px;font:600 12px/1 'Public Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:6px 9px;border-radius:4px;pointer-events:none}
+.tup-ad.is-playing .ta-play,.tup-ad.is-playing .ta-len{display:none}
+@media (prefers-reduced-motion:reduce){.tup-adband .ta-btn,.tup-ad .ta-play span{transition:none}}

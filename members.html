@@ -175,6 +175,7 @@
 }
 @media (prefers-reduced-motion:reduce){.tf-nav a{transition:none}}
 </style>
+<link rel="stylesheet" href="/tup-ad.css" />
 </head>
 
 <body class="bg-surface text-on-surface font-body">
@@ -249,6 +250,25 @@
             <p class="font-body italic text-[17px] sm:text-xl md:text-2xl text-white/80 max-w-3xl leading-snug">Full access to every story, and a place in a movement of Texans standing together for faith, family and freedom.</p>
         </div>
     </header>
+
+        <!-- TUP 40-second ad (Bart, 2026-12-09: "make the new ads live on the TUP site"). Shared player: tup-ad.css + tup-ad.js -->
+        <section class="tup-adband" aria-label="Watch the Texas United Patriots ad">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="ta-grid">
+                    <div class="ta-copy">
+                        <span class="ta-kick">Watch</span>
+                        <h2>Texas news, told <span class="ta-nb">by Texans.</span></h2>
+                        <p>Two new Texas stories every morning while the Legislature is in session. Texas only, no Washington spin. Every plan starts with 7 days free.</p>
+                        <a class="ta-btn" href="#join">Try it free for 7 days</a>
+                    </div>
+                    <div class="tup-ad" data-tup-ad>
+                        <video playsinline preload="none" poster="/tup-ad-poster-wide.jpg" title="Texas United Patriots: Texas news, told by Texans"></video>
+                        <button class="ta-play" type="button" aria-label="Play the 40-second video with sound"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <span class="ta-len">0:40</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     <!-- Membership plans (Bart + Rick, 2026-12-04): 1, 2 or 3 years, billed monthly or paid in full. Each option is
          its own Stripe Payment Link in Rick's Stripe; an option with no link yet is simply not shown, so nothing that
@@ -545,5 +565,6 @@
         })();
 
 </script>
+<script src="/tup-ad.js" defer></script>
 </body>
 </html>
