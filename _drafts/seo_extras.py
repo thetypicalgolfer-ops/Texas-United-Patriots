@@ -103,7 +103,7 @@ def first_photo_first(f, pick):
     write(f, s[:m.start()] + tag + s[m.end():])
 for f in glob.glob("articles/*.html"):
     first_photo_first(f, lambda s: re.search(r'<img\b[^>]*h-\[50vh\][^>]*>', s) or re.search(r'<img\b[^>]*>', s[s.find("<main"):] and s) )
-for f in ["news.html"] + glob.glob("news/*.html"):
+for f in ["news.html", "national.html"] + glob.glob("news/*.html"):
     first_photo_first(f, lambda s: re.search(r'<img\b[^>]*>', s))
 
 # 5. WebSite schema on the homepage (site name in Google results)
