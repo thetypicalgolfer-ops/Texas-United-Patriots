@@ -152,5 +152,5 @@ llms = ("# Texas United Patriots\n\n> Texas United Patriots (texasunitedpatriots
 open(os.path.join(ROOT, "llms.txt"), "w").write(llms)
 # robots: name the AI crawlers explicitly
 bots = ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot", "CCBot"]
-open(os.path.join(ROOT, "robots.txt"), "w").write("# Texas United Patriots — every search engine and AI assistant is welcome.\n" + "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nSitemap: https://texasunitedpatriots.org/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write("# Texas United Patriots — every search engine and AI assistant is welcome.\n" + "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nSitemap: https://texasunitedpatriots.org/sitemap.xml\nSitemap: https://texasunitedpatriots.org/news-sitemap.xml\n")
 print(len(articles), "articles tagged;", sum(1 for a in articles if a[0] in FAQ), "with quick answers")

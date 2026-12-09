@@ -266,7 +266,7 @@ def main():
     ins = "".join(f' {json.dumps(a["slug"])}: [\n' + ",\n".join(f"  ({json.dumps(q, ensure_ascii=False)}, {json.dumps(x, ensure_ascii=False)})" for q, x in a["faq"]) + "],\n" for a in arts)
     assert "FAQ = {\n" in sp
     open("_drafts/seo_pass.py", "w").write(sp.replace("FAQ = {\n", "FAQ = {\n" + ins, 1))
-    for script in ("seo_pass.py", "news_build.py", "home_news.py"):
+    for script in ("seo_pass.py", "news_build.py", "home_news.py", "seo_extras.py"):
         run([sys.executable, f"_drafts/{script}"])
     idx = open("index.html").read()
     m = re.search(r"        <!-- BREAKING-START -->.*?<!-- BREAKING-END -->", idx, re.S)
@@ -287,7 +287,7 @@ def main():
     if a1["slug"] not in band or a2["slug"] not in band: problems.append("Breaking band does not show both stories")
     for f in ["index.html", "news.html"] + glob.glob("news/*.html"):
         if re.search(r'src="(\./|\.\./)"', open(f).read()): problems.append(f"{f}: empty picture box")
-    allowed = re.compile(r"^(articles/.+\.html|news\.html|news/.+\.html|index\.html|sitemap\.xml|llms\.txt|_drafts/articles\.json|_drafts/seo_pass\.py|_drafts/daily/.+|[a-z0-9-]+(\.webp|_og\.jpg))$")
+    allowed = re.compile(r"^(articles/.+\.html|news\.html|news/.+\.html|index\.html|national\.html|sitemap\.xml|news-sitemap\.xml|feed\.xml|robots\.txt|llms\.txt|_drafts/articles\.json|_drafts/seo_pass\.py|_drafts/daily/.+|[a-z0-9-]+(\.webp|_og\.jpg))$")
     changed = [l[3:] for l in run(["git", "status", "--porcelain", "-uall"]).splitlines()]
     bad = [f for f in changed if not allowed.match(f)]
     if bad: problems.append("unexpected files changed: " + ", ".join(bad[:8]))
