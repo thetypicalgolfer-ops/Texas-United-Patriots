@@ -176,6 +176,7 @@
 @media (prefers-reduced-motion:reduce){.tf-nav a{transition:none}}
 </style>
 <link rel="stylesheet" href="/tup-ad.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Texas News, Told by Texans: Texas United Patriots","description":"January 12, the Texas Legislature goes back to work: 140 days, thousands of bills. Texas United Patriots gives you two new Texas stories every morning. Texas only, straight talk, no Washington spin. Try it free for 7 days.","thumbnailUrl":"https://texasunitedpatriots.org/tup-ad-poster-wide.jpg","contentUrl":"https://texasunitedpatriots.org/tup-ad-texas-news-told-by-texans-wide.mp4","embedUrl":"https://texasunitedpatriots.org/watch.html","uploadDate":"2026-12-09T07:30:00Z","duration":"PT40S","publisher":{"@type":"Organization","name":"Texas United Patriots","url":"https://texasunitedpatriots.org"}}</script>
 </head>
 
 <body class="bg-surface text-on-surface font-body">
@@ -252,7 +253,7 @@
     </header>
 
         <!-- TUP 40-second ad (Bart, 2026-12-09: "make the new ads live on the TUP site"). Shared player: tup-ad.css + tup-ad.js -->
-        <section class="tup-adband" aria-label="Watch the Texas United Patriots ad">
+        <section class="tup-adband" id="watch" aria-label="Watch the Texas United Patriots ad">
             <div class="container mx-auto px-6 md:px-12">
                 <div class="ta-grid">
                     <div class="ta-copy">
@@ -261,10 +262,13 @@
                         <p>Two new Texas stories every morning while the Legislature is in session. Texas only, no Washington spin. Every plan starts with 7 days free.</p>
                         <a class="ta-btn" href="#join">Try it free for 7 days</a>
                     </div>
+                    <div class="ta-media">
                     <div class="tup-ad" data-tup-ad>
-                        <video playsinline preload="none" poster="/tup-ad-poster-wide.jpg" title="Texas United Patriots: Texas news, told by Texans"></video>
-                        <button class="ta-play" type="button" aria-label="Play the 40-second video with sound"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <video muted loop playsinline preload="metadata" poster="/tup-ad-poster-wide.jpg" title="Texas United Patriots: Texas news, told by Texans"></video>
+                        <button class="ta-play" type="button" aria-label="Watch the 40-second video with sound"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch with sound</span></button>
                         <span class="ta-len">0:40</span>
+                    </div>
+                    <div class="ta-under"><button class="ta-share" type="button" data-tup-ad-share aria-label="Share this video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg><span>Share</span></button></div>
                     </div>
                 </div>
             </div>
