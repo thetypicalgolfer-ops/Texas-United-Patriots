@@ -272,6 +272,7 @@ def main():
     m = re.search(r"        <!-- BREAKING-START -->.*?<!-- BREAKING-END -->", idx, re.S)
     assert m, "Breaking band markers missing from index.html"
     open("index.html", "w").write(idx[:m.start()] + breaking_band(a1, a2, o.date) + idx[m.end():])
+    run([sys.executable, "_drafts/seo_extras.py"])   # again: the Breaking band photos need their phone sizes too (2026-12-09)
     # After the build: the pages must be whole, and nothing outside the expected files may have changed.
     problems = []
     for a in arts:

@@ -200,4 +200,40 @@ for f in glob.glob("*.html") + glob.glob("articles/*.html") + glob.glob("news/*.
         return tag.replace("<img ", f'<img srcset="{ss}" sizes="{sizes}" ', 1)
     write(f, IMG.sub(add_srcset, s))
 
+# 7. Article head tags every story should carry (Bart, 2026-12-09: "Make sure the two new news articles have all the
+#    seo and ai on them"). Idempotent; only adds what is missing, so hand-made heads keep their own values.
+#    article:published_time / modified_time / section, og:image:alt + size, full timestamps in the NewsArticle
+#    schema, and titles short enough that Google and the share cards don't cut them off.
+SUFFIX = " — Texas United Patriots"
+for a in A:
+    f = f"articles/{a['slug']}.html"
+    s = open(f).read()
+    head, sep, body = s.partition("</head>")
+    ts = iso(a["date"]).isoformat() + "T06:00:00-06:00"
+    sec = re.search(r'"articleSection": "([^"]+)"', head)
+    sec = sec.group(1) if sec else a.get("label", "News").title()
+    og = re.search(r'( *)<meta property="og:image" content="([^"]+)" />\n', head)
+    if og:
+        ind, extra = og.group(1), ""
+        if 'og:image:alt' not in head and a.get("alt"):
+            extra += f'{ind}<meta property="og:image:alt" content="{E(a["alt"])}" />\n'
+        if 'og:image:width' not in head and og.group(2).endswith("_og.jpg"):
+            extra += f'{ind}<meta property="og:image:width" content="1200" />\n{ind}<meta property="og:image:height" content="630" />\n'
+        if 'article:published_time' not in head:
+            extra += (f'{ind}<meta property="article:published_time" content="{ts}" />\n'
+                      f'{ind}<meta property="article:modified_time" content="{ts}" />\n')
+        if 'article:section' not in head:
+            extra += f'{ind}<meta property="article:section" content="{E(sec)}" />\n'
+        if extra:
+            head = head.replace(og.group(0), og.group(0) + extra, 1)
+    # schema dates: a bare day becomes the publish time (Google wants a timezone)
+    head = re.sub(r'"(datePublished|dateModified)": "(\d{4}-\d\d-\d\d)"', lambda m: f'"{m.group(1)}": "{m.group(2)}T06:00:00-06:00"', head)
+    # titles: the site name is already in og:site_name and the WebSite schema, so drop it where it would push
+    # the title past 70 characters (search) and always from the share-card titles
+    t = re.search(r"<title>(.*?)</title>", head)
+    if t and t.group(1).endswith(SUFFIX) and len(html.unescape(t.group(1))) > 70:
+        head = head.replace(t.group(0), f"<title>{t.group(1)[:-len(SUFFIX)]}</title>", 1)
+    head = re.sub(r'(<meta (?:property="og|name="twitter):title" content="[^"]*?)' + re.escape(SUFFIX) + '"', r'\1"', head)
+    write(f, head + sep + body)
+
 print(f"seo_extras: {len(A)} articles · sitemap +{add.count('<url>')} · news-sitemap {len(fresh)} · feed {min(30, len(A))} · national +{len(pick)}")
