@@ -1,0 +1,61 @@
+{
+ "slug": "supreme-court-arizona-voter-citizenship-purge-case",
+ "label": "Election Integrity",
+ "read": 4,
+ "img": "supreme-court-arizona-voter-citizenship-purge-case",
+ "alt": "The Arizona State Capitol building, a domed stone statehouse in Phoenix, under a cloudy sky",
+ "title": "Can States Purge Voter Rolls Right Before an Election? The Supreme Court Hears Arizona's Case",
+ "dek": "The justices heard arguments December 8 in RNC v. Mi Familia Vota over Arizona's citizenship checks and voter-roll purges. The ruling will set the rule for every state, including Texas.",
+ "desc": "The Supreme Court heard RNC v. Mi Familia Vota on December 8, 2026, over Arizona's proof-of-citizenship and voter-purge laws. Here's what is at stake for Texas.",
+ "lead": "On December 8, 2026, the Supreme Court heard arguments over whether Arizona can demand proof of citizenship to register voters and purge suspected noncitizens from the rolls right up until an election. Whatever the justices decide will set the rule for every state, including Texas.",
+ "body": [
+  [
+   "The Case",
+   "The case is Republican National Committee v. Mi Familia Vota. It centers on two Arizona laws passed in 2022. House Bill 2492, signed by then-Gov. Doug Ducey, requires election officials to reject state voter-registration forms submitted without documentary proof of citizenship, such as a driver's license, passport, naturalization certificate or birth certificate copy. House Bill 2243 requires county recorders to run a monthly citizenship check through the federal SAVE database and to cancel the registration of anyone flagged as a noncitizen, even within 90 days of an election.\n\nA federal judge struck down the challenged provisions in 2023, ruling they violated the National Voter Registration Act and a 2018 consent decree. The 9th U.S. Circuit Court of Appeals upheld that ruling in February 2025, and the full appeals court declined to rehear the case. The Republican National Committee, which had intervened to defend the laws, appealed to the Supreme Court in February 2026. The justices agreed in June to take the case."
+  ],
+  [
+   "What Each Side Argues",
+   "The Republican National Committee argues Arizona is well within its rights to ask for proof of citizenship and that the federal law's 90-day \"quiet period\" against voter purges was never meant to shield noncitizens, who were never eligible to vote in the first place. \"Only American citizens should vote in American elections,\" RNC Chairman Joe Gruters said in a statement. \"It's the law and it's supported by the overwhelming majority of Americans.\"\n\nMi Familia Vota and other voting-rights groups counter that no court or federal election agency has ever found proof-of-citizenship rules necessary to confirm eligibility, and that the quiet period was written to protect every registered voter, not just noncitizens. \"This case is about whether eligible citizens get to stay on the voter rolls,\" Mi Familia Vota President and CEO Hector Sanchez Barba said in a statement. David Becker, who leads the nonpartisan Center for Election Innovation and Research, put it this way: \"The reason the 90-day quiet period exists isn't because it sounded nice. It's because any list maintenance, even done in good faith, can be wrong.\""
+  ],
+  [
+   "What It Means for Texas",
+   "Texas already leans on the same SAVE database at the center of this case to check its own voter rolls. That tool is not perfect. A federal judge ruled in June that Texas's use of SAVE had led to at least three citizens wrongly having their voter registrations revoked.\n\nThat is not an argument against checking citizenship. It is an argument for building the check right. A Supreme Court ruling that gives states more room to run these checks, including close to an election, would hand Texas more power to keep its rolls accurate, which is exactly why conservatives should want the tool refined rather than abandoned."
+  ],
+  [
+   "What Happens Next",
+   "A decision is expected sometime next year, in time to shape the rules for the 2028 presidential race. At least nine states already have proof-of-citizenship voter-registration laws on the books, and more could follow depending on how the justices rule.\n\nThe timing lines up with Texas's own legislative calendar. The 90th Texas Legislature convenes January 12, 2027, and lawmakers will be deciding how far to take the state's own voter-roll tools while this case is still working its way to a decision."
+  ],
+  [
+   "What Texans Can Do",
+   "Only citizens get a say in American elections. That is not a controversial idea, and it should not take a Supreme Court case to defend it. Call your state representative and senator, tell them accurate voter rolls matter, and ask them to keep investing in the tools Texas uses to confirm who belongs on them.\n\nThen stand with the movement. Clean elections are not a talking point. They are the foundation everything else is built on."
+  ]
+ ],
+ "sources": [
+  [
+   "Ballotpedia: U.S. Supreme Court to hear arguments in case challenging Arizona's documentary proof of citizenship, voter list maintenance laws",
+   "https://news.ballotpedia.org/2026/12/04/u-s-supreme-court-to-hear-arguments-in-case-challenging-arizonas-documentary-proof-of-citizenship-voter-list-maintenance-laws/"
+  ],
+  [
+   "Stateline: US Supreme Court to weigh last-minute purges of suspected noncitizen voters",
+   "https://stateline.org/2026/12/07/repub/us-supreme-court-to-weigh-last-minute-purges-of-suspected-noncitizen-voters/"
+  ],
+  [
+   "Photo: w_lemay, CC BY-SA 2.0, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Arizona_State_Capitol,_Washington_Street_and_17th_Avenue,_Phoenix,_AZ.jpg"
+  ]
+ ],
+ "faq": [
+  [
+   "What is RNC v. Mi Familia Vota about?",
+   "The case asks whether Arizona can require documentary proof of citizenship to register to vote and can cancel the registrations of suspected noncitizens within 90 days of a federal election."
+  ],
+  [
+   "When will the Supreme Court decide the case?",
+   "A decision is expected sometime next year, in time to shape the rules for the 2028 presidential race."
+  ],
+  [
+   "Does the case affect Texas?",
+   "Texas is not a party to the case, but it relies on the same federal SAVE database at issue, and the ruling will set the rule every state, including Texas, has to follow on voter-roll purges."
+  ]
+ ]
+}

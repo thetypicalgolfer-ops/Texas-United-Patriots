@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "congress-shutdown-friday-deadline-what-it-means-for-texas": [
+  ("When does government funding run out?", "Government funding runs out at midnight Friday, December 11, 2026, unless Congress passes a new funding bill before then, according to Reuters."),
+  ("What is holding up the funding bill?", "Democrats want the bill to restrict offensive military operations against Iran, while Republicans are weighing limits on the military to defensive measures in exchange for new defense spending to replenish munitions."),
+  ("How many Texans are on SNAP right now?", "There were 2.8 million Texans enrolled in SNAP in September 2026, the lowest number since August 2009, according to Texas Health and Human Services Commission data.")],
+ "supreme-court-arizona-voter-citizenship-purge-case": [
+  ("What is RNC v. Mi Familia Vota about?", "The case asks whether Arizona can require documentary proof of citizenship to register to vote and can cancel the registrations of suspected noncitizens within 90 days of a federal election."),
+  ("When will the Supreme Court decide the case?", "A decision is expected sometime next year, in time to shape the rules for the 2028 presidential race."),
+  ("Does the case affect Texas?", "Texas is not a party to the case, but it relies on the same federal SAVE database at issue, and the ruling will set the rule every state, including Texas, has to follow on voter-roll purges.")],
  "supreme-court-parents-right-to-sue-gender-secrecy-law": [
   ("What is International Partners for Ethical Care v. Ferguson about?", "It is a Supreme Court case asking whether parents have the legal right to sue over a Washington state law that lets shelters avoid telling parents when a runaway teen is seeking gender-related care."),
   ("Did the Supreme Court rule on whether Washington's law is constitutional?", "No. The justices only considered whether the parents have standing to sue in the first place. Lower courts said the parents had not shown real harm because none of their own children had used the law. A ruling on standing is expected by late June or early July 2027."),
