@@ -46,3 +46,11 @@
   font:600 .8rem/1.4 'Public Sans',Helvetica,Arial,sans-serif; color:rgba(255,255,255,.7); }
 .tup-join .join-signin{ display:block; text-align:center; margin-top:.55rem;
   font:600 .82rem 'Public Sans',Helvetica,Arial,sans-serif; color:rgba(255,255,255,.82); text-decoration:underline; }
+
+/* ── The closing "solution" CTA band (Bart, 2026-12-10: every article ends mad → calm →
+   the solution is to join TUP). Lives in the red band OUTSIDE .tup-reading, so styled here
+   at top level. Replaces the old dead headline-only band and gives it a real Join button. */
+.tup-sol-btn{ display:inline-block; background:#fff; color:#002868;
+  font:900 1rem/1 'Public Sans',Helvetica,Arial,sans-serif; letter-spacing:.06em;
+  text-transform:uppercase; padding:1rem 2.4rem; text-decoration:none; }
+.tup-sol-btn:hover{ background:#f1f1f1; }
