@@ -89,6 +89,32 @@
     writeCookie(COOKIE_KEY, "1");
   }
 
+  /* ── OWNER BACK WAY IN (Bart, 2026-12-10: "give me a damn ass back way in … password admin123 …
+     put a little copyright symbol at the bottom left at the footer, let me click that in").
+     A small © rides at the bottom-left of every article. Click it, type the code, and this
+     browser is unlocked for good — the wall never shows again here. It's for Bart (he owns the
+     site); the code is in this public file, so it is NOT a revenue lock, just his own way past. */
+  var OWNER_FLAG = "tup_owner_v1";
+  var OWNER_CODE = "admin123";
+  function ownerIn() { try { return localStorage.getItem(OWNER_FLAG) === "1"; } catch (e) { return false; } }
+  function placeOwnerMark() {
+    if (document.getElementById("tup-backmark") || !document.body) return;
+    var b = document.createElement("button");
+    b.id = "tup-backmark"; b.type = "button"; b.setAttribute("aria-label", "Copyright");
+    b.innerHTML = "&copy;";
+    b.style.cssText = "position:fixed;left:10px;bottom:8px;z-index:2300;width:26px;height:26px;" +
+      "border:0;background:transparent;color:rgba(0,0,0,.35);font:700 15px Georgia,serif;" +
+      "line-height:26px;padding:0;cursor:pointer";
+    b.addEventListener("click", function () {
+      if (ownerIn()) { b.style.color = "rgba(0,0,0,.35)"; window.alert("Owner access is on for this browser."); return; }
+      var p = window.prompt("Access code:");
+      if (p === null) return;
+      if (p === OWNER_CODE) { try { localStorage.setItem(OWNER_FLAG, "1"); } catch (e) {} location.reload(); }
+      else { b.style.color = "#a81817"; setTimeout(function () { b.style.color = "rgba(0,0,0,.35)"; }, 1200); }
+    });
+    document.body.appendChild(b);
+  }
+
   /* ── Guards ──────────────────────────────────────────────────────────────────────── */
 
   var PREVIEW = /[?&]wall=preview\b/.test(location.search);
@@ -107,6 +133,9 @@
   // Never wall a crawler. The HTML is complete either way, but an indexer that runs JS
   // must still see the whole piece — the search traffic IS the audience.
   if (/bot|crawler|spider|crawling|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|showyoubot|outbrain|pinterest|vkshare|w3c_validator|whatsapp|telegram|discord|lighthouse|headless/i.test(navigator.userAgent)) return;
+
+  placeOwnerMark();            // the back way in is on every article, walled or not
+  if (ownerIn() && !PREVIEW) return;   // Bart is already in on this browser — never wall him
 
   var prose = document.querySelector(".prose");
   if (!prose) return;
