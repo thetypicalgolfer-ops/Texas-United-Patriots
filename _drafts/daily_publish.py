@@ -174,7 +174,7 @@ def validate(paths):
 
 def build_page(a):
     tpl = open(f"articles/{SRC}.html").read()
-    old_t = re.search(r"<title>(.*?) — Texas United Patriots</title>", tpl).group(1)
+    old_t = re.search(r"<title>(.*?)(?: — Texas United Patriots)?</title>", tpl).group(1)  # suffix was dropped from titles 2026-12-09 (69f3566); stay tolerant either way
     old_d = re.search(r'<meta name="description" content="([^"]*)"', tpl).group(1)
     old_img = re.search(r'<img [^>]*?alt="[^"]*" class="w-full h-\[50vh\] object-cover" src="\.\./[^"]+"/>', tpl).group(0)  # seo_extras adds srcset/sizes/fetchpriority
     old_label = re.search(r'uppercase px-3 py-1 mb-6">([^<]+)</span>', tpl).group(1)
