@@ -2,8 +2,8 @@
    video on RSM… if you scroll it stops playing and all the other rules that follow"):
    1. Plays muted on a loop while it's on screen (35% in view); pauses off screen (saves data on phones).
    2. "Watch with sound" restarts it from the top with sound and player controls.
-   3. With sound on, scrolling down past it (it leaves through the top) turns the sound off, back to the quiet loop,
-      paused; scrolling back up past it leaves the sound alone. Not while it's full screen.
+   3. With sound on, scrolling it off screen in EITHER direction (up or down) turns the sound off, back to the quiet
+      loop, paused (Bart, 2026-12-10: "I need to kill the video on the scroll up also"). Not while it's full screen.
    4. Leaving full screen puts it back to the quiet loop, still playing.
    5. Full screen shows the whole video with black bars (tup-ad.css).
    6. Share sends only the link /watch (the phone's share sheet, or copy the link); no extra text, so Messages/iMessage show just the preview card.
@@ -38,7 +38,7 @@
     new IntersectionObserver(function (en) {
       var e = en[0]; visible = e.isIntersecting;
       if (soundOn) {
-        if (!e.isIntersecting && e.boundingClientRect.top < 0 && !fsEl()) { quiet(); v.pause(); }
+        if (!e.isIntersecting && !fsEl()) { quiet(); v.pause(); }
         return;
       }
       if (e.isIntersecting) v.play().catch(function () {}); else v.pause();
