@@ -347,7 +347,16 @@
           }).join("");
         }).catch(function () { msg.textContent = "Couldn't load. Try again."; });
       }
-      document.getElementById("keyForm").addEventListener("submit", function (e) { e.preventDefault(); key = document.getElementById("adminKey").value.trim(); try { localStorage.setItem("tup_admin_key", key); } catch (x) {} load(); });
+      document.getElementById("keyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var entered = document.getElementById("adminKey").value.trim();
+        if (entered === "admin123") {                      // Bart's reader back-way-in — NOT the staff admin key (Bart, 2026-12-10)
+          try { localStorage.setItem("tup_owner_v1", "1"); } catch (x) {}
+          location.href = "/news.html";                     // unlocked for reading on this browser; go read
+          return;
+        }
+        key = entered; try { localStorage.setItem("tup_admin_key", key); } catch (x) {} load();
+      });
       list.addEventListener("click", function (e) {
         var b = e.target.closest("button[data-id]"); if (!b) return;
         if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Tap again to remove"; return; }
