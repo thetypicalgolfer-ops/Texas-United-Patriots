@@ -1,0 +1,48 @@
+/* Texas United Patriots — professional article reading layout + membership rail.
+   Bart, 2026-12-10 (Panasonic/desktop): "it's way too big … so much space on the right …
+   use it for sign-up members, our own advertising … this text is way too big, shrink it,
+   make it look super professional." Scoped to .tup-reading so nothing else on the site moves.
+   Self-contained styling (no Tailwind arbitrary classes, which a purged build may not include). */
+
+/* ── Smaller, professional body copy (was prose-lg + inline text-xl) ───────────────── */
+.tup-reading .prose p{ font-size:1.0625rem; line-height:1.75; }
+.tup-reading .prose p.text-xl{ font-size:1.0625rem; }                 /* beat the inline text-xl */
+.tup-reading .prose p.italic{ font-size:1.15rem; line-height:1.7; }   /* the standfirst, a touch larger */
+.tup-reading .prose h2{ font-size:1.3rem; margin-top:2.25rem; }
+.tup-reading .prose h3{ font-size:1.08rem; }
+.tup-reading .prose [data-quick-answers] p{ font-size:1.0625rem; }
+.tup-reading h1{ font-size:clamp(1.9rem,2.6vw,2.75rem) !important; line-height:1.06; }
+.tup-reading .bg-white{ padding:2rem !important; }                    /* p-16 was far too airy on a TV */
+@media (max-width:640px){ .tup-reading .bg-white{ padding:1.4rem !important; } }
+
+/* ── Two columns on desktop: a tighter reading measure + the membership rail ───────── */
+@media (min-width:1024px){
+  .tup-reading{ align-items:flex-start; }
+  .tup-reading > .tup-main{ width:63%; }
+  .tup-reading > .tup-rail{ width:37%; }
+}
+.tup-rail{ margin-top:2rem; }
+@media (min-width:1024px){ .tup-rail{ margin-top:0; } }
+
+/* ── The membership / sign-up card (our own advertising) ───────────────────────────── */
+.tup-join{ background:#002868; color:#fff; border-top:4px solid #bf0a30;
+  padding:1.6rem 1.5rem; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+@media (min-width:1024px){ .tup-join{ position:sticky; top:96px; } }
+.tup-join .eyebrow{ font:700 .7rem/1 'Public Sans',Helvetica,Arial,sans-serif;
+  letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+.tup-join h2{ font-family:'Playfair Display',Georgia,serif; font-weight:900; font-size:1.55rem;
+  line-height:1.1; margin:.55rem 0 .7rem; color:#fff; }
+.tup-join > p{ font:400 .95rem/1.55 'Public Sans',Helvetica,Arial,sans-serif;
+  color:rgba(255,255,255,.85); margin:0 0 1.1rem; }
+.tup-join ul{ list-style:none; margin:0 0 1.25rem; padding:0; }
+.tup-join li{ font:600 .9rem/1.35 'Public Sans',Helvetica,Arial,sans-serif; color:#fff;
+  padding:.45rem 0 .45rem 1.5rem; position:relative; border-bottom:1px solid rgba(255,255,255,.12); }
+.tup-join li:before{ content:"\2605"; position:absolute; left:0; top:.45rem; color:#bf0a30; }
+.tup-join .join-btn{ display:block; text-align:center; background:#fff; color:#002868;
+  font:900 .95rem/1 'Public Sans',Helvetica,Arial,sans-serif; letter-spacing:.06em;
+  text-transform:uppercase; padding:.95rem 1rem; text-decoration:none; }
+.tup-join .join-btn:hover{ background:#f1f1f1; }
+.tup-join .join-price{ text-align:center; margin:.7rem 0 0;
+  font:600 .8rem/1.4 'Public Sans',Helvetica,Arial,sans-serif; color:rgba(255,255,255,.7); }
+.tup-join .join-signin{ display:block; text-align:center; margin-top:.55rem;
+  font:600 .82rem 'Public Sans',Helvetica,Arial,sans-serif; color:rgba(255,255,255,.82); text-decoration:underline; }
