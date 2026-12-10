@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "trump-compact-defeat-violent-crime-texas": [
+  ("Does this executive order change Texas law?", "Not by itself. It creates a voluntary compact and directs the U.S. Attorney General to write a model state law within 45 days. Only the Texas Legislature can change Texas's criminal code."),
+  ("What sentence does the model law call for?", "A 30-year mandatory minimum for adults convicted of crimes like armed robbery, armed carjacking, violent home invasion, attempted murder, or aggravated assault, and life without parole for a third serious felony."),
+  ("Does Texas already have tough sentences for repeat violent offenders?", "Yes. Texas already allows long sentences for crimes like aggravated robbery and carjacking and has its own habitual-offender law. Governor Abbott also launched a repeat-offender task force in Houston in October 2025.")],
+ "texas-ice-287g-deadline-230-counties": [
+  ("What did Texas Senate Bill 8 require?", "SB 8, effective January 1, 2026, required sheriffs in Texas counties that operate a jail to request and sign a 287(g) immigration enforcement agreement with ICE by December 1, 2026, or face a possible lawsuit from the Attorney General."),
+  ("How many Texas counties signed on?", "About 230 Texas law enforcement agencies, mostly county sheriff's offices, had signed agreements with ICE by the December 1, 2026 deadline, according to a News 4 San Antonio and Fox San Antonio analysis."),
+  ("Did every county comply?", "No. ICE records showed El Paso County had not signed an agreement as of the December 1 deadline. The Attorney General's office has discretion over whether to act against counties that missed it.")],
  "congress-shutdown-friday-deadline-what-it-means-for-texas": [
   ("When does government funding run out?", "Government funding runs out at midnight Friday, December 11, 2026, unless Congress passes a new funding bill before then, according to Reuters."),
   ("What is holding up the funding bill?", "Democrats want the bill to restrict offensive military operations against Iran, while Republicans are weighing limits on the military to defensive measures in exchange for new defense spending to replenish munitions."),
