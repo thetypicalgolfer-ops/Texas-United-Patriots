@@ -279,11 +279,38 @@
     window.addEventListener("pageshow", start);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   } else {
+    // Official store badges. Until the apps are live in the stores these two links are empty: the badges then say
+    // "Coming soon" and open /app (the home-screen app that works today). Paste each store link here when it's live.
+    var STORE = { ios: "", android: "" };
+    var BADGE_CSS =
+      ".tup-stores{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 4px;text-align:center}" +
+      ".tup-stores .lbl{font:600 12px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75)}" +
+      ".tup-stores .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}" +
+      ".tup-stores a,.tup-stores span.b{display:block;line-height:0;border-radius:9px;transition:transform .15s ease,opacity .15s}" +
+      ".tup-stores a:hover{transform:translateY(-1px)}.tup-stores img{height:46px;width:auto;display:block}" +
+      "#mobileMenu .tup-stores{margin:0 0 14px}#mobileMenu .tup-stores .lbl{color:inherit;opacity:.7}" +
+      ".ga-hero .tup-stores{margin-top:26px}.ga-hero .tup-stores img{width:auto;height:46px;margin:0;border-radius:0;box-shadow:none}";
+    var storeBadges = function (box) {
+      if (!box || box.querySelector(".row")) return;
+      var soon = !STORE.ios || !STORE.android, here = /\/app\.html$/.test(location.pathname);
+      box.className = "tup-stores";
+      if (!document.getElementById("tup-badge-css")) { var bc = document.createElement("style"); bc.id = "tup-badge-css"; bc.textContent = BADGE_CSS; (document.head || document.documentElement).appendChild(bc); }
+      var badge = function (url, src, alt, w) {
+        var el = document.createElement(url || !here ? "a" : "span");
+        if (el.tagName === "A") { el.href = url || "/app.html"; if (url) { el.target = "_blank"; el.rel = "noopener"; } } else el.className = "b";
+        el.innerHTML = '<img src="' + src + '" alt="' + alt + '" width="' + w + '" height="46" loading="lazy">';
+        return el;
+      };
+      box.innerHTML = '<span class="lbl">' + (soon ? "Coming soon to iPhone &amp; Android" : "Get the TX Patriots app") + '</span><div class="row"></div>';
+      var row = box.querySelector(".row");
+      row.appendChild(badge(STORE.ios, "/icons/badges/app-store.svg", "Download on the App Store", 138));
+      row.appendChild(badge(STORE.android, "/icons/badges/google-play.png", "Get it on Google Play", 154));
+    };
     // 6. Website (not inside the app): "Get the App" where people look (Bart, 2026-12-10: "i dont see the apps on the
     //    website"): the red header bar on big screens, the ☰ menu on phones/tablets, the footer, and on phones a slim
     //    bottom banner ("Not now" hides it for 30 days). Never on /app itself or during sign-in/checkout.
     var addLink = function () {
-      if (/\/app\.html$/.test(location.pathname)) return;
+      if (/\/app\.html$/.test(location.pathname)) { storeBadges(document.getElementById("ga-stores")); return; }
       var mk = function (cls, text) { var a = document.createElement("a"); a.href = "/app.html"; a.className = cls; a.textContent = text; return a; };
       var css = document.createElement("style");
       css.textContent =
@@ -298,7 +325,8 @@
         "#tup-appbar b{display:block;font:700 16px/1.15 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}" +
         "#tup-appbar .go{background:#bf0a30;color:#fff;text-decoration:none;font:700 15px/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;" +
         "letter-spacing:.1em;padding:12px 14px;flex:none}#tup-appbar .x{background:none;border:0;color:rgba(255,255,255,.7);font-size:26px;line-height:1;padding:4px 2px;cursor:pointer;flex:none}" +
-        "@media (min-width:1280px){#tup-appbar{display:none}}html.tup-locked #tup-appbar,html.tup-gated #tup-appbar{display:none}";
+        "@media (min-width:1280px){#tup-appbar{display:none}}html.tup-locked #tup-appbar,html.tup-gated #tup-appbar{display:none}" +
+        BADGE_CSS;
       (document.head || document.documentElement).appendChild(css);
       var phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h10V4H7zm5 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>';
       // a. big screens: red header bar, before "Sign in"
@@ -310,6 +338,11 @@
       // c. footer
       var nav = document.querySelector(".tf-nav");
       if (nav && !nav.querySelector('a[href="/app.html"]')) nav.appendChild(mk("", "Get the App"));
+      // c2. footer + ☰ menu: the App Store and Google Play badges (Bart, 2026-12-11: "those little apple and android logos")
+      var top = document.querySelector(".tf-top");
+      if (top && !document.querySelector(".tf .tup-stores")) { var fs = document.createElement("div"); top.parentNode.insertBefore(fs, top.nextSibling); storeBadges(fs); }
+      var mga = document.querySelector(".tup-mgetapp");
+      if (mga && !document.querySelector("#mobileMenu .tup-stores")) { var mst = document.createElement("div"); mga.parentNode.insertBefore(mst, mga.nextSibling); storeBadges(mst); }
       // d. phones: slim bottom banner
       if (/\/(sign-in|member-welcome|members-admin)\.html$/.test(location.pathname) || !(isIOS || isAndroid) || !document.body) return;
       var hid = 0; try { hid = +localStorage.getItem("tup_appbar_hide") || 0; } catch (e) {}
