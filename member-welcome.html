@@ -249,7 +249,8 @@
   }
   if (!sid) { location.replace("/sign-in.html"); return; }
   // Inside the installed app? (2026-12-10) A checkout the app started only finishes there; see api/membership.js.
-  var inApp = false; try { inApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) {}
+  var inApp = false; try { inApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true ||
+    !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) {} // + the App Store app
   fetch("/api/membership", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: decodeURIComponent(sid), inApp: inApp }) })
     .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
     .then(function (j) {

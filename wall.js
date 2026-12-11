@@ -98,7 +98,8 @@
   var OWNER_CODE = "admin123";
   // Not in the installed app (Bart, 2026-12-10: "do not build the copyright back way in"): inside the
   // home-screen app there is no © mark, and an owner flag left over from the browser opens nothing.
-  var IN_APP = (function () { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } })();
+  var IN_APP = (function () { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true ||
+    !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } })(); // + the App Store app
   function ownerIn() { if (IN_APP) return false; try { return localStorage.getItem(OWNER_FLAG) === "1"; } catch (e) { return false; } }
   function placeOwnerMark() {
     if (IN_APP || document.getElementById("tup-backmark") || !document.body) return;

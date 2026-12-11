@@ -7,20 +7,27 @@
      4. TUPApp.checkoutUrl(): a checkout started in the app carries a random "app-…" code to Stripe, so the app can
         finish the membership itself even if Stripe's return page opened in a separate in-app browser (iPhone);
      5. in the app: no © back way in, and a pending checkout is claimed when she comes back from Stripe;
-     6. on the website: a "Get the App" link in the footer. */
+     6. on the website: a "Get the App" link in the footer;
+     7. inside the App Store app (Capacitor, 2026-12-10): native Apple alerts, the native share sheet, and
+        "Save story" so stories read offline (the app's own offline page lists them). */
 (function () {
   "use strict";
   var KEY = "tup_app_checkout";
   var standalone = false;
   try { standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) {}
+  // The App Store app loads this same site inside a native shell; it behaves like the installed app.
+  var cap = window.Capacitor;
+  var native = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform() && typeof cap.nativePromise === "function");
+  if (native) standalone = true;
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/.test(ua);
   var root = document.documentElement;
   if (standalone) root.classList.add("tup-app");
+  if (native) root.classList.add("tup-native");
 
   var App = window.TUPApp = {
-    standalone: standalone, isIOS: isIOS, isAndroid: isAndroid, prompt: null,
+    standalone: standalone, native: native, isIOS: isIOS, isAndroid: isAndroid, prompt: null,
     checkoutUrl: function (link, email) {
       var url = link + "?prefilled_email=" + encodeURIComponent(email || "");
       if (!standalone) return url;
@@ -82,8 +89,70 @@
       });
     },
   };
+  /* 7a. App Store app: Apple's own push service. The phone's APNs token is saved with /api/push (subscribe_native);
+     tapping an alert opens its story. Same App.alerts interface, so /app.html and the ask card work unchanged. */
+  var NT = "tup_native_token";
+  var nCall = function (plugin, method, opts) { return cap.nativePromise(plugin, method, opts || {}); };
+  var nListen = function (plugin, eventName, fn) { try { cap.nativeCallback(plugin, "addListener", { eventName: eventName }, fn); } catch (e) {} };
+  var nToken = null;
+  var nRegistered = function () {
+    return new Promise(function (resolve, reject) {
+      var done = false, t = setTimeout(function () { if (!done) { done = true; reject(new Error("The phone didn't answer. Try again in a minute.")); } }, 20000);
+      nListen("PushNotifications", "registration", function (d) { if (done) return; done = true; clearTimeout(t); resolve(d && d.value); });
+      nListen("PushNotifications", "registrationError", function (e) { if (done) return; done = true; clearTimeout(t); reject(new Error((e && e.error) || "Alerts are unavailable right now.")); });
+      nCall("PushNotifications", "register").catch(function (e) { if (!done) { done = true; clearTimeout(t); reject(e); } });
+    });
+  };
+  var nSave = function (token) {
+    return post({ action: "subscribe_native", platform: "ios", token: token }).then(function () {
+      nToken = token; try { localStorage.setItem(NT, token); localStorage.setItem(AL_ON, String(Date.now())); } catch (e) {}
+    });
+  };
+  if (native) {
+    supported = true;
+    App.alerts = {
+      supported: true, needsInstall: false,
+      available: function () { return true; },
+      askable: function () { return nCall("PushNotifications", "checkPermissions").then(function (p) { return /^prompt/.test(p && p.receive); }, function () { return false; }); },
+      state: function () {
+        return nCall("PushNotifications", "checkPermissions").then(function (p) {
+          var r = p && p.receive;
+          if (r === "denied") return "blocked";
+          var tok = null; try { tok = localStorage.getItem(NT); } catch (e) {}
+          return r === "granted" && tok ? "on" : "off";
+        }, function () { return "off"; });
+      },
+      enable: function () {
+        return nCall("PushNotifications", "requestPermissions").then(function (p) {
+          var r = p && p.receive;
+          if (r !== "granted") return r === "denied" ? "blocked" : "off";
+          return nRegistered().then(nSave).then(function () { return "on"; });
+        });
+      },
+      disable: function () {
+        var tok = null; try { tok = localStorage.getItem(NT); localStorage.removeItem(NT); } catch (e) {}
+        return (tok ? post({ action: "unsubscribe_native", token: tok }).catch(function () {}) : Promise.resolve())
+          .then(function () { return nCall("PushNotifications", "unregister").catch(function () {}); })
+          .then(function () { return "off"; });
+      },
+    };
+    // Tapping an alert opens its story (only ever a page on this site).
+    nListen("PushNotifications", "pushNotificationActionPerformed", function (a) {
+      var u = a && a.notification && a.notification.data && a.notification.data.url;
+      if (typeof u === "string" && /^\/[A-Za-z0-9/_.\-?=&#%]*$/.test(u) && u !== location.pathname) location.href = u;
+    });
+    // Apple can change a phone's token: when alerts are on, re-register at launch and re-save if it changed or weekly.
+    window.addEventListener("load", function () {
+      var tok = null, last = 0; try { tok = localStorage.getItem(NT); last = +localStorage.getItem(AL_ON) || 0; } catch (e) {}
+      if (!tok) return;
+      nCall("PushNotifications", "checkPermissions").then(function (p) {
+        if (!p || p.receive !== "granted") return;
+        return nRegistered().then(function (t) { if (t && (t !== tok || Date.now() - last > 7 * 86400000)) return nSave(t); });
+      }).catch(function () {});
+    });
+  }
   // Keep the server's copy fresh (it drops phones that stop answering): re-save a live subscription once a week.
-  if (supported && "Notification" in window && Notification.permission === "granted") {
+  if (!native && supported && "Notification" in window && Notification.permission === "granted") {
     window.addEventListener("load", function () {
       var last = 0; try { last = +localStorage.getItem(AL_ON) || 0; } catch (e) {}
       if (Date.now() - last < 7 * 86400000) return;
@@ -137,7 +206,9 @@
 
     // 5c. Ask once about breaking-news alerts (after a tap, as iPhone requires). "Not now" waits 14 days.
     var askAlerts = function () {
-      if (!App.alerts.available() || Notification.permission !== "default") return;
+      if (!App.alerts.available()) return;
+      if (native) { if (!askAlerts.ok) { App.alerts.askable().then(function (yes) { if (yes) { askAlerts.ok = true; askAlerts(); } }); return; } }
+      else if (Notification.permission !== "default") return;
       if (/\/(sign-in|member-welcome|members-admin)\.html$/.test(location.pathname) || document.getElementById("tup-app-pending")) return;
       var nn = 0; try { nn = +localStorage.getItem(AL_NOT_NOW) || 0; } catch (e) {}
       if (Date.now() - nn < 14 * 86400000 || document.getElementById("tup-alerts-ask") || !document.body) return;
@@ -250,5 +321,60 @@
       document.body.appendChild(bar);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addLink); else addLink();
+  }
+
+  if (native) {
+    // 7b. The native share sheet for every share button on the site (and anything that calls navigator.share).
+    var nShare = function (d) { return nCall("Share", "share", { title: d.title || document.title, text: d.text || undefined, url: d.url || location.href, dialogTitle: "Share" }).catch(function () {}); };
+    try { navigator.share = function (d) { return nShare(d || {}); }; navigator.canShare = function () { return true; }; } catch (e) {}
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest && e.target.closest(".share-bar .share-btn");
+      if (!b || b.getAttribute("data-share") === "copy") return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var h = document.querySelector("h1");
+      nShare({ title: h ? h.textContent.trim() : document.title, url: location.origin + location.pathname });
+    }, true);
+
+    // 7c. "Save story" on article pages: kept on the phone (Preferences "tup_saved"), read offline in the app.
+    var SV = "tup_saved", MAX = 50;
+    var loadSaved = function () { return nCall("Preferences", "get", { key: SV }).then(function (r) { try { var a = JSON.parse((r && r.value) || "[]"); return Array.isArray(a) ? a : []; } catch (x) { return []; } }, function () { return []; }); };
+    var storeSaved = function (a) { return nCall("Preferences", "set", { key: SV, value: JSON.stringify(a.slice(0, MAX)) }); };
+    var addSave = function () {
+      var bar = document.querySelector(".share-bar"), prose = document.querySelector(".prose");
+      if (!bar || !prose || !/^\/articles\//.test(location.pathname) || document.getElementById("tup-save")) return;
+      var url = location.origin + location.pathname;
+      var st = document.createElement("style");
+      st.textContent = "#tup-save{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#002868;color:#fff;border:0;" +
+        "font:700 15px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;cursor:pointer}" +
+        "#tup-save.on{background:#fff;color:#002868;box-shadow:inset 0 0 0 2px #002868}#tup-save svg{width:16px;height:16px;fill:currentColor}" +
+        "#tup-save-msg{display:block;margin-top:8px;font:400 14px/1.4 'Public Sans',sans-serif;color:#a81817}";
+      document.head.appendChild(st);
+      var btn = document.createElement("button"); btn.type = "button"; btn.id = "tup-save";
+      var icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg>';
+      var paint = function (on) { btn.className = on ? "on" : ""; btn.innerHTML = icon + (on ? "Saved for offline" : "Save story"); };
+      var msg = document.createElement("span"); msg.id = "tup-save-msg"; msg.hidden = true;
+      bar.parentNode.appendChild(btn); bar.parentNode.appendChild(msg);
+      loadSaved().then(function (a) { paint(a.some(function (x) { return x.url === url; })); });
+      btn.addEventListener("click", function () {
+        msg.hidden = true;
+        loadSaved().then(function (a) {
+          var i = -1; a.forEach(function (x, j) { if (x.url === url) i = j; });
+          if (i >= 0) { a.splice(i, 1); return storeSaved(a).then(function () { paint(false); }); }
+          // Only what she can read right now: a story behind the members wall can't be saved past it.
+          if (root.classList.contains("tup-locked") || document.querySelector(".prose .tup-gated")) {
+            msg.textContent = "Members can save stories to read offline. Join free for 7 days."; msg.hidden = false; return;
+          }
+          var paras = [];
+          Array.prototype.forEach.call(prose.querySelectorAll("p, h2, h3, li, blockquote"), function (el) {
+            if (el.closest("li") && el.tagName !== "LI") return;
+            var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (t) paras.push(/^H[23]$/.test(el.tagName) ? "## " + t : t);
+          });
+          var h = document.querySelector("h1"), tm = document.querySelector("time[data-pubdate]");
+          a.unshift({ url: url, title: h ? h.textContent.trim() : document.title, date: tm ? tm.textContent.trim() : "", savedAt: Date.now(), paras: paras });
+          return storeSaved(a).then(function () { paint(true); });
+        }).catch(function () { msg.textContent = "Couldn't save that. Try again."; msg.hidden = false; });
+      });
+    };
+    if (document.readyState === "complete") addSave(); else window.addEventListener("load", addSave);
   }
 })();
