@@ -247,6 +247,7 @@ def main():
     ap.add_argument("--validate-only", action="store_true")
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--indexnow-key-file")
+    ap.add_argument("--push-key-file")  # breaking-news alert for the lead story (2026-12-10); see api/push.js
     o = ap.parse_args()
     paths = sorted(glob.glob(f"_drafts/daily/{o.date}/[12]-*.json"))
     errs, arts = validate(paths)
@@ -320,7 +321,20 @@ def main():
             urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json"}), timeout=20)
         except Exception:
             pass
-    print(f"PUBLISHED {sha}: {a1['title'].strip()} | {a2['title'].strip()}; live: {'yes' if live else 'NOT CONFIRMED'}")
+    # Alert every subscribed phone about the lead story (Bart, 2026-12-10: "add alerts that's most important"). Only
+    # once the story is live, and an alert problem never fails the publish: it's reported on the result line.
+    alert = ""
+    if live and o.push_key_file and os.path.exists(o.push_key_file):
+        try:
+            body = json.dumps({"action": "send", "title": a1["title"].strip(), "body": a1["dek"].strip(), "url": f"/articles/{a1['slug']}.html",
+                               "tag": f"tup-daily-{o.date}", "image": f"{SITE}/{a1['img']}_og.jpg"}).encode()
+            req = urllib.request.Request(f"{SITE}/api/push", data=body, headers={"Content-Type": "application/json", "User-Agent": "TUP-daily/1.0",
+                                                                                 "x-push-key": open(o.push_key_file).read().strip()})
+            j = json.loads(urllib.request.urlopen(req, timeout=120).read().decode())
+            alert = f"; alert sent to {j.get('sent', 0)} phone(s)" + (f", {j['failed']} failed" if j.get("failed") else "")
+        except Exception as e:
+            alert = f"; alert NOT sent ({type(e).__name__}: {str(e)[:80]})"
+    print(f"PUBLISHED {sha}: {a1['title'].strip()} | {a2['title'].strip()}; live: {'yes' if live else 'NOT CONFIRMED'}{alert}")
     if not live: sys.exit(2)
 
 

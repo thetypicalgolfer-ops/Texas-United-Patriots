@@ -281,9 +281,16 @@
       <p class="ga-note">Then follow the steps on that page. It takes about ten seconds.</p>
       <p id="ga-desk-install" hidden style="margin-top:18px"><button class="ga-btn" type="button" id="ga-install-desk">Install on this computer</button></p>
     </div>
+    <div class="ga-card" id="ga-alerts" style="margin-top:24px" hidden>
+      <h2>Breaking news alerts</h2>
+      <p id="ga-al-text">Get the day's top story and big breaking news on this device.</p>
+      <p style="margin-top:16px"><button class="ga-btn" type="button" id="ga-al-btn">Turn on alerts</button></p>
+      <p class="ga-note" id="ga-al-note"></p>
+    </div>
     <div class="ga-get">
       <h3>What you get</h3>
       <ul>
+        <li>Breaking news alerts: the day's top story on your phone.</li>
         <li>Today's stories one tap away, full screen, like any app.</li>
         <li>Members sign in with the same email and password as the website.</li>
         <li>Join right in the app: your first 7 days are free.</li>
@@ -298,6 +305,26 @@
 document.addEventListener("DOMContentLoaded", function () {
   var A = window.TUPApp || {}, $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent || "";
+  // Alerts panel (2026-12-10). States from TUPApp.alerts.state(): on, off, blocked, install (iPhone Safari tab), unsupported.
+  var al = A.alerts, alCard = $("ga-alerts");
+  var paint = function (st) {
+    var btn = $("ga-al-btn"), t = $("ga-al-text"), n = $("ga-al-note");
+    alCard.hidden = false; btn.hidden = false; btn.disabled = false; n.textContent = "";
+    if (st === "on") { t.textContent = "Alerts are on for this device."; btn.textContent = "Turn off alerts"; btn.setAttribute("data-next", "off"); }
+    else if (st === "off") { t.textContent = "Get the day's top story and big breaking news on this device."; btn.textContent = "Turn on alerts"; btn.setAttribute("data-next", "on"); }
+    else if (st === "blocked") { t.textContent = "Alerts are blocked on this device."; btn.hidden = true;
+      n.textContent = A.standalone ? "Turn them on in your phone's Settings, under Notifications, TX Patriots." : "Allow notifications for texasunitedpatriots.org in your browser's site settings, then come back here."; }
+    else if (st === "install") { t.textContent = "On iPhone, alerts come through the app."; btn.hidden = true;
+      n.textContent = "Add Texas United Patriots to your home screen (steps above), open it from there, and tap Turn on alerts."; }
+    else alCard.hidden = true;
+  };
+  if (al) {
+    al.state().then(paint, function () { paint("unsupported"); });
+    $("ga-al-btn").addEventListener("click", function () {
+      var b = this; b.disabled = true;
+      (b.getAttribute("data-next") === "off" ? al.disable() : al.enable()).then(paint, function (e) { b.disabled = false; $("ga-al-note").textContent = (e && e.message) || "That didn't work. Try again in a minute."; });
+    });
+  }
   if (A.standalone) { $("ga-installed").hidden = false; return; }
   if (A.isIOS) {
     $("ga-ios").hidden = false;

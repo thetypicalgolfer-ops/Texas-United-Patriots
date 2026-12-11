@@ -35,6 +35,64 @@
       return p.userChoice.then(function (c) { return c && c.outcome === "accepted"; }, function () { return false; });
     },
   };
+  /* Breaking-news alerts (2026-12-10: "add alerts that's most important"). iPhone: only inside the installed app
+     (Apple's rule); Android and computers: the app or the browser. The phone asks permission only after a tap. */
+  var AL_ON = "tup_alerts_seen", AL_NOT_NOW = "tup_alerts_notnow";
+  var b64ToBytes = function (s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  var sameKey = function (sub, key) {
+    try { var a = new Uint8Array(sub.options.applicationServerKey), k = b64ToBytes(key); return a.length === k.length && a.every(function (v, i) { return v === k[i]; }); } catch (e) { return true; }
+  };
+  var post = function (body) {
+    return fetch("/api/push", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || "Alerts are unavailable right now."); return j; }); });
+  };
+  var supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  App.alerts = {
+    supported: supported,
+    // iPhone/iPad Safari tab: alerts exist only after "Add to Home Screen".
+    needsInstall: isIOS && !standalone,
+    available: function () { return supported && !(isIOS && !standalone); },
+    state: function () {
+      if (!App.alerts.available()) return Promise.resolve(isIOS && !standalone ? "install" : "unsupported");
+      if (Notification.permission === "denied") return Promise.resolve("blocked");
+      return navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
+        .then(function (sub) { return sub && Notification.permission === "granted" ? "on" : "off"; }, function () { return "off"; });
+    },
+    enable: function () { // call from a tap
+      if (!App.alerts.available()) return Promise.resolve(isIOS ? "install" : "unsupported");
+      return Promise.resolve(Notification.requestPermission()).then(function (perm) {
+        if (perm !== "granted") return perm === "denied" ? "blocked" : "off";
+        return Promise.all([navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function () { return navigator.serviceWorker.ready; }),
+          fetch("/api/push", { cache: "no-store" }).then(function (r) { return r.json(); })])
+          .then(function (x) {
+            var reg = x[0], key = x[1].publicKey;
+            return reg.pushManager.getSubscription().then(function (old) {
+              if (old && sameKey(old, key)) return old;
+              return (old ? old.unsubscribe() : Promise.resolve()).then(function () { return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) }); });
+            });
+          })
+          .then(function (sub) { return post({ action: "subscribe", subscription: sub.toJSON(), app: standalone }); })
+          .then(function () { try { localStorage.setItem(AL_ON, String(Date.now())); } catch (e) {} return "on"; });
+      });
+    },
+    disable: function () {
+      return navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+        if (!sub) return "off";
+        return post({ action: "unsubscribe", endpoint: sub.endpoint }).catch(function () {}).then(function () { return sub.unsubscribe(); }).then(function () { return "off"; });
+      });
+    },
+  };
+  // Keep the server's copy fresh (it drops phones that stop answering): re-save a live subscription once a week.
+  if (supported && "Notification" in window && Notification.permission === "granted") {
+    window.addEventListener("load", function () {
+      var last = 0; try { last = +localStorage.getItem(AL_ON) || 0; } catch (e) {}
+      if (Date.now() - last < 7 * 86400000) return;
+      navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+        if (sub) return post({ action: "subscribe", subscription: sub.toJSON(), app: standalone }).then(function () { try { localStorage.setItem(AL_ON, String(Date.now())); } catch (e) {} });
+      }).catch(function () {});
+    });
+  }
+
   function randomCode() {
     var a = new Uint8Array(18);
     (window.crypto || window.msCrypto).getRandomValues(a);
@@ -65,8 +123,41 @@
       'font:600 15px/1.35 "Public Sans",system-ui,sans-serif;padding:12px 16px calc(12px + env(safe-area-inset-bottom));' +
       "display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -4px 18px rgba(0,0,0,.25)}" +
       "#tup-app-pending button{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;font:inherit;" +
-      "padding:6px 12px;border-radius:4px;cursor:pointer;flex:none}";
+      "padding:6px 12px;border-radius:4px;cursor:pointer;flex:none}" +
+      "#tup-alerts-ask{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2350;background:#fff;" +
+      "border-top:6px solid #bf0a30;box-shadow:0 10px 40px rgba(0,20,60,.35);padding:18px 18px 16px;max-width:460px;margin:0 auto;" +
+      'font:400 16px/1.45 "Public Sans",system-ui,sans-serif;color:#334155}' +
+      '#tup-alerts-ask h3{margin:0 0 6px;font:700 20px/1.15 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;color:#002868}' +
+      "#tup-alerts-ask p{margin:0 0 14px}#tup-alerts-ask .row{display:flex;gap:10px;align-items:center}" +
+      '#tup-alerts-ask .on{background:#bf0a30;color:#fff;border:0;font:700 15px/1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;' +
+      "letter-spacing:.12em;padding:14px 20px;cursor:pointer}" +
+      '#tup-alerts-ask .no{background:none;border:0;color:#64748b;font:600 15px/1 "Public Sans",sans-serif;padding:14px 8px;cursor:pointer}' +
+      "#tup-alerts-ask .msg{margin:10px 0 0;color:#a81817;font-size:14px}";
     (document.head || root).appendChild(st);
+
+    // 5c. Ask once about breaking-news alerts (after a tap, as iPhone requires). "Not now" waits 14 days.
+    var askAlerts = function () {
+      if (!App.alerts.available() || Notification.permission !== "default") return;
+      if (/\/(sign-in|member-welcome|members-admin)\.html$/.test(location.pathname) || document.getElementById("tup-app-pending")) return;
+      var nn = 0; try { nn = +localStorage.getItem(AL_NOT_NOW) || 0; } catch (e) {}
+      if (Date.now() - nn < 14 * 86400000 || document.getElementById("tup-alerts-ask") || !document.body) return;
+      var card = document.createElement("div"); card.id = "tup-alerts-ask"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Breaking news alerts");
+      card.innerHTML = "<h3>Get breaking Texas news</h3><p>We'll send you the day's top story and big breaking news. No spam, and you can turn it off any time.</p>" +
+        '<div class="row"><button type="button" class="on">Turn on alerts</button><button type="button" class="no">Not now</button></div>';
+      var msg = function (t) { var m = card.querySelector(".msg") || card.appendChild(Object.assign(document.createElement("p"), { className: "msg" })); m.textContent = t; };
+      card.querySelector(".on").addEventListener("click", function () {
+        var btn = this; btn.disabled = true; btn.textContent = "Turning on…";
+        App.alerts.enable().then(function (s) {
+          if (s === "on") { card.innerHTML = "<h3>Alerts are on</h3><p>You'll get Texas United Patriots breaking news on this phone.</p>"; setTimeout(function () { card.remove(); }, 2600); }
+          else if (s === "blocked") { msg("Alerts are blocked for this app. Turn them on in your phone's Settings → Notifications → TX Patriots."); btn.disabled = false; btn.textContent = "Turn on alerts"; }
+          else { card.remove(); }
+        }, function (e) { msg((e && e.message) || "That didn't work. Try again in a minute."); btn.disabled = false; btn.textContent = "Turn on alerts"; });
+      });
+      card.querySelector(".no").addEventListener("click", function () { try { localStorage.setItem(AL_NOT_NOW, String(Date.now())); } catch (e) {} card.remove(); });
+      document.body.appendChild(card);
+    };
+    var later = function () { setTimeout(askAlerts, 3500); };
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later);
 
     // 5b. Finish a checkout started in the app (see api/membership.js "app_claim").
     var busy = false, timer = null;

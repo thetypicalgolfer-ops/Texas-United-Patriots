@@ -106,5 +106,10 @@
       "source": "/app",
       "destination": "/app.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/push.js": {
+      "maxDuration": 60
+    }
+  }
 }
