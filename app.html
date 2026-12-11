@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Get the App — Texas United Patriots</title>
+    <meta name="description" content="Put Texas United Patriots on your iPhone or Android home screen. Texas news, told by Texans, one tap away. Free to install, no app store needed." />
+    <link rel="canonical" href="https://texasunitedpatriots.org/app.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Texas United Patriots" />
+    <meta property="og:title" content="Get the App — Texas United Patriots" />
+    <meta property="og:description" content="Put Texas United Patriots on your iPhone or Android home screen. Texas news, told by Texans, one tap away. Free to install, no app store needed." />
+    <meta property="og:url" content="https://texasunitedpatriots.org/app.html" />
+    <meta property="og:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Texas United Patriots: faith, family and freedom in the Lone Star State" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Get the App — Texas United Patriots" />
+    <meta name="twitter:description" content="Put Texas United Patriots on your iPhone or Android home screen. Texas news, told by Texans, one tap away. Free to install, no app store needed." />
+    <meta name="twitter:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Libre+Franklin:wght@600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@900&family=Public+Sans:wght@400;700;800;900&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/tup.css" />
+    <style>
+        
+        /* Kill horizontal scroll */
+        html, body { overflow-x: hidden; }
+
+        /* Mobile menu button — fixed above everything else */
+        @media (max-width: 767px) {
+            #mobileMenuBtn {
+                position: fixed !important;
+                top: 14px !important;
+                right: 16px !important;
+                z-index: 9999 !important;
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                padding: 8px;
+            }
+        }
+
+        /* Hamburger button */
+        .hamburger { width: 28px; height: 22px; position: relative; display: inline-block; }
+        .hamburger span { position: absolute; left: 0; height: 2px; width: 100%; background-color: currentColor; border-radius: 2px; transition: transform 0.35s ease, top 0.35s ease, opacity 0.2s ease, background-color 0.3s ease; }
+        .hamburger span:nth-child(1) { top: 2px; }
+        .hamburger span:nth-child(2) { top: 10px; width: 75%; }
+        .hamburger span:nth-child(3) { top: 18px; }
+        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(1) { top: 10px; transform: rotate(45deg); }
+        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
+        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(3) { top: 10px; transform: rotate(-45deg); }
+        #mobileMenuBtn { transition: color 0.25s ease, background-color 0.25s ease; border-radius: 999px; }
+        #mobileMenuBtn[aria-expanded="true"] { color: #fff; background-color: rgba(255, 255, 255, 0.12); }
+
+        /* Mobile menu — editorial fade-in */
+        #mobileMenu { transform: translateX(100%); visibility: hidden; transition: transform 0.58s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.58s; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; will-change: transform; }
+        #mobileMenu.open { transform: translateX(0); visibility: visible; transition: transform 0.62s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0s; }
+        #mobileMenu .menu-item { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
+        #mobileMenu.open .menu-item { opacity: 1; transform: translateY(0); }
+        #mobileMenu.open .menu-item:nth-child(1) { transition-delay: 0.22s; }
+        #mobileMenu.open .menu-item:nth-child(2) { transition-delay: 0.30s; }
+        #mobileMenu.open .menu-item:nth-child(3) { transition-delay: 0.38s; }
+        #mobileMenu.open .menu-item:nth-child(4) { transition-delay: 0.46s; }
+        #mobileMenu.open .menu-item:nth-child(5) { transition-delay: 0.56s; }
+        #mobileMenu .menu-index { font-variant-numeric: tabular-nums; }
+
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .reveal { opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translate(0, 0) !important; }
+        .reveal-up { transform: translateY(40px); }
+        .reveal-left { transform: translateX(-40px); }
+        .reveal-right { transform: translateX(40px); }
+    
+        /* Social share bar */
+        .share-bar { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; }
+        @media (min-width: 640px) { .share-bar { flex-direction: row; align-items: center; } }
+        .share-bar .share-label { font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.3em; text-transform: uppercase; color: #5d0011; }
+        .share-bar .share-icons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e5e7eb; background: #fff; color: #1a1c1c; transition: all 0.2s ease; cursor: pointer; }
+        .share-btn:hover { color: #fff; border-color: transparent; transform: translateY(-2px); }
+        .share-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .share-btn[data-share="facebook"]:hover { background: #1877f2; }
+        .share-btn[data-share="x"]:hover { background: #000; }
+        .share-btn[data-share="truth"]:hover { background: #5d0011; }
+        .share-btn[data-share="telegram"]:hover { background: #229ED9; }
+        .share-btn[data-share="whatsapp"]:hover { background: #25D366; }
+        .share-btn[data-share="email"]:hover { background: #5d0011; }
+        .share-btn[data-share="copy"]:hover { background: #1a1c1c; }
+        .share-btn .copied-msg { display: none; }
+        .share-btn.copied { background: #16a34a; color: #fff; border-color: transparent; }
+        .share-bar.on-dark .share-label { color: rgba(255,255,255,0.6); }
+        .share-bar.on-dark .share-btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff; }
+        .share-bar.on-dark .share-btn:hover { border-color: transparent; }
+
+        /* Smooth cross-page transitions (modern browsers: Chrome 126+, Safari 18+) */
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+    </style>
+<style id="tup-bar">
+.tup-bar{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:#002868!important;box-shadow:0 6px 22px rgba(0,16,48,.28)!important}
+.tup-logo{display:flex!important;align-items:center;gap:18px;color:#fff!important;text-decoration:none;background:#002868;padding:12px 40px 12px 32px;flex:none;width:min(39%,720px)}
+.tup-logo svg{width:clamp(52px,4.6vw,88px);height:auto;flex:none}
+.tup-word{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(22px,2.1vw,40px);line-height:1.02;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.tup-right{flex:1;display:none;flex-direction:column;min-width:0}
+.tup-menu{flex:1;background:#fff;display:flex;align-items:center;justify-content:flex-start;gap:clamp(28px,2.4vw,52px);padding:0 clamp(20px,2vw,40px)}
+.tup-menu a{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif!important;font-weight:800!important;font-variation-settings:"opsz" 11;font-size:clamp(20px,1.56vw,30px)!important;text-transform:uppercase;letter-spacing:.06em!important;color:#0b1b33!important;position:relative;padding-block:6px;line-height:1.2}
+.tup-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#bf0a30;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.tup-menu a:hover::after,.tup-menu a.text-primary::after{transform:scaleX(1)}
+.tup-red{flex:1;background:#bf0a30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,2vw,40px);font:700 clamp(17px,1.15vw,22px) "Libre Franklin","Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.tup-acts{display:flex;align-items:center;gap:clamp(14px,1.4vw,26px)}
+.tup-signin{color:#fff!important;text-decoration:none;white-space:nowrap;font-weight:800;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;line-height:1}
+.tup-signin:hover{border-bottom-color:#fff}
+.tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
+.tup-join:hover{background:#002868;color:#fff!important}
+.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
+#mobileMenuBtn{color:#fff!important;top:16px!important}
+@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
+@media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
+@media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
+</style>
+<style id="tup-foot">
+/* Site footer (Bart, 2026-12-04: "too blocky… make it look more professional… across the whole website"). */
+.tf{background:#0b1b33;color:rgba(255,255,255,.72);border-top:5px solid #bf0a30;font-family:"Public Sans",system-ui,sans-serif}
+.tf-in{max-width:1200px;margin:0 auto;padding:36px 20px 26px}
+.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tf-id{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tf-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none}
+.tf-brand svg{width:38px;height:38px;flex:none}
+.tf-brand span{font:900 19px/1.02 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.01em;text-align:left}
+.tf-tag{margin:0;font:700 11px/1 "Libre Franklin","Public Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ff9aab}
+.tf-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}
+.tf-nav a{font:500 15px/1 "Oswald","Public Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff!important;text-decoration:none;padding:8px 0;transition:color .2s cubic-bezier(.33,0,.67,1)}
+.tf-nav a:hover{color:#ff9aab!important}
+.tf-bottom{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:20px;text-align:center}
+.tf-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px}
+.tf-legal a{font:500 13px/1.4 "Public Sans",system-ui,sans-serif;color:rgba(255,255,255,.75)!important;text-decoration:none;padding:4px 0}
+.tf-legal a:hover{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
+.tf-fine{margin:0;max-width:640px;font:400 12px/1.6 "Public Sans",system-ui,sans-serif;color:rgba(255,255,255,.5)}
+@media (min-width:768px){
+.tf-in{padding:48px 48px 30px}
+.tf-top{flex-direction:row;justify-content:space-between;text-align:left;padding-bottom:30px}
+.tf-id{align-items:flex-start}
+.tf-brand svg{width:44px;height:44px}.tf-brand span{font-size:22px}
+.tf-bottom{flex-direction:row-reverse;justify-content:space-between;align-items:center;text-align:left;padding-top:22px}
+.tf-fine{max-width:760px}
+}
+@media (prefers-reduced-motion:reduce){.tf-nav a{transition:none}}
+</style>
+    <link rel="alternate" type="application/rss+xml" title="Texas United Patriots" href="https://texasunitedpatriots.org/feed.xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#002868" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TX Patriots" />
+    <script src="/app.js" defer data-tup-app></script>
+</head>
+
+<body class="bg-surface text-on-surface font-body">
+
+    <!-- Nav -->
+    <nav id="mainNav" class="tup-bar fixed top-0 w-full z-50">
+        <a href="./index.html" class="tup-logo" aria-label="Texas United Patriots home"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff"/></svg><span class="tup-word">Texas United<br>Patriots</span></a>
+        <div class="tup-right">
+            <div class="tup-menu"><a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./issues.html">Issues</a>
+
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./index.html#news">News</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./national.html">National</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./members.html">Members</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./gear.html">Gear</a>
+            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./about.html">About</a></div>
+            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><span class="tup-acts"><a class="tup-signin" href="/sign-in.html">Sign in</a><a class="tup-join" href="./members.html">Join the Movement</a></span></div>
+        </div>
+    </nav>
+    <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden fixed top-3 right-4 text-primary p-2 z-[80]"><span class="hamburger"><span></span><span></span><span></span></span></button>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
+        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
+        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
+            <a href="index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED PATRIOTS</a>
+        </div>
+        <nav class="flex-1 flex flex-col px-6 pt-6">
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="issues.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">01</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Issues</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="index.html#news">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">02</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">News</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="./national.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">03</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">National</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="./members.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">04</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Members</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="./gear.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">05</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Gear</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="about.html">
+                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">06</span>
+                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">About</span>
+                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+        </nav>
+        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+<a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
+<p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
+        </div>
+
+    </div>
+<style>
+  .ga-hero{background:#002868;color:#fff;padding:140px 24px 64px;text-align:center}
+  .ga-hero img{display:block;margin:0 auto;width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .ga-kick{display:block;margin-top:26px;font:700 13px/1 Oswald,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#ff8a9a}
+  .ga-hero h1{font:700 clamp(34px,6vw,60px)/1.02 Oswald,sans-serif;text-transform:uppercase;margin:14px auto 16px;max-width:16ch;text-wrap:balance}
+  .ga-hero p{font:400 clamp(18px,2.2vw,21px)/1.5 Newsreader,Georgia,serif;color:#d9e1ee;max-width:40ch;margin:0 auto}
+  .ga-body{max-width:640px;margin:0 auto;padding:44px 24px 72px}
+  .ga-card{border:1px solid #d8dee8;border-top:6px solid #bf0a30;padding:28px 26px;background:#fff;box-shadow:0 8px 28px rgba(0,40,104,.08)}
+  .ga-card h2{font:700 24px/1.15 Oswald,sans-serif;text-transform:uppercase;color:#002868;margin:0 0 14px}
+  .ga-card p,.ga-card li{font:400 17px/1.55 "Public Sans",system-ui,sans-serif;color:#334155}
+  .ga-card ol{margin:6px 0 0;padding-left:22px}.ga-card li{margin:0 0 12px}
+  .ga-card b{color:#0f172a}
+  .ga-btn{display:inline-block;background:#bf0a30;color:#fff;border:0;font:700 16px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;padding:18px 34px;cursor:pointer;text-decoration:none}
+  .ga-btn[disabled]{opacity:.55;cursor:default}
+  .ga-note{margin-top:16px;font:400 15px/1.5 "Public Sans",sans-serif;color:#64748b}
+  .ga-warn{background:#fff7e6;border:1px solid #f5d38b;padding:14px 16px;margin-bottom:18px;font:400 16px/1.5 "Public Sans",sans-serif;color:#5b4410}
+  .ga-ico{display:inline-block;vertical-align:-4px;width:20px;height:20px}
+  .ga-url{font:700 22px/1.3 Oswald,sans-serif;color:#002868;letter-spacing:.02em}
+  .ga-get{margin-top:34px}.ga-get h3{font:700 18px/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#002868;margin:0 0 12px}
+  .ga-get ul{list-style:none;padding:0;margin:0}.ga-get li{position:relative;padding-left:26px;margin:0 0 10px;font:400 17px/1.5 "Public Sans",sans-serif;color:#334155}
+  .ga-get li:before{content:"\2605";position:absolute;left:0;top:0;color:#bf0a30}
+  [hidden]{display:none!important}
+</style>
+<main>
+  <section class="ga-hero">
+    <img src="/icons/icon-192.png" alt="The Texas United Patriots app icon" width="112" height="112" />
+    <span class="ga-kick">Free &middot; iPhone &amp; Android</span>
+    <h1>Texas United Patriots, on Your Home Screen</h1>
+    <p>Texas news, told by Texans. One tap from your home screen, full screen, no app store needed.</p>
+  </section>
+  <div class="ga-body">
+    <div class="ga-card" id="ga-installed" hidden>
+      <h2>You're in the app</h2>
+      <p>Texas United Patriots is on your home screen. Open it any time for today's stories.</p>
+      <p style="margin-top:18px"><a class="ga-btn" href="/news.html">Read today's news</a></p>
+    </div>
+    <div class="ga-card" id="ga-android" hidden>
+      <h2>Install on Android</h2>
+      <p><button class="ga-btn" type="button" id="ga-install" disabled>Install the App</button></p>
+      <p class="ga-note" id="ga-android-help">Don't see the install window? Tap the <b>&#8942;</b> menu at the top right of Chrome, then <b>Install app</b> (or <b>Add to Home screen</b>).</p>
+    </div>
+    <div class="ga-card" id="ga-ios" hidden>
+      <div class="ga-warn" id="ga-inapp" hidden>You opened this inside another app (like Facebook). First open it in <b>Safari</b>: tap <b>&bull;&bull;&bull;</b> or the compass, then <b>Open in Safari</b>.</div>
+      <h2>Install on iPhone</h2>
+      <ol>
+        <li>Tap the <b>Share</b> button <svg class="ga-ico" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share icon"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> in Safari. On newer iPhones, tap <b>&bull;&bull;&bull;</b> first, then <b>Share</b>.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>. The <b>TX Patriots</b> icon is now on your home screen.</li>
+      </ol>
+    </div>
+    <div class="ga-card" id="ga-desktop" hidden>
+      <h2>Get it on your phone</h2>
+      <p>On your iPhone or Android phone, open:</p>
+      <p class="ga-url">texasunitedpatriots.org/app</p>
+      <p class="ga-note">Then follow the steps on that page. It takes about ten seconds.</p>
+      <p id="ga-desk-install" hidden style="margin-top:18px"><button class="ga-btn" type="button" id="ga-install-desk">Install on this computer</button></p>
+    </div>
+    <div class="ga-get">
+      <h3>What you get</h3>
+      <ul>
+        <li>Today's stories one tap away, full screen, like any app.</li>
+        <li>Members sign in with the same email and password as the website.</li>
+        <li>Join right in the app: your first 7 days are free.</li>
+      </ul>
+      <p class="ga-note">Already a member? Sign in inside the app. On iPhone the app counts as its own device, one of your 2 device spots; you can swap devices any time from the sign-in page.</p>
+    </div>
+  </div>
+</main>
+<script>
+/* Get the App (2026-12-10). Shows the right steps for this device; app.js (deferred, so it runs just before
+   DOMContentLoaded) supplies TUPApp — this waits for it. */
+document.addEventListener("DOMContentLoaded", function () {
+  var A = window.TUPApp || {}, $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || "";
+  if (A.standalone) { $("ga-installed").hidden = false; return; }
+  if (A.isIOS) {
+    $("ga-ios").hidden = false;
+    if (/FBAN|FBAV|Instagram|Line\/|Twitter|LinkedInApp|Snapchat|TikTok/i.test(ua)) $("ga-inapp").hidden = false;
+    return;
+  }
+  var ready = function () { var b = $("ga-install"), d = $("ga-desk-install"); if (b) b.disabled = false; if (d) d.hidden = false; };
+  var go = function (btn) { btn.disabled = true; A.install().then(function (ok) { if (ok) { $("ga-android").hidden = true; $("ga-desktop").hidden = true; $("ga-installed").hidden = false; } else btn.disabled = !A.prompt; }); };
+  if (A.isAndroid) $("ga-android").hidden = false; else $("ga-desktop").hidden = false;
+  if (A.prompt) ready();
+  document.addEventListener("tup-installable", ready);
+  document.addEventListener("tup-installed", function () { $("ga-android").hidden = true; $("ga-desktop").hidden = true; $("ga-installed").hidden = false; });
+  $("ga-install").addEventListener("click", function () { go(this); });
+  $("ga-install-desk").addEventListener("click", function () { go(this); });
+});
+</script>
+    <footer class="tf">
+        <div class="tf-in">
+            <div class="tf-top">
+                <div class="tf-id">
+                    <a href="./index.html" class="tf-brand" aria-label="Texas United Patriots home"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff"/></svg><span>Texas United<br>Patriots</span></a>
+                    <p class="tf-tag">Faith &middot; Family &middot; Freedom</p>
+                </div>
+                <nav class="tf-nav" aria-label="Footer">
+                    <a href="./about.html">About</a>
+                    <a href="./issues.html">Issues</a>
+                    <a href="./index.html#news">News</a>
+                    <a href="./members.html">Members</a>
+                    <a href="./sponsors.html">Sponsors</a>
+                </nav>
+            </div>
+            <div class="tf-bottom">
+                <nav class="tf-legal" aria-label="Legal">
+                    <a href="./privacy.html">Privacy Policy</a>
+                    <a href="./terms.html">Terms of Service</a>
+                    <a href="./contact.html">Membership Help</a>
+                </nav>
+                <p class="tf-fine"><a href="/members-admin.html" aria-label="Copyright" style="color:inherit;text-decoration:none">&copy;</a> 2026 Texas United Patriots.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+            reveals.forEach(function (el) { observer.observe(el); });
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            if (!btn || !menu) return;
+            function open() {
+                menu.classList.add('open');
+                btn.setAttribute('aria-expanded', 'true');
+                btn.setAttribute('aria-label', 'Close menu');
+                document.body.style.overflow = 'hidden';
+            }
+            function close() {
+                menu.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.setAttribute('aria-label', 'Open menu');
+                document.body.style.overflow = '';
+            }
+            let lastToggle = 0;
+            btn.addEventListener('click', function () {
+                const now = Date.now();
+                if (now - lastToggle < 400) return;
+                lastToggle = now;
+                if (btn.getAttribute('aria-expanded') === 'true') close(); else open();
+            });
+            menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.style.transition = 'none'; close(); }); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') close(); });
+        })();
+    </script>
+
+<script>
+        // Social share bar
+        (function () {
+            const bars = document.querySelectorAll('[data-share-bar]');
+            if (!bars.length) return;
+            const pageUrl = window.location.href;
+            const pageTitle = document.title;
+            bars.forEach(function (bar) {
+                bar.querySelectorAll('.share-btn').forEach(function (btn) {
+                    const type = btn.getAttribute('data-share');
+                    const u = encodeURIComponent(pageUrl);
+                    const t = encodeURIComponent(pageTitle);
+                    btn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        let url = '';
+                        if (type === 'facebook') url = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+                        else if (type === 'x') url = 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t;
+                        else if (type === 'truth') url = 'https://truthsocial.com/share?url=' + u + '&text=' + t;
+                        else if (type === 'telegram') url = 'https://t.me/share/url?url=' + u + '&text=' + t;
+                        else if (type === 'whatsapp') url = 'https://api.whatsapp.com/send?text=' + t + '%20' + u;
+                        else if (type === 'email') url = 'mailto:?subject=' + t + '&body=' + t + '%0A%0A' + u;
+                        else if (type === 'copy') {
+                            navigator.clipboard.writeText(pageUrl).then(function () {
+                                btn.classList.add('copied');
+                                const original = btn.getAttribute('title');
+                                btn.setAttribute('title', 'Link copied!');
+                                setTimeout(function () {
+                                    btn.classList.remove('copied');
+                                    btn.setAttribute('title', original);
+                                }, 1800);
+                            });
+                            return;
+                        }
+                        if (url) window.open(url, '_blank', 'noopener,width=600,height=540');
+                    });
+                });
+            });
+        })();
+
+</script>
+</body>
+</html>
+

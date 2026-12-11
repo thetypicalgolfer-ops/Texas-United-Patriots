@@ -60,6 +60,25 @@ for f in glob.glob("*.html") + glob.glob("articles/*.html") + glob.glob("news/*.
     if 'type="application/rss+xml"' not in s and "</head>" in s:
         write(f, s.replace("</head>", "    " + RSS + "\n</head>", 1))
 
+# 3b. The installable app on every page (Bart, 2026-12-10: "make the site installable apps"): web app manifest,
+#     icons, and /app.js (app mode, offline page, Get the App link). New daily stories inherit it from their template.
+APP_HEAD = "\n".join([
+    '<link rel="manifest" href="/manifest.webmanifest" />',
+    '    <meta name="theme-color" content="#002868" />',
+    '    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />',
+    '    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />',
+    '    <meta name="mobile-web-app-capable" content="yes" />',
+    '    <meta name="apple-mobile-web-app-capable" content="yes" />',
+    '    <meta name="apple-mobile-web-app-title" content="TX Patriots" />',
+    '    <script src="/app.js" defer data-tup-app></script>',
+])
+for f in glob.glob("*.html") + glob.glob("articles/*.html") + glob.glob("news/*.html"):
+    if f.endswith("_live_backup.html") or f == "offline.html":
+        continue
+    s = open(f).read()
+    if "data-tup-app" not in s and "</head>" in s:
+        write(f, s.replace("</head>", "    " + APP_HEAD + "\n</head>", 1))
+
 # 4. Keep Reading on every article (election/politician pieces only point at each other)
 HOME_SKIP = set(re.search(r"SKIP = (\{.*?\})", open("_drafts/home_news.py").read(), re.S).group(1).replace("\n", " ").strip("{} ").replace('"', "").replace(" ", "").split(","))
 def related(a):

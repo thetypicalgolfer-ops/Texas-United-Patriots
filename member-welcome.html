@@ -153,6 +153,14 @@
 @media (prefers-reduced-motion:reduce){.tf-nav a{transition:none}}
 </style>
     <link rel="alternate" type="application/rss+xml" title="Texas United Patriots" href="https://texasunitedpatriots.org/feed.xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#002868" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TX Patriots" />
+    <script src="/app.js" defer data-tup-app></script>
 </head>
 
 <body class="bg-surface text-on-surface font-body">
@@ -240,10 +248,19 @@
     $("mw-go").hidden = false; $("mw-go").href = "/sign-in.html"; $("mw-go").textContent = "Go to sign in";
   }
   if (!sid) { location.replace("/sign-in.html"); return; }
-  fetch("/api/membership", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: decodeURIComponent(sid) }) })
+  // Inside the installed app? (2026-12-10) A checkout the app started only finishes there; see api/membership.js.
+  var inApp = false; try { inApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) {}
+  fetch("/api/membership", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: decodeURIComponent(sid), inApp: inApp }) })
     .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
     .then(function (j) {
-      if (j.ok) { location.replace("/sign-in.html?welcome=1"); return; }
+      if (j.ok && j.app) {
+        $("mw-kicker").textContent = "Payment complete";
+        $("mw-title").textContent = "You're in. Go back to the app.";
+        $("mw-text").textContent = "Close this window (tap Done) to return to the Texas United Patriots app. It finishes signing you in and asks you to create your password.";
+        $("mw-go").style.display = "none"; // reading here (outside the app) would not be signed in
+        return;
+      }
+      if (j.ok) { try { localStorage.removeItem("tup_app_checkout"); } catch (e) {} location.replace("/sign-in.html?welcome=1"); return; }
       if (j.full) return stop("Already signed in on 2 devices.", "Your membership is active. Sign in on this device and choose which of your 2 devices to replace.");
       stop("Almost there.", (j.error || "We couldn't confirm that checkout.") + " If you already have a password, sign in.");
     }, function () { stop("Almost there.", "We couldn't reach the membership system. Try again in a minute, or sign in."); });

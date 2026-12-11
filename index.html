@@ -567,6 +567,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Texas News, Told by Texans: Texas United Patriots","description":"January 12, the Texas Legislature goes back to work: 140 days, thousands of bills. Texas United Patriots gives you two new Texas stories every morning. Texas only, straight talk, no Washington spin. Try it free for 7 days.","thumbnailUrl":"https://texasunitedpatriots.org/tup-ad-poster-wide.jpg","contentUrl":"https://texasunitedpatriots.org/tup-ad-texas-news-told-by-texans-wide.mp4","embedUrl":"https://texasunitedpatriots.org/watch.html","uploadDate":"2026-12-09T07:30:00Z","duration":"PT40S","publisher":{"@type":"Organization","name":"Texas United Patriots","url":"https://texasunitedpatriots.org"}}</script>
     <link rel="alternate" type="application/rss+xml" title="Texas United Patriots" href="https://texasunitedpatriots.org/feed.xml" />
     <script type="application/ld+json" data-website-ld>{"@context": "https://schema.org", "@type": "WebSite", "name": "Texas United Patriots", "alternateName": ["TUP", "Texas United Patriots News"], "url": "https://texasunitedpatriots.org/", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "Texas United Patriots", "url": "https://texasunitedpatriots.org/"}}</script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#002868" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TX Patriots" />
+    <script src="/app.js" defer data-tup-app></script>
 </head>
 
 <body class="tup-home bg-surface text-on-surface font-body selection:bg-tertiary-fixed-dim selection:text-tertiary">
@@ -1225,7 +1233,7 @@
                     try { localStorage.setItem('tup_reader_v1', JSON.stringify({ name: name, email: email })); document.cookie = 'tup_reader=1; path=/; max-age=34560000; samesite=lax'; } catch (x) {}
                     // Checkout never waits more than 2.5 s on the saves.
                     Promise.race([saves, new Promise(function (res) { setTimeout(res, 2500); })]).then(function () {
-                        location.href = sel.o.link + '?prefilled_email=' + encodeURIComponent(email);
+                        location.href = window.TUPApp ? window.TUPApp.checkoutUrl(sel.o.link, email) : sel.o.link + '?prefilled_email=' + encodeURIComponent(email);
                     });
                 });
                 // Back from Stripe without paying: the button works again.

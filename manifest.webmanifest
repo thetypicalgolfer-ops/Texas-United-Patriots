@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Texas United Patriots",
+  "short_name": "TX Patriots",
+  "description": "Texas news, told by Texans. Faith, family and freedom.",
+  "lang": "en-US",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#002868",
+  "theme_color": "#002868",
+  "categories": ["news", "politics"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

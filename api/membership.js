@@ -9,7 +9,9 @@
 //   GET                         → is this browser a member? (the wall). The pass is re-checked with Stripe daily
 //                                 and against her device list every 15 minutes, so a removed device closes fast.
 //   GET  ?account=1             → her account on this device: email, password set?, devices (this one marked).
-//   POST {session_id}           → Stripe sends her back from checkout; this device joins her account.
+//   POST {session_id, inApp?}   → Stripe sends her back from checkout; this device joins her account. A checkout the
+//                                 home-screen app started only joins inside the app (see finishCheckout).
+//   POST {action:"app_claim", ref} → the installed app finishing the checkout it started (2026-12-10).
 //   POST {action:"signin", email, password}         → sign in on this device.
 //   POST {action:"replace", ticket, remove}         → her 3 spots are full: swap one out for this device.
 //   POST {action:"set_password", password, current?} → create (first time, on a signed-in device) or change it.
@@ -167,6 +169,27 @@ async function joinDevice(req, res, c, extra = {}) {
   return res.json({ ok: true, member: true, needsPassword: !r.acct.pw, email: r.acct.email, ...extra });
 }
 
+/* ── Checkout finished (from Stripe's return page, or claimed by the installed app) ─────────────────────────
+   The home-screen app (Bart, 2026-12-10: "make sure people can be charged and also have a way to sign in"): on an
+   iPhone, Stripe's checkout and its return page can open in a separate in-app browser with its own cookies. If that
+   browser joined the membership it would burn one of her 2 device spots and the app would still be locked. So a
+   checkout the app started (client_reference_id "app-…", a random code only that app knows) never joins from
+   outside the app: that page just says "go back to the app", and the app claims it (action "app_claim"). The claim
+   only works while the membership is brand new (no password, no device), the same rule as "claim" below, so the
+   code showing up in a Stripe URL can't take over an account that's in use. */
+const APP_REF = /^app-[A-Za-z0-9_-]{20,80}$/;
+async function finishCheckout(req, res, s, { inApp = false, claim = false } = {}) {
+  const customer = typeof s.customer === "string" ? s.customer : s.customer?.id;
+  if (s.status !== "complete" || !customer) return res.status(402).json({ ok: false, error: "That checkout isn't finished." });
+  if (!(await customerIsMember(customer))) return res.status(402).json({ ok: false, error: "We couldn't find an active membership for that checkout." });
+  const p = readPass(req);
+  if (p?.c === customer && p.d) { const cur = await loadAccount(customer); if (cur?.acct.devices.some((d) => d.id === p.d)) return res.json({ ok: true, member: true, already: true, needsPassword: !cur.acct.pw, email: cur.acct.email }); }
+  const acct = await ensureAccount(customer, String(s.customer_details?.email || "").toLowerCase());
+  if (APP_REF.test(String(s.client_reference_id || "")) && !inApp) return res.json({ ok: true, member: false, app: true });
+  if (claim) { prune(acct); if (acct.pw || acct.devices.length) return res.status(409).json({ ok: false, signin: true, error: "Your membership is ready. Sign in with your email and password." }); }
+  return joinDevice(req, res, customer);
+}
+
 /* ── Passwords ────────────────────────────────────────────────────────────────────── */
 const hashPw = (pw, salt = crypto.randomBytes(16).toString("base64url")) =>
   new Promise((ok, no) => crypto.scrypt(pw, salt, 32, { N: 16384, r: 8, p: 1 }, (e, k) => (e ? no(e) : ok(`s1$${salt}$${k.toString("base64url")}`))));
@@ -226,13 +249,19 @@ export default async function handler(req, res) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(sessionId)) return res.status(400).json({ ok: false, error: "That link isn't valid." });
       const s = await stripe(`checkout/sessions/${encodeURIComponent(sessionId)}`).catch((e) => { if (e.status === 404) return null; throw e; });
       if (!s) return res.status(400).json({ ok: false, error: "That checkout link isn't valid." });
-      const customer = typeof s.customer === "string" ? s.customer : s.customer?.id;
-      if (s.status !== "complete" || !customer) return res.status(402).json({ ok: false, error: "That checkout isn't finished." });
-      if (!(await customerIsMember(customer))) return res.status(402).json({ ok: false, error: "We couldn't find an active membership for that checkout." });
-      const p = readPass(req);
-      if (p?.c === customer && p.d) { const cur = await loadAccount(customer); if (cur?.acct.devices.some((d) => d.id === p.d)) return res.json({ ok: true, member: true, needsPassword: !cur.acct.pw, email: cur.acct.email }); }
-      await ensureAccount(customer, String(s.customer_details?.email || "").toLowerCase());
-      return joinDevice(req, res, customer);
+      return finishCheckout(req, res, s, { inApp: b.inApp === true });
+    }
+
+    if (action === "app_claim") {
+      // The installed app finishing a checkout it started (see finishCheckout). Its random ref rode on the Stripe
+      // link as client_reference_id; find that completed checkout from the last 2 days.
+      const ref = String(b.ref || "");
+      if (!APP_REF.test(ref)) return res.status(400).json({ ok: false, error: "That isn't valid." });
+      const since = Math.floor(now() / 1000) - 2 * 86400;
+      const list = await stripe(`checkout/sessions?status=complete&created%5Bgte%5D=${since}&limit=100`);
+      const s = (list.data || []).find((x) => x.client_reference_id === ref);
+      if (!s) return res.json({ ok: false, pending: true });
+      return finishCheckout(req, res, s, { inApp: true, claim: true });
     }
 
     if (action === "signin") {

@@ -96,9 +96,12 @@
      site); the code is in this public file, so it is NOT a revenue lock, just his own way past. */
   var OWNER_FLAG = "tup_owner_v1";
   var OWNER_CODE = "admin123";
-  function ownerIn() { try { return localStorage.getItem(OWNER_FLAG) === "1"; } catch (e) { return false; } }
+  // Not in the installed app (Bart, 2026-12-10: "do not build the copyright back way in"): inside the
+  // home-screen app there is no © mark, and an owner flag left over from the browser opens nothing.
+  var IN_APP = (function () { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } })();
+  function ownerIn() { if (IN_APP) return false; try { return localStorage.getItem(OWNER_FLAG) === "1"; } catch (e) { return false; } }
   function placeOwnerMark() {
-    if (document.getElementById("tup-backmark") || !document.body) return;
+    if (IN_APP || document.getElementById("tup-backmark") || !document.body) return;
     var b = document.createElement("button");
     b.id = "tup-backmark"; b.type = "button"; b.setAttribute("aria-label", "Copyright");
     b.innerHTML = "&copy;";
@@ -378,7 +381,7 @@
         if (PREVIEW) { unlock(name, email); return; }
         writeReader(name, email);
         try { localStorage.setItem(PENDING_KEY, JSON.stringify({ path: location.pathname, at: Date.now() })); } catch (e) {}
-        location.href = STRIPE_LINK + "?prefilled_email=" + encodeURIComponent(email);
+        location.href = window.TUPApp ? window.TUPApp.checkoutUrl(STRIPE_LINK, email) : STRIPE_LINK + "?prefilled_email=" + encodeURIComponent(email);
       })
       .catch(function () { onFail(); });
   }
