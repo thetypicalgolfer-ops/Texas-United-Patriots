@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "hb-926-texas-trucking-license-crackdown": [
+  ("What would HB 926 do?", "It would bar Texas from issuing or renewing a commercial driver's license or learner's permit for anyone not lawfully present in the United States, require DPS to verify applicants' immigration status through a federal database, and order yearly audits of non-domiciled licenses with a report to state leaders."),
+  ("Why was HB 926 filed?", "It follows a September 2025 federal audit that found Texas and four other states had non-domiciled CDL licensing patterns that did not match federal regulations, prompting the U.S. Transportation Secretary to order states to tighten issuance."),
+  ("Who filed HB 926?", "State Rep.-elect Armin Mizani, a Republican from Keller, filed the bill on November 9, 2026, ahead of the Texas Legislature's 2027 session, which convenes January 12, 2027.")],
+ "texas-supreme-court-charter-school-staffing-ruling": [
+  ("What did the Texas Supreme Court decide on December 4, 2026?", "In Morath v. Texas State Teachers Association, the Court vacated a ruling that had struck down part of a state rule giving charter school operators final authority over assigning district teachers to campuses they help run, because the teachers' association never proved it had standing to sue. The case was sent back to the trial court."),
+  ("What is the rule the lawsuit was about?", "Rule 97.1075 of the Texas Administrative Code lets a charter operator that takes over an underperforming public school campus control staffing decisions for teachers assigned there, including the initial assignment of district employees to the campus."),
+  ("Is the rule now fully in effect?", "Most of it. The Third Court of Appeals had already upheld one part of the rule as invalid, and the state did not appeal that part to the Supreme Court, so it remains struck down. The rest of the rule, including the disputed part, is currently valid while the teachers' association tries to prove standing in the trial court.")],
  "trump-compact-defeat-violent-crime-texas": [
   ("Does this executive order change Texas law?", "Not by itself. It creates a voluntary compact and directs the U.S. Attorney General to write a model state law within 45 days. Only the Texas Legislature can change Texas's criminal code."),
   ("What sentence does the model law call for?", "A 30-year mandatory minimum for adults convicted of crimes like armed robbery, armed carjacking, violent home invasion, attempted murder, or aggravated assault, and life without parole for a third serious felony."),

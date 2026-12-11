@@ -1,0 +1,65 @@
+{
+ "slug": "texas-supreme-court-charter-school-staffing-ruling",
+ "label": "Education",
+ "read": 4,
+ "img": "texas-supreme-court-charter-school-staffing-ruling",
+ "alt": "The entrance of the Texas Supreme Court building in Austin, framed by trees and a lamppost",
+ "title": "Texas Supreme Court Sides With Charter Operators on Staffing, for Now",
+ "dek": "The state's highest court vacated a ruling that had struck down a rule letting charter school operators control staffing at the campuses they run, because the teachers' union never proved it had standing to sue.",
+ "desc": "The Texas Supreme Court ruled December 4, 2026 that the Texas State Teachers Association lacked standing to challenge a rule giving charter operators authority over staffing assignments.",
+ "lead": "For years, a Texas rule has let charter school operators decide how to staff the struggling campuses they take over from school districts. On December 4, 2026, the Texas Supreme Court kept that rule alive, at least for now.",
+ "body": [
+  [
+   "The Rule Behind the Fight",
+   "Texas law lets a school district facing state sanctions over an underperforming campus avoid a takeover by handing that campus to an outside operator instead, either the governing body of an open-enrollment charter school or another entity approved by the commissioner of education. To carry out that law, the commissioner adopted Rule 97.1075 of the Texas Administrative Code, which spells out how much control the operating partner gets over the staff working at that campus, including teachers who remain employed by the district but are assigned to work there.\n\nThe Texas State Teachers Association sued the Commissioner of Education, Mike Morath, arguing the rule goes further than state law allows. The union said the rule conflicts with the authority state law gives superintendents over teacher assignments, and that it strips teachers of their statutory right to file a grievance when they don't like where they're assigned."
+  ],
+  [
+   "Through the Lower Courts",
+   "A Travis County judge agreed with the union and declared the entire rule invalid. The Third Court of Appeals in Austin later reversed part of that ruling, deciding that the parts of the rule covering an operator's own direct hires were valid, since direct hires don't carry the same statutory protections as district-employed teachers. But the appeals court kept one part of the rule, covering the initial assignment of district teachers to a charter campus, struck down as invalid, finding it would cut off those teachers' right to file and appeal a grievance.\n\nCommissioner Morath only asked the Texas Supreme Court to review that one piece of the ruling."
+  ],
+  [
+   "What the Supreme Court Decided",
+   "On December 4, 2026, the Texas Supreme Court sided with Morath, but not on the merits of the staffing rule itself. The Court found that the teachers' association never showed that any of its members actually faced an assignment under the rule that was coming soon or putting them at real risk, which is what the law requires before a group can sue on its members' behalf. Without that proof, the Court ruled, the lower courts never had the authority to strike the rule down in the first place.\n\nThe justices vacated the lower courts' ruling against that part of the rule and sent the case back to the trial court, giving the teachers' union a chance to try to prove it has standing after all. The fight is not over. It just starts over, one step earlier."
+  ],
+  [
+   "What It Means for Texas and Texans",
+   "Texas has leaned on charter operators to turn around failing public schools for years, and that strategy depends on operators having real authority to run the campuses they take on, including deciding who works there. A ruling against the rule would have made it harder for operators to manage staff at the very schools they agreed to fix.\n\nFor now, every part of the rule except one small piece the state didn't even appeal remains in force. Parents in a district weighing whether to hand a struggling campus to a charter operator can count on that operator having the staffing authority the state intended it to have, while the standing question gets sorted out in the trial court."
+  ],
+  [
+   "Stand With Texas Charter Schools",
+   "This fight will likely head back to the trial court for another round over standing before anyone argues the merits again. Call your Texas state representative and state senator and tell them you support giving charter operators the authority they need to turn around failing campuses. Stand with Texas United Patriots and with every Texas family counting on a charter school to give their kids a real shot at a better education."
+  ]
+ ],
+ "sources": [
+  [
+   "Supreme Court of Texas: Orders issued December 4, 2026 (Case No. 25-0527, Morath v. Texas State Teachers Association)",
+   "https://www.txcourts.gov/supreme/orders-opinions/2026/december/december-4-2026/"
+  ],
+  [
+   "Texas Scorecard: Texas Supreme Court Voids Ruling Against Charter School Staffing Rule",
+   "https://texasscorecard.com/state/texas-supreme-court-voids-ruling-against-charter-school-staffing-rule/"
+  ],
+  [
+   "Courthouse News Service: Texas teachers fight state rule over charter school staffing authority",
+   "https://www.courthousenews.com/texas-teachers-fight-state-rule-over-charter-school-staffing-authority/"
+  ],
+  [
+   "Photo: WhisperToMe, Public domain, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:TexasSupremeCourtBuilding.JPG"
+  ]
+ ],
+ "faq": [
+  [
+   "What did the Texas Supreme Court decide on December 4, 2026?",
+   "In Morath v. Texas State Teachers Association, the Court vacated a ruling that had struck down part of a state rule giving charter school operators final authority over assigning district teachers to campuses they help run, because the teachers' association never proved it had standing to sue. The case was sent back to the trial court."
+  ],
+  [
+   "What is the rule the lawsuit was about?",
+   "Rule 97.1075 of the Texas Administrative Code lets a charter operator that takes over an underperforming public school campus control staffing decisions for teachers assigned there, including the initial assignment of district employees to the campus."
+  ],
+  [
+   "Is the rule now fully in effect?",
+   "Most of it. The Third Court of Appeals had already upheld one part of the rule as invalid, and the state did not appeal that part to the Supreme Court, so it remains struck down. The rest of the rule, including the disputed part, is currently valid while the teachers' association tries to prove standing in the trial court."
+  ]
+ ]
+}
