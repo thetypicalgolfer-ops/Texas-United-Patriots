@@ -208,13 +208,46 @@
     window.addEventListener("pageshow", start);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   } else {
-    // 6. Website footer: a "Get the App" link (not shown inside the app).
+    // 6. Website (not inside the app): "Get the App" where people look (Bart, 2026-12-10: "i dont see the apps on the
+    //    website"): the red header bar on big screens, the ☰ menu on phones/tablets, the footer, and on phones a slim
+    //    bottom banner ("Not now" hides it for 30 days). Never on /app itself or during sign-in/checkout.
     var addLink = function () {
       if (/\/app\.html$/.test(location.pathname)) return;
+      var mk = function (cls, text) { var a = document.createElement("a"); a.href = "/app.html"; a.className = cls; a.textContent = text; return a; };
+      var css = document.createElement("style");
+      css.textContent =
+        ".tup-getapp{color:#fff!important;text-decoration:none;white-space:nowrap;font-weight:800;display:inline-flex;align-items:center;gap:7px;" +
+        "border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;line-height:1}.tup-getapp:hover{border-bottom-color:#fff}" +
+        ".tup-getapp svg,.tup-mgetapp svg{width:1em;height:1em;fill:currentColor;flex:none}" +
+        '.tup-mgetapp{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-bottom:12px;background:#bf0a30;color:#fff!important;' +
+        "font:700 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}" +
+        "#tup-appbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:12px;background:#002868;color:#fff;" +
+        "border-top:4px solid #bf0a30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,16,48,.3)}" +
+        "#tup-appbar img{width:44px;height:44px;border-radius:10px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}#tup-appbar .t{flex:1;min-width:0;font:400 14px/1.3 'Public Sans',system-ui,sans-serif}" +
+        "#tup-appbar b{display:block;font:700 16px/1.15 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}" +
+        "#tup-appbar .go{background:#bf0a30;color:#fff;text-decoration:none;font:700 15px/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;" +
+        "letter-spacing:.1em;padding:12px 14px;flex:none}#tup-appbar .x{background:none;border:0;color:rgba(255,255,255,.7);font-size:26px;line-height:1;padding:4px 2px;cursor:pointer;flex:none}" +
+        "@media (min-width:1280px){#tup-appbar{display:none}}html.tup-locked #tup-appbar,html.tup-gated #tup-appbar{display:none}";
+      (document.head || document.documentElement).appendChild(css);
+      var phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v15h10V4H7zm5 16.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>';
+      // a. big screens: red header bar, before "Sign in"
+      var acts = document.querySelector(".tup-acts");
+      if (acts && !acts.querySelector(".tup-getapp")) { var d = mk("tup-getapp", "Get the App"); d.insertAdjacentHTML("afterbegin", phone); acts.insertBefore(d, acts.firstChild); }
+      // b. phones/tablets: ☰ menu, above "Sign in"
+      var ms = document.querySelector("#mobileMenu .tup-msignin");
+      if (ms && !document.querySelector(".tup-mgetapp")) { var m = mk("tup-mgetapp", "Get the App"); m.insertAdjacentHTML("afterbegin", phone); ms.parentNode.insertBefore(m, ms); }
+      // c. footer
       var nav = document.querySelector(".tf-nav");
-      if (!nav || nav.querySelector('a[href="/app.html"]')) return;
-      var a = document.createElement("a"); a.href = "/app.html"; a.textContent = "Get the App";
-      nav.appendChild(a);
+      if (nav && !nav.querySelector('a[href="/app.html"]')) nav.appendChild(mk("", "Get the App"));
+      // d. phones: slim bottom banner
+      if (/\/(sign-in|member-welcome|members-admin)\.html$/.test(location.pathname) || !(isIOS || isAndroid) || !document.body) return;
+      var hid = 0; try { hid = +localStorage.getItem("tup_appbar_hide") || 0; } catch (e) {}
+      if (Date.now() - hid < 30 * 86400000 || document.getElementById("tup-appbar")) return;
+      var bar = document.createElement("div"); bar.id = "tup-appbar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Get the app");
+      bar.innerHTML = '<img src="/icons/icon-192.png" alt=""><div class="t"><b>Get the TUP App</b>Daily Texas news and breaking news alerts on your phone.</div>' +
+        '<a class="go" href="/app.html">Get it</a><button type="button" class="x" aria-label="Not now">&times;</button>';
+      bar.querySelector(".x").addEventListener("click", function () { try { localStorage.setItem("tup_appbar_hide", String(Date.now())); } catch (e) {} bar.remove(); });
+      document.body.appendChild(bar);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addLink); else addLink();
   }
