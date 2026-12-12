@@ -28,6 +28,8 @@
 .tup-join{ background:#002868; color:#fff; border-top:4px solid #bf0a30;
   padding:1.6rem 1.5rem; box-shadow:0 10px 30px rgba(0,0,0,.18); }
 @media (min-width:1024px){ .tup-join{ position:sticky; top:96px; } }
+/* The header's Join button shares the class name and sets white-space:nowrap; let this box's text wrap (2026-12-11). */
+.tup-rail .tup-join{ white-space:normal; }
 .tup-join .eyebrow{ font:700 .7rem/1 'Public Sans',Helvetica,Arial,sans-serif;
   letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.7); }
 .tup-join h2{ font-family:'Playfair Display',Georgia,serif; font-weight:900; font-size:1.55rem;
