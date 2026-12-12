@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "texas-first-state-to-drop-aba-law-school-accreditation": [
+  ("Does losing ABA recognition change which Texas law schools are approved right now?", "No. The Texas Supreme Court and the U.S. Department of Education both say current students and currently approved schools keep their status for now."),
+  ("Why did Texas stop relying on the ABA before the federal government acted?", "The Texas Supreme Court said the ABA should no longer have the final say on whether a law school's graduates can sit for the Texas bar exam, and amended its rules on January 6, 2026, to approve law schools itself."),
+  ("Could this make it harder for a Texas law graduate to get a job outside Texas?", "Eight of Texas's ten law school deans warned it could hurt graduates' job prospects outside the state, but the Texas Supreme Court noted that 88% of Texas law graduates who reported a job location stayed in Texas anyway.")],
+ "trump-order-tightens-visa-vetting-what-it-means-for-texas": [
+  ("What does the new executive order actually do?", "It directs the State Department and USCIS to weigh new factors, including hostility toward Americans, extremism and specific crimes, before issuing a visa to a foreign national."),
+  ("Does this order change any Texas law?", "No. It is a federal order that changes how consular officers screen visa applicants worldwide; it does not require any action from the Texas Legislature."),
+  ("When did the order take effect?", "President Trump signed the order on December 9, 2026, and the White House posted the fact sheet and full text on December 10, 2026.")],
  "hb-926-texas-trucking-license-crackdown": [
   ("What would HB 926 do?", "It would bar Texas from issuing or renewing a commercial driver's license or learner's permit for anyone not lawfully present in the United States, require DPS to verify applicants' immigration status through a federal database, and order yearly audits of non-domiciled licenses with a report to state leaders."),
   ("Why was HB 926 filed?", "It follows a September 2025 federal audit that found Texas and four other states had non-domiciled CDL licensing patterns that did not match federal regulations, prompting the U.S. Transportation Secretary to order states to tighten issuance."),
