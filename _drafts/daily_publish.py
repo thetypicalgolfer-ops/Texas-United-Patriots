@@ -290,15 +290,28 @@ def main():
     for f in ["index.html", "news.html"] + glob.glob("news/*.html"):
         if re.search(r'src="(\./|\.\./)"', open(f).read()): problems.append(f"{f}: empty picture box")
     allowed = re.compile(r"^(articles/.+\.html|news\.html|news/.+\.html|index\.html|national\.html|sitemap\.xml|news-sitemap\.xml|feed\.xml|robots\.txt|llms\.txt|_drafts/articles\.json|_drafts/seo_pass\.py|_drafts/daily/.+|[a-z0-9-]+(\.webp|_og\.jpg))$")
+    # Only news files go out. The site-wide builders sweep every page, so a page edited by hand since their last run
+    # (2026-12-12: the back-end rebuild c144cf5 left members-admin.html without the tags seo_extras.py puts on every
+    # page) comes back changed. That page is not part of the news: it is put back exactly as it is on main and named
+    # on the result line, never a reason to skip the day (three finished days were refused that morning).
+    kept_out = []
+    entries = run(["git", "status", "--porcelain", "-z", "-uall"]).split("\0")
+    for e in entries:
+        if len(e) < 4 or e[2] != " " or allowed.match(e[3:]): continue
+        f = e[3:]
+        if e.startswith("??"): os.remove(f)
+        else: run(["git", "checkout", "-q", "HEAD", "--", f])
+        kept_out.append(f)
     changed = [l[3:] for l in run(["git", "status", "--porcelain", "-uall"]).splitlines()]
     bad = [f for f in changed if not allowed.match(f)]
-    if bad: problems.append("unexpected files changed: " + ", ".join(bad[:8]))
+    if bad: problems.append("unexpected files changed: " + ", ".join(bad[:8]))  # only if putting one back failed
+    kept = f"; left as on main (not news): {', '.join(kept_out[:6])}" if kept_out else ""
     for a in arts:
         if f"articles/{a['slug']}.html" not in changed: problems.append(f"{a['slug']}: page was not written")
     if problems:
         print("FAILED: " + "; ".join(problems)); sys.exit(1)
     if o.no_push:
-        print("BUILT (not pushed): " + a1["title"] + " | " + a2["title"]); return
+        print("BUILT (not pushed): " + a1["title"] + " | " + a2["title"] + kept); return
     run(["git", "add", "--"] + changed)
     run(["git", "-c", "user.name=thetypicalgolfer-ops", "-c", "user.email=thetypicalgolfer@gmail.com", "commit", "-q", "-m",
          f"News (daily): {a1['title'].strip()} / {a2['title'].strip()}\n\nPublished automatically by the TUP daily news job (Bart, 2026-12-04)."])
@@ -334,7 +347,7 @@ def main():
             alert = f"; alert sent to {j.get('sent', 0)} phone(s)" + (f", {j['failed']} failed" if j.get("failed") else "")
         except Exception as e:
             alert = f"; alert NOT sent ({type(e).__name__}: {str(e)[:80]})"
-    print(f"PUBLISHED {sha}: {a1['title'].strip()} | {a2['title'].strip()}; live: {'yes' if live else 'NOT CONFIRMED'}{alert}")
+    print(f"PUBLISHED {sha}: {a1['title'].strip()} | {a2['title'].strip()}; live: {'yes' if live else 'NOT CONFIRMED'}{alert}{kept}")
     if not live: sys.exit(2)
 
 
