@@ -421,21 +421,21 @@
       return '<tr><td data-l="Business"><div class="t">' + esc(x.business) + '</div><div class="s">' + esc(x.about) + (x.notes ? '<br><i>' + esc(x.notes) + '</i>' : '') + '</div></td>' +
         '<td data-l="Tier"><span class="pill">' + esc(TIER[x.tier] || x.tier) + '</span></td>' +
         '<td data-l="Contact"><div>' + esc(x.contact) + '</div><div class="s"><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a><br><a href="tel:' + esc(x.phone) + '">' + esc(x.phone) + '</a>' + (x.website ? '<br><a target="_blank" rel="noopener" href="' + esc(x.website) + '">' + esc(x.website) + '</a>' : '') + '</div></td>' +
-        '<td data-l="Where"><div>' + esc(x.city) + '</div><div class="s">' + esc(x.category) + '</div></td><td data-l="Signed up">' + fmtDate(x.at) + '</td></tr>';
+        '<td data-l="Where"><div>' + esc(x.city) + '</div><div class="s">' + esc(x.category) + '</div></td><td data-l="Signed up">' + fmtDate(x.at) + '</td>' + '<td class="act"><button class="btn danger sm" data-del="sponsors" data-key="' + esc(x._key) + '">Delete</button></td>' + '</tr>';
     });
-    $("sponsorList").innerHTML = table(["Business", "Tier", "Contact", "Where", "Signed up"], sp, data.sponsors.length ? "No matches." : "No sponsor sign-ups yet.");
+    $("sponsorList").innerHTML = table(["Business", "Tier", "Contact", "Where", "Signed up", ""], sp, data.sponsors.length ? "No matches." : "No sponsor sign-ups yet.");
     // Readers
     var rd = data.readers.filter(function (x) { return match("readers", [x.name, x.email, x.article, x.city]); }).map(function (x) {
       return '<tr><td data-l="Reader"><div class="t">' + esc(x.name) + '</div><div class="s"><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></div></td>' +
-        '<td data-l="From"><span class="s">' + esc(x.article || x.source || "") + '</span></td><td data-l="Where">' + esc([x.city, x.zip].filter(Boolean).join(" ")) + '</td><td data-l="Signed up">' + fmtDate(x.at) + '</td></tr>';
+        '<td data-l="From"><span class="s">' + esc(x.article || x.source || "") + '</span></td><td data-l="Where">' + esc([x.city, x.zip].filter(Boolean).join(" ")) + '</td><td data-l="Signed up">' + fmtDate(x.at) + '</td>' + '<td class="act"><button class="btn danger sm" data-del="readers" data-key="' + esc(x._key) + '">Delete</button></td>' + '</tr>';
     });
-    $("readerList").innerHTML = table(["Reader", "Signed up from", "Where", "Date"], rd, data.readers.length ? "No matches." : "No reader sign-ups yet.");
+    $("readerList").innerHTML = table(["Reader", "Signed up from", "Where", "Date", ""], rd, data.readers.length ? "No matches." : "No reader sign-ups yet.");
     // Cards
     var cd = data.cards.filter(function (x) { return match("cards", [x.firstName, x.lastName, x.email, x.memberNo, x.zip]); }).map(function (x) {
       return '<tr><td data-l="Member"><div class="t">' + esc(x.firstName + " " + x.lastName) + '</div><div class="s">' + esc(x.email) + '</div></td>' +
-        '<td data-l="Member #"><span class="pill">' + esc(x.memberNo) + '</span></td><td data-l="ZIP">' + esc(x.zip) + '</td><td data-l="Claimed">' + fmtDate(x.at) + '</td></tr>';
+        '<td data-l="Member #"><span class="pill">' + esc(x.memberNo) + '</span></td><td data-l="ZIP">' + esc(x.zip) + '</td><td data-l="Claimed">' + fmtDate(x.at) + '</td>' + '<td class="act"><button class="btn danger sm" data-del="cards" data-key="' + esc(x._key) + '">Delete</button></td>' + '</tr>';
     });
-    $("cardList").innerHTML = table(["Member", "Member #", "ZIP", "Claimed"], cd, data.cards.length ? "No matches." : "No cards claimed yet.");
+    $("cardList").innerHTML = table(["Member", "Member #", "ZIP", "Claimed", ""], cd, data.cards.length ? "No matches." : "No cards claimed yet.");
     // Directory
     var dr = data.directory.filter(function (x) { return match("directory", [x.name, x.email, x.city, x.website]); }).map(function (m) {
       return '<tr><td data-l="Name"><div class="t">' + esc(m.name) + '</div><div class="s">' + esc(m.description || "") + '</div></td>' +
@@ -486,6 +486,14 @@
     b.disabled = true; b.textContent = "Removing…";
     api("/api/members?id=" + encodeURIComponent(b.dataset.rm), { method: "DELETE" }).then(function (d) { if (!d.ok) { b.disabled = false; b.textContent = d.error || "Failed"; return; } loadAll(); });
   });
+
+  /* ── Delete a sponsor / reader / card sign-up (Bart, 2026-12-11: "there needs to be a way to delete") ── */
+  ["sponsorList", "readerList", "cardList"].forEach(function (id) { $(id).addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-del]"); if (!b) return;
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tap again to delete"; setTimeout(function () { if (b.isConnected && !b.disabled) { b.classList.remove("armed"); b.textContent = "Delete"; } }, 4000); return; }
+    b.disabled = true; b.textContent = "Deleting…";
+    api("/api/" + b.dataset.del + "?key=" + encodeURIComponent(b.dataset.key), { method: "DELETE" }).then(function (d) { if (!d.ok) { b.disabled = false; b.textContent = d.error || "Failed"; return; } loadAll(); });
+  }); });
 
   /* ── Member help ── */
   function help(email, reset) {

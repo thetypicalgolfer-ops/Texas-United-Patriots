@@ -3,7 +3,7 @@
 // in the same store as readers and members, listed in the back office (members-admin.html).
 //   POST /api/sponsors           → save an application
 //   GET  /api/sponsors?admin=1   → every application, newest first (x-admin-key)
-import { get, list, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import crypto from "node:crypto";
 
 const PREFIX = "sponsor-apps/";
@@ -29,7 +29,7 @@ async function readAll() {
       try {
         const r = await get(b.url, { access: "private" });
         if (!r || r.statusCode !== 200) return null;
-        return JSON.parse(await new Response(r.stream).text());
+        return { ...JSON.parse(await new Response(r.stream).text()), _key: b.pathname.slice(PREFIX.length) };
       } catch {
         return null;
       }
@@ -41,6 +41,15 @@ async function readAll() {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   try {
+    if (req.method === "DELETE") { // back end Delete button (Bart, 2026-12-11: "there needs to be a way to delete")
+      if (!isAdmin(req)) return res.status(401).json({ ok: false, error: "Wrong admin key." });
+      const key = String(req.query?.key || "");
+      if (!/^[a-z0-9-]+\.json$/i.test(key)) return res.status(400).json({ ok: false, error: "Bad id." });
+      const { blobs } = await list({ prefix: PREFIX + key });
+      const hit = blobs.filter((x) => x.pathname === PREFIX + key);
+      if (hit.length) await del(hit.map((x) => x.url));
+      return res.json({ ok: true, deleted: hit.length });
+    }
     if (req.method === "GET") {
       if (!isAdmin(req)) return res.status(401).json({ ok: false, error: "Wrong admin key." });
       return res.json({ ok: true, sponsors: await readAll() });

@@ -5,7 +5,7 @@
 // card. Listed for Bart in the back end behind the footer ©.
 //   POST /api/cards           → claim (firstName, lastName, email, zip) → { memberNo }
 //   GET  /api/cards?admin=1   → every card, newest first (x-admin-key)
-import { get, list, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import crypto from "node:crypto";
 
 const PREFIX = "cards/";
@@ -41,9 +41,18 @@ async function readCard(url) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   try {
+    if (req.method === "DELETE") { // back end Delete button (Bart, 2026-12-11: "there needs to be a way to delete")
+      if (!isAdmin(req)) return res.status(401).json({ ok: false, error: "Wrong admin key." });
+      const key = String(req.query?.key || "");
+      if (!/^[a-z0-9-]+\.json$/i.test(key)) return res.status(400).json({ ok: false, error: "Bad id." });
+      const { blobs } = await list({ prefix: PREFIX + key });
+      const hit = blobs.filter((x) => x.pathname === PREFIX + key);
+      if (hit.length) await del(hit.map((x) => x.url));
+      return res.json({ ok: true, deleted: hit.length });
+    }
     if (req.method === "GET") {
       if (!isAdmin(req)) return res.status(401).json({ ok: false, error: "Wrong admin key." });
-      const rows = (await Promise.all((await listCards()).map((b) => readCard(b.url)))).filter(Boolean);
+      const rows = (await Promise.all((await listCards()).map(async (b) => { const r = await readCard(b.url); return r && { ...r, _key: b.pathname.slice(PREFIX.length) }; }))).filter(Boolean);
       rows.sort((a, b) => String(b.at).localeCompare(String(a.at)));
       return res.json({ ok: true, cards: rows });
     }
