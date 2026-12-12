@@ -16,6 +16,9 @@
 //   POST {action:"replace", ticket, remove}         → her 3 spots are full: swap one out for this device.
 //   POST {action:"set_password", password, current?} → create (first time, on a signed-in device) or change it.
 //   POST {action:"remove", id}  → sign another device out.     POST {action:"signout"} → sign this device out.
+//   POST {action:"signout_all"} → sign out EVERY device, this one too (Bart, 2026-12-11: "a way to sign out of all
+//                                 devices since the new app counts as a sign in").
+//   POST {action:"replace_all", ticket} → her 2 spots are full: sign out both and this device takes a spot.
 //   POST {action:"claim", email} → ONLY for a membership with no password and no signed-in device (joined before
 //                                  2026-12-09, or reset by Membership Help): the one-time setup by email, and she
 //                                  creates a password right away.
@@ -142,6 +145,8 @@ async function ensureAccount(c, email) {
 /* ── Devices ──────────────────────────────────────────────────────────────────────── */
 function deviceName(ua) {
   ua = String(ua || "");
+  // The TX Patriots app (Capacitor, appends "TUPApp/1") is its own device: name it so members recognise it.
+  if (/TUPApp\//.test(ua)) return `TX Patriots app · ${/iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android" : "iPhone"}`;
   const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet")
     : /Macintosh|Mac OS X/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows computer" : /CrOS/.test(ua) ? "Chromebook" : /Linux/.test(ua) ? "Linux computer" : "Device";
   const br = /Edg\//.test(ua) ? "Edge" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "";
@@ -172,7 +177,7 @@ const LIMIT = `This membership has added ${MAX_NEW} new devices in the last 30 d
 const room = (acct) => (acct.devices.length >= MAX_DEVICES ? "full" : acct.adds.length >= MAX_NEW ? "limit" : null);
 const fullTicket = (c) => seal({ t: "full", c, x: now() + 10 * 60 * 1000 });
 const full = (res, acct) => res.status(409).json({ ok: false, full: true, devices: publicDevices(acct, null), swapsLeft: swapsLeft(acct), ticket: fullTicket(acct.c),
-  error: `You're already signed in on ${MAX_DEVICES} devices. Pick one to sign out, and this device takes its place.` });
+  error: `You're already signed in on ${MAX_DEVICES} devices (the TX Patriots app counts as one). Pick one to sign out, or sign out of all of them, and this device takes a spot.` });
 // Put this device on her account (or report that her spots are full), then give it a pass.
 async function joinDevice(req, res, c, extra = {}) {
   const r = await update(c, (acct) => { prune(acct); return room(acct) || addDevice(acct, req); });
@@ -336,13 +341,14 @@ export default async function handler(req, res) {
       return joinDevice(req, res, c);
     }
 
-    if (action === "replace") {
+    if (action === "replace" || action === "replace_all") {
       const tk = unseal(b.ticket);
       if (!tk || tk.t !== "full" || typeof tk.c !== "string" || now() > tk.x) return res.status(400).json({ ok: false, error: "That took too long. Sign in again." });
       const remove = String(b.remove || "");
       const r = await update(tk.c, (acct) => {
         prune(acct);
         if (acct.adds.length >= MAX_NEW) return { err: LIMIT };
+        if (action === "replace_all") { acct.devices = []; return addDevice(acct, req); } // every other device signs out
         if (acct.devices.length < MAX_DEVICES) return addDevice(acct, req); // a spot opened up meanwhile
         if (!acct.devices.some((d) => d.id === remove)) return { err: "Pick one of your devices." };
         acct.devices = acct.devices.filter((d) => d.id !== remove);
@@ -436,6 +442,12 @@ export default async function handler(req, res) {
       const pw = await hashPw(b.password);
       await update(p.c, (acct) => { acct.pw = pw; });
       return res.json({ ok: true, email: cur.acct.email });
+    }
+    if (action === "signout_all") {
+      // Every device, this one included. They close within 15 minutes (the device check); this one closes now.
+      await update(p.c, (acct) => { acct.devices = []; });
+      clearPass(res);
+      return res.json({ ok: true, swapsLeft: swapsLeft(cur.acct) });
     }
     if (action === "remove" || action === "signout") {
       const id = action === "signout" ? p.d : String(b.id || "");

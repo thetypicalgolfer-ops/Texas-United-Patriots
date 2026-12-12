@@ -271,7 +271,7 @@
 <main class="si" id="si">
   <p class="si-kick" id="si-kick">Members</p>
   <h1 id="si-title">Sign in</h1>
-  <p class="si-lead" id="si-lead">Sign in with the email you joined with and your password. Your membership works on up to 2 devices.</p>
+  <p class="si-lead" id="si-lead">Sign in with the email you joined with and your password. Your membership works on up to 2 devices. The TX Patriots app counts as one device.</p>
 
   <!-- Sign in -->
   <section class="si-card" id="v-signin" hidden>
@@ -319,18 +319,19 @@
 
   <!-- 2 devices are full: pick one to replace -->
   <section class="si-card" id="v-full" hidden>
-    <p class="si-note" id="full-note">You're already signed in on 2 devices. Pick the one you don't use anymore. It gets signed out, and this device takes its place.</p>
+    <p class="si-note" id="full-note">You're already signed in on 2 devices. The TX Patriots app counts as one device. Pick the one you don't use anymore. It gets signed out, and this device takes its place.</p>
     <form id="f-full">
       <ul class="si-devs" id="full-list"></ul>
       <button class="si-btn red si-sec" type="submit" id="b-full">Sign out that device and continue</button>
       <p class="si-err" id="e-full" role="alert"></p>
     </form>
+    <button class="si-btn ghost si-sec" type="button" id="b-full-all">Sign out of all devices and use this one</button>
     <p class="si-small" id="full-left"></p>
   </section>
 
   <!-- Create a password -->
   <section class="si-card" id="v-create" hidden>
-    <p class="si-note">Create a password so you can sign in on your phone, tablet or computer. Your membership works on up to 2 devices.</p>
+    <p class="si-note">Create a password so you can sign in on your phone, tablet or computer. Your membership works on up to 2 devices. The TX Patriots app counts as one device.</p>
     <form id="f-create" novalidate>
       <div class="si-f"><label for="cr-email">Email</label><input id="cr-email" type="email" autocomplete="username" readonly></div>
       <div class="si-f"><label for="cr-pass">New password</label><div class="si-pw"><input id="cr-pass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"><button type="button" class="si-eye" data-eye="cr-pass">Show</button></div></div>
@@ -348,6 +349,11 @@
       <ul class="si-devs" id="ac-list"></ul>
       <p class="si-err" id="e-acct" role="alert"></p>
       <p class="si-small" style="text-align:left" id="ac-rule"></p>
+      <details class="si-sec" id="all-box"><summary>Sign out of all devices</summary>
+        <p class="si-note si-sec" id="all-note">This signs out every phone, tablet, computer and the TX Patriots app on your membership, including this one. Use it if you lost a device or think someone else is using your sign-in. You'll sign back in with your email and password.</p>
+        <button class="si-btn red" type="button" id="b-all">Sign out of all devices</button>
+        <p class="si-err" id="e-all" role="alert"></p>
+      </details>
     </div>
     <div class="si-card si-sec">
       <p class="si-h2">Password</p>
@@ -406,14 +412,15 @@
       $("ac-count").textContent = devs.length + " of " + max + " devices signed in";
       $("ac-meter").innerHTML = Array.from({ length: max }, (_, i) => '<span class="' + (i < devs.length ? "on" : "") + '"></span>').join("");
       const list = $("ac-list"); list.innerHTML = ""; devs.forEach((d) => list.appendChild(devRow(d, "acct")));
-      $("ac-rule").textContent = "Your membership is for you, on up to " + max + " devices. A device you haven't used in 60 days signs out by itself.";
+      $("ac-rule").textContent = "Your membership is for you, on up to " + max + " devices. The TX Patriots app counts as one. A device you haven't used in 60 days signs out by itself.";
+      $("all-note").textContent = "This signs out every phone, tablet, computer and the TX Patriots app on your membership, including this one. Use it if you lost a device or think someone else is using your sign-in. You'll sign back in with your email and password" + (typeof j.swapsLeft === "number" ? ", and each sign-in uses one of your " + j.swapsLeft + " new devices left this month." : ".");
       $("ch-user").value = email; $("ac-read").href = back; $("ac-read").textContent = back === "/news.html" ? "Read the news" : "Back to your story";
       show("v-account");
       return true;
     }, () => false);
   }
   function signinView(msg) {
-    head("Members", "Sign in", "Sign in with the email you joined with and your password. Your membership works on up to 2 devices.");
+    head("Members", "Sign in", "Sign in with the email you joined with and your password. Your membership works on up to 2 devices. The TX Patriots app counts as one device.");
     try { const r = JSON.parse(localStorage.getItem("tup_reader_v1") || "null"); if (r && r.email && !$("si-email").value) $("si-email").value = r.email; } catch (e) {}
     $("e-signin").textContent = msg || "";
     show("v-signin");
@@ -493,6 +500,25 @@
     btn.disabled = true; btn.textContent = "…";
     api({ action: "remove", id: d.id }).then((j) => { if (j.ok) account(); else { btn.disabled = false; btn.textContent = "Sign out"; $("e-acct").textContent = j.error || "That didn't work. Try again."; } });
   }
+  $("b-all").addEventListener("click", () => {
+    if (!confirm("Sign out of all devices, including this one and the TX Patriots app?")) return;
+    busy($("b-all"), true, "Signing out…");
+    api({ action: "signout_all" }).then((j) => {
+      busy($("b-all"), false, "Sign out of all devices");
+      if (!j.ok) { $("e-all").textContent = j.error || "That didn't work. Try again."; return; }
+      $("all-box").open = false; $("si-pass").value = ""; signinView();
+      head("Members", "Signed out everywhere.", "Every device on your membership is signed out, including the TX Patriots app. Other devices close within 15 minutes. Sign in again on the ones you use.");
+    });
+  });
+  $("b-full-all").addEventListener("click", () => {
+    if (!confirm("Sign out of every device on your membership, including the TX Patriots app, and use this one?")) return;
+    busy($("b-full-all"), true, "Switching…");
+    api({ action: "replace_all", ticket }).then((j) => {
+      busy($("b-full-all"), false, "Sign out of all devices and use this one");
+      if (!j.ok && /again/i.test(j.error || "")) return signinView(j.error);
+      handle(j, $("e-full"), $("b-full-all"), "Sign out of all devices and use this one");
+    });
+  });
   $("b-signout").addEventListener("click", () => {
     $("b-signout").disabled = true;
     api({ action: "signout" }).then(() => { $("b-signout").disabled = false; $("si-pass").value = ""; signinView(); head("Members", "You're signed out.", "This device no longer opens member stories. Sign in again any time."); });
