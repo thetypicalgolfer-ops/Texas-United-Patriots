@@ -413,7 +413,7 @@
       $("ac-meter").innerHTML = Array.from({ length: max }, (_, i) => '<span class="' + (i < devs.length ? "on" : "") + '"></span>').join("");
       const list = $("ac-list"); list.innerHTML = ""; devs.forEach((d) => list.appendChild(devRow(d, "acct")));
       $("ac-rule").textContent = "Your membership is for you, on up to " + max + " devices. The TX Patriots app counts as one. A device you haven't used in 60 days signs out by itself.";
-      $("all-note").textContent = "This signs out every phone, tablet, computer and the TX Patriots app on your membership, including this one. Use it if you lost a device or think someone else is using your sign-in. You'll sign back in with your email and password" + (typeof j.swapsLeft === "number" ? ", and each sign-in uses one of your " + j.swapsLeft + " new devices left this month." : ".");
+      $("all-note").textContent = "This signs out every phone, tablet, computer and the TX Patriots app on your membership, including this one. Use it if you lost a device or think someone else is using your sign-in. You'll sign back in with your email and password" + (typeof j.swapsLeft === "number" ? ". You can still use only 2 devices at a time" + ", and you can switch to a new device " + j.swapsLeft + " more time" + (j.swapsLeft === 1 ? "" : "s") + " this month." : ". You can still use only 2 devices at a time.");
       $("ch-user").value = email; $("ac-read").href = back; $("ac-read").textContent = back === "/news.html" ? "Read the news" : "Back to your story";
       show("v-account");
       return true;
@@ -434,7 +434,7 @@
     ticket = j.ticket;
     head("Members", "Choose a device to replace.", "Your membership is signed in on 2 devices already.");
     const list = $("full-list"); list.innerHTML = ""; (j.devices || []).forEach((d) => list.appendChild(devRow(d, "pick")));
-    $("full-left").textContent = typeof j.swapsLeft === "number" ? "You can add " + j.swapsLeft + " more new device" + (j.swapsLeft === 1 ? "" : "s") + " this month." : "";
+    $("full-left").textContent = typeof j.swapsLeft === "number" ? "Still 2 devices at a time. You can switch to a new device " + j.swapsLeft + " more time" + (j.swapsLeft === 1 ? "" : "s") + " this month." : "";
     $("e-full").textContent = ""; show("v-full");
   }
   function after(j) { // a successful sign-in, claim, replacement or password reset

@@ -172,7 +172,7 @@ function addDevice(acct, req) {
 }
 const publicDevices = (acct, mine) => (acct.devices || []).map((d) => ({ id: d.id, name: d.name, added: d.added, seen: d.seen, current: d.id === mine }));
 const swapsLeft = (acct) => Math.max(0, MAX_NEW - (acct.adds || []).length);
-const LIMIT = `This membership has added ${MAX_NEW} new devices in the last 30 days, which is the limit. Use one of your signed-in devices, or contact Membership Help and we'll sort it out.`;
+const LIMIT = `This membership has switched to a new device ${MAX_NEW} times in the last 30 days, which is the limit. Use one of your signed-in devices, or contact Membership Help and we'll sort it out.`;
 // Room on her account for this device? "full" = 2 devices signed in; "limit" = too many new devices this month.
 const room = (acct) => (acct.devices.length >= MAX_DEVICES ? "full" : acct.adds.length >= MAX_NEW ? "limit" : null);
 const fullTicket = (c) => seal({ t: "full", c, x: now() + 10 * 60 * 1000 });
