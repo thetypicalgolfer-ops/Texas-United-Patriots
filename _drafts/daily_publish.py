@@ -7,7 +7,7 @@
 #   python3 _drafts/daily_publish.py --date 2026-12-05 --indexnow-key-file <path>   # the scheduled job runs this
 # Same article shape as build_nov30_articles.py: slug, label, read, img, alt, title, dek, desc, lead,
 # body [[h2, text]], sources [[name, url]], faq [[q, a]].
-import argparse, glob, hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import argparse, glob, hashlib, html, json, os, re, subprocess, sys, threading, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 SITE = "https://texasunitedpatriots.org"
 E = lambda t: html.escape(t, quote=True)
@@ -38,19 +38,27 @@ def md5(p):
 
 
 _PAGES = {}
+PAGE_LIMIT = 45  # seconds per source page, start to finish (2026-12-10: a server trickling bytes hung the checker past the writer's limit)
+
+
+def _fetch(url, out):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36",
+                                                   "Accept": "text/html,application/xhtml+xml"})
+        out.append(urllib.request.urlopen(req, timeout=20).read(3_000_000))
+    except Exception:
+        pass
 
 
 def page_text(url):
-    """A source page as plain lowercase text, fetched once per run ('' if the site won't serve it)."""
+    """A source page as plain lowercase text, fetched once per run ('' if the site won't serve it in PAGE_LIMIT s)."""
     if url not in _PAGES:
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36",
-                                                       "Accept": "text/html,application/xhtml+xml"})
-            raw = urllib.request.urlopen(req, timeout=25).read(3_000_000).decode("utf-8", "ignore")
-            raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
-            _PAGES[url] = norm(html.unescape(re.sub(r"<[^>]+>", " ", raw)))
-        except Exception:
-            _PAGES[url] = ""
+        out = []
+        t = threading.Thread(target=_fetch, args=(url, out), daemon=True)  # daemon: a stuck fetch never holds up the exit
+        t.start(); t.join(PAGE_LIMIT)
+        raw = out[0].decode("utf-8", "ignore") if out else ""
+        raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+        _PAGES[url] = norm(html.unescape(re.sub(r"<[^>]+>", " ", raw)))
     return _PAGES[url]
 
 
