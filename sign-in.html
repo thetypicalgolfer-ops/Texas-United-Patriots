@@ -281,7 +281,7 @@
       <button class="si-btn" type="submit" id="b-signin">Sign in</button>
       <p class="si-err" id="e-signin" role="alert"></p>
     </form>
-    <p class="si-small">First time signing in? <button type="button" class="si-link" id="b-first">Set up your sign-in</button><br>Forgot your password? <a href="/contact.html">Membership Help</a></p>
+    <p class="si-small">First time signing in? <button type="button" class="si-link" id="b-first">Set up your sign-in</button><br><button type="button" class="si-link" id="b-forgot">Forgot your password?</button></p>
     <div class="si-rule">Not a member yet?</div>
     <a class="si-btn ghost" href="/members.html">Join: 7 days free</a>
   </section>
@@ -293,6 +293,27 @@
       <div class="si-f"><label for="cl-email">The email you joined with</label><input id="cl-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
       <button class="si-btn" type="submit" id="b-claim">Set up my sign-in</button>
       <p class="si-err" id="e-claim" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Forgot password: email a reset link (2026-12-11) -->
+  <section class="si-card" id="v-forgot" hidden>
+    <form id="f-forgot" novalidate>
+      <div class="si-f"><label for="fg-email">The email you joined with</label><input id="fg-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com"></div>
+      <button class="si-btn red" type="submit" id="b-fg">Email me a reset link</button>
+      <p class="si-err" id="e-forgot" role="alert"></p>
+    </form>
+    <p class="si-note si-sec" id="fg-sent" hidden></p>
+    <p class="si-small"><button type="button" class="si-link" id="b-fg-back">Back to sign in</button><span id="fg-help" hidden> · <a href="/contact.html">Membership Help</a></span></p>
+  </section>
+
+  <!-- Reset link from the email: choose a new password -->
+  <section class="si-card" id="v-reset" hidden>
+    <form id="f-reset" novalidate>
+      <div class="si-f"><label for="rs-email">Email</label><input id="rs-email" type="email" autocomplete="username" readonly></div>
+      <div class="si-f"><label for="rs-pass">New password</label><div class="si-pw"><input id="rs-pass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"><button type="button" class="si-eye" data-eye="rs-pass">Show</button></div></div>
+      <button class="si-btn red" type="submit" id="b-rs">Save my new password</button>
+      <p class="si-err" id="e-reset" role="alert"></p>
     </form>
   </section>
 
@@ -349,8 +370,8 @@
    made it 2. The server (/api/membership) owns every rule: email + password, 2 devices, at most 5 new devices in 30 days. */
 {
   const $ = (id) => document.getElementById(id);
-  const VIEWS = ["v-signin", "v-claim", "v-full", "v-create", "v-account"];
-  let back = "/news.html", email = "", ticket = "";
+  const VIEWS = ["v-signin", "v-claim", "v-forgot", "v-reset", "v-full", "v-create", "v-account"];
+  let back = "/news.html", email = "", ticket = "", resetDone = false;
   try { const p = JSON.parse(localStorage.getItem("tup_member_pending") || "null"); if (p && /^\/articles\//.test(p.path)) back = p.path; } catch (e) {}
   const head = (kick, title, lead) => { $("si-kick").textContent = kick; $("si-title").textContent = title; $("si-lead").textContent = lead; };
   const show = (v) => { VIEWS.forEach((id) => { $(id).hidden = id !== v; }); window.scrollTo(0, 0); };
@@ -380,7 +401,7 @@
       if (!j || !j.member) return false;
       email = j.email || "";
       if (!j.hasPassword) { createPw(); return true; }
-      head("Members", "You're signed in.", "Signed in as " + email + ". Every story on Texas United Patriots is open to you on this device.");
+      head("Members", resetDone ? "Password changed. You're signed in." : "You're signed in.", resetDone ? "Your new password is saved. Use it to sign in on your other devices, including the TX Patriots app." : "Signed in as " + email + ". Every story on Texas United Patriots is open to you on this device.");
       const devs = j.devices || [], max = j.max || 2;
       $("ac-count").textContent = devs.length + " of " + max + " devices signed in";
       $("ac-meter").innerHTML = Array.from({ length: max }, (_, i) => '<span class="' + (i < devs.length ? "on" : "") + '"></span>').join("");
@@ -409,8 +430,9 @@
     $("full-left").textContent = typeof j.swapsLeft === "number" ? "You can add " + j.swapsLeft + " more new device" + (j.swapsLeft === 1 ? "" : "s") + " this month." : "";
     $("e-full").textContent = ""; show("v-full");
   }
-  function after(j) { // a successful sign-in, claim or replacement
+  function after(j) { // a successful sign-in, claim, replacement or password reset
     if (j.email) email = j.email;
+    if (j.reset) resetDone = true;
     try { localStorage.removeItem("tup_member_pending"); } catch (e) {}
     if (j.needsPassword) return createPw();
     account();
@@ -475,9 +497,57 @@
     $("b-signout").disabled = true;
     api({ action: "signout" }).then(() => { $("b-signout").disabled = false; $("si-pass").value = ""; signinView(); head("Members", "You're signed out.", "This device no longer opens member stories. Sign in again any time."); });
   });
+  // Forgot password (2026-12-11): email a one-time link; the answer is the same for members and non-members.
+  function forgotView(msg) {
+    head("Members", "Forgot your password?", "Enter the email you joined with. We'll email you a link to choose a new password.");
+    if (!$("fg-email").value) $("fg-email").value = $("si-email").value.trim();
+    $("f-forgot").hidden = false; $("fg-sent").hidden = true; $("fg-help").hidden = true;
+    $("e-forgot").textContent = msg || ""; show("v-forgot");
+  }
+  $("b-forgot").addEventListener("click", () => forgotView());
+  $("b-fg-back").addEventListener("click", () => signinView());
+  $("f-forgot").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const em = $("fg-email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { $("e-forgot").textContent = "Enter the email you joined with."; return; }
+    $("e-forgot").textContent = ""; busy($("b-fg"), true, "Sending…");
+    api({ action: "forgot", email: em }).then((j) => {
+      busy($("b-fg"), false, "Email me a reset link");
+      if (j.ok) { head("Members", "Check your email.", "Open the link we sent to choose a new password."); $("f-forgot").hidden = true; $("fg-sent").textContent = j.message; $("fg-sent").hidden = false; $("fg-help").hidden = false; return; }
+      if (j.noEmail) $("fg-help").hidden = false;
+      $("e-forgot").textContent = j.error || "That didn't go through. Try again.";
+    });
+  });
+  let resetToken = "";
+  $("f-reset").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pw = $("rs-pass").value;
+    if (pw.length < 8) { $("e-reset").textContent = "Use at least 8 characters for your password."; return; }
+    $("e-reset").textContent = ""; busy($("b-rs"), true, "Saving…");
+    api({ action: "reset", token: resetToken, password: pw }).then((j) => {
+      if (j.expired) { busy($("b-rs"), false, "Save my new password"); return forgotView(j.error); }
+      handle(j, $("e-reset"), $("b-rs"), "Save my new password");
+    });
+  });
+  function startReset(token) {
+    resetToken = token;
+    head("Members", "Choose a new password.", "Checking your link…");
+    return api({ action: "reset_check", token }).then((j) => {
+      if (!j.ok) return forgotView(j.error || "That link didn't work. Ask for a new one below.");
+      email = j.email || ""; $("rs-email").value = email;
+      head("Members", "Choose a new password.", "Pick a new password for your membership. At least 8 characters.");
+      show("v-reset"); setTimeout(() => $("rs-pass").focus(), 50);
+    });
+  }
+
   document.querySelectorAll("[data-eye]").forEach((b) => b.addEventListener("click", () => { const i = $(b.dataset.eye); const on = i.type === "password"; i.type = on ? "text" : "password"; b.textContent = on ? "Hide" : "Show"; }));
 
-  account().then((signed) => { if (!signed) signinView(); });
+  const rq = new URLSearchParams(location.search).get("reset");
+  if (rq) {
+    // Take the one-time link out of the address bar and history right away.
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    startReset(rq);
+  } else account().then((signed) => { if (!signed) signinView(); });
 }
 </script>
     <footer class="tf">

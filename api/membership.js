@@ -20,6 +20,15 @@
 //                                  2026-12-09, or reset by Membership Help): the one-time setup by email, and she
 //                                  creates a password right away.
 //   POST {action:"admin", email, reset?} + x-admin-key → look up a member's sign-in, or reset it (Membership Help).
+//   POST {action:"forgot", email}            → email a password-reset link (Bart, 2026-12-11: "there's no way to
+//                                               recover your password if you forgot"). Same answer whether or not the
+//                                               email is a member's, so the form can't be used to find members.
+//   POST {action:"reset_check", token}       → is this reset link still good? (shows her email on the page)
+//   POST {action:"reset", token, password}   → save the new password and sign this device in (device rules unchanged).
+//
+// Reset links: sealed {t:"reset", c, n, x}, good for 30 minutes and once (n must match the account's current reset).
+// At most 3 reset emails per membership per hour. Sent through Resend (RESEND_API_KEY, Rick's account; from
+// RESEND_FROM or no-reply@texasunitedpatriots.org). Without the key, "forgot" says to contact Membership Help.
 //
 // The pass is an HttpOnly cookie signed with TUP_MEMBER_SECRET: { c: Stripe customer, d: device id, v: last Stripe
 // check, k: last device check }. Accounts are private blobs: accounts/<customer>.json, and account-email/<hash>.json
@@ -38,6 +47,8 @@ const NEW_WINDOW = 30 * 86400 * 1000;
 const STALE_MS = 60 * 86400 * 1000; // unused this long: the spot frees itself
 const LOCK_FAILS = 8, LOCK_MS = 15 * 60 * 1000; // wrong passwords before a 15-minute pause
 const LIVE = new Set(["active", "trialing", "past_due"]); // past_due: Stripe is still retrying her card
+const RESET_MS = 30 * 60 * 1000, RESET_MAX = 3, RESET_WINDOW = 60 * 60 * 1000; // link life; emails per hour
+const SITE = "https://texasunitedpatriots.org"; // fixed, never taken from the request (no host-header tricks)
 
 const secret = () => process.env.TUP_MEMBER_SECRET || "";
 const sign = (body) => crypto.createHmac("sha256", secret()).update(body).digest("base64url");
@@ -144,6 +155,8 @@ function prune(acct) { // forget devices unused for 60 days and old swap/fail re
   if (acct.devices.length > MAX_DEVICES) acct.devices = acct.devices.sort((a, b) => String(b.seen).localeCompare(String(a.seen))).slice(0, MAX_DEVICES);
   acct.adds = (acct.adds || []).filter((s) => t - Date.parse(s) < NEW_WINDOW);
   acct.fails = (acct.fails || []).filter((s) => t - Date.parse(s) < LOCK_MS);
+  acct.resets = (acct.resets || []).filter((s) => t - Date.parse(s) < RESET_WINDOW);
+  if (acct.reset && t > acct.reset.x) acct.reset = null;
 }
 function addDevice(acct, req) {
   const id = crypto.randomBytes(12).toString("base64url");
@@ -205,6 +218,39 @@ const isAdmin = (req) => {
   const k = String(req.headers["x-admin-key"] || ""), want = process.env.ADMIN_KEY || "";
   return want.length > 0 && k.length === want.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(want));
 };
+/* ── Password reset by email ──────────────────────────────────────────────────────── */
+const SENT = "If that email belongs to a member, we just sent a link to reset the password. It works for 30 minutes. Check your spam folder too.";
+const BAD_LINK = "This reset link has expired or was already used. Ask for a new one below.";
+function resetEmail(link) {
+  const text = `Texas United Patriots\n\nSomeone asked to reset the password for your membership. If it was you, open this link to choose a new password. It works for 30 minutes, one time:\n\n${link}\n\nIf you didn't ask, you can ignore this email. Your password stays the same.\n\nTexas United Patriots · texasunitedpatriots.org`;
+  const html = `<!doctype html><html><body style="margin:0;background:#f1f5fb;font-family:Arial,Helvetica,sans-serif;color:#0b1b33">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5fb;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-top:5px solid #bf0a30">
+<tr><td style="background:#002868;color:#fff;padding:18px 24px;font:900 20px Georgia,serif;letter-spacing:.02em;text-transform:uppercase">&#9733; Texas United Patriots</td></tr>
+<tr><td style="padding:28px 24px 8px"><h1 style="margin:0 0 12px;font:900 26px Georgia,serif;color:#002868">Reset your password</h1>
+<p style="margin:0 0 22px;font-size:16px;line-height:1.55">Someone asked to reset the password for your membership. If it was you, tap the button to choose a new one. The link works for 30 minutes, one time.</p>
+<p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#bf0a30;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:15px 26px">Choose a new password</a></p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#475569">If you didn't ask, you can ignore this email. Your password stays the same.</p></td></tr>
+<tr><td style="padding:16px 24px 22px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom &middot; texasunitedpatriots.org</td></tr>
+</table></td></tr></table></body></html>`;
+  return { text, html };
+}
+async function sendReset(to, link) {
+  const { text, html } = resetEmail(link);
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: process.env.RESEND_FROM || "Texas United Patriots <no-reply@texasunitedpatriots.org>", to: [to], subject: "Reset your Texas United Patriots password", text, html }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text().catch(() => "")).slice(0, 200)}`);
+}
+function readReset(token) {
+  const tk = unseal(token);
+  return tk && tk.t === "reset" && typeof tk.c === "string" && typeof tk.n === "string" && now() <= tk.x ? tk : null;
+}
+const resetValid = (acct, tk) => !!acct?.reset && acct.reset.n === tk.n && now() <= acct.reset.x;
+
 const cleanEmail = (v) => String(v || "").trim().toLowerCase().slice(0, 160);
 const okEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 
@@ -319,6 +365,48 @@ export default async function handler(req, res) {
       if (have) { prune(have.acct); if (have.acct.pw || have.acct.devices.length) return res.status(409).json({ ok: false, error: "This membership is already set up. Sign in with your email and password, or contact Membership Help." }); }
       else await ensureAccount(mc, email);
       return joinDevice(req, res, mc);
+    }
+
+    if (action === "forgot") {
+      if (!process.env.RESEND_API_KEY) return res.status(503).json({ ok: false, noEmail: true, error: "Password reset by email isn't switched on yet. Contact Membership Help and we'll reset it for you." });
+      const email = cleanEmail(b.email);
+      if (!okEmail(email)) return res.status(400).json({ ok: false, error: "Enter the email you joined with." });
+      const c = (await customerForEmail(email)) || (await memberCustomerForEmail(email));
+      if (c && (await customerIsMember(c))) {
+        await ensureAccount(c, email);
+        const r = await update(c, (acct) => {
+          prune(acct);
+          if (acct.resets.length >= RESET_MAX) return null; // quietly: same answer, no email
+          acct.resets.push(new Date().toISOString());
+          acct.reset = { n: crypto.randomBytes(12).toString("base64url"), x: now() + RESET_MS };
+          return acct.reset;
+        });
+        if (r?.out) {
+          const link = `${SITE}/sign-in.html?reset=${encodeURIComponent(seal({ t: "reset", c, n: r.out.n, x: r.out.x }))}`;
+          await sendReset(r.acct.email || email, link);
+        }
+      }
+      return res.json({ ok: true, sent: true, message: SENT });
+    }
+
+    if (action === "reset_check" || action === "reset") {
+      const tk = readReset(b.token);
+      const cur = tk ? await loadAccount(tk.c) : null;
+      if (!tk || !cur || !resetValid(cur.acct, tk)) return res.status(400).json({ ok: false, expired: true, error: BAD_LINK });
+      if (action === "reset_check") return res.json({ ok: true, email: cur.acct.email });
+      const problem = pwProblem(b.password);
+      if (problem) return res.status(400).json({ ok: false, error: problem });
+      if (!(await customerIsMember(tk.c))) return res.status(402).json({ ok: false, ended: true, error: "This membership isn't active anymore. Join again to keep reading." });
+      const pw = await hashPw(b.password);
+      const r = await update(tk.c, (acct) => {
+        if (!resetValid(acct, tk)) return "used"; // two tabs racing: only the first wins
+        acct.pw = pw; acct.reset = null; acct.fails = [];
+      });
+      if (r?.out === "used") return res.status(400).json({ ok: false, expired: true, error: BAD_LINK });
+      // Already signed in here? Stay; otherwise this device joins, under the usual 2-device rules.
+      const p = readPass(req);
+      if (p?.c === tk.c && p.d && r.acct.devices.some((d) => d.id === p.d)) return res.json({ ok: true, member: true, email: r.acct.email, reset: true });
+      return joinDevice(req, res, tk.c, { reset: true });
     }
 
     if (action === "admin") {
