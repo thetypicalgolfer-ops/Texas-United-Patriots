@@ -1,511 +1,529 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
-
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Members Admin — Texas United Patriots</title>
-    <meta name="description" content="Members admin." />
-    <link rel="canonical" href="https://texasunitedpatriots.org/members-admin.html" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Texas United Patriots" />
-    <meta property="og:title" content="Members Admin — Texas United Patriots" />
-    <meta property="og:description" content="Members admin." />
-    <meta property="og:url" content="https://texasunitedpatriots.org/members-admin.html" />
-    <meta property="og:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Texas United Patriots: faith, family and freedom in the Lone Star State" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Members Admin — Texas United Patriots" />
-    <meta name="twitter:description" content="Members admin." />
-    <meta name="twitter:image" content="https://texasunitedpatriots.org/tup-share-card.jpg" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Libre+Franklin:wght@600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@900&family=Public+Sans:wght@400;700;800;900&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="/tup.css" />
-    <style>
-        
-        /* Kill horizontal scroll */
-        html, body { overflow-x: hidden; }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Back End · Texas United Patriots</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0b1b33" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- TUP back end, rebuilt 2026-12-11 (Bart: "this backend has to look waaaay better like a professional backend and I
+     also want a way to give someone a free membership from back here"). Same admin key (ADMIN_KEY) and the same APIs;
+     the key box is a sign-in screen now and disappears once you're in. Typing admin123 there still unlocks reading on
+     this browser (Bart's back way in, 2026-12-10). -->
+<style>
+  :root { --navy:#002868; --ink:#0b1b33; --red:#bf0a30; --red-d:#9b0827; --bg:#f3f5f9; --card:#fff; --line:#e3e8f0; --muted:#5b6b82; --ok:#0f7b45; --ok-bg:#e6f5ec; --warn:#9a5b00; --warn-bg:#fff4df; --r:12px; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body { font:400 15px/1.5 'Public Sans',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  a { color:var(--navy); }
+  button,input,select,textarea { font:inherit; color:inherit; }
+  .hidden { display:none !important; }
+  .star { width:30px; height:30px; flex:none; }
 
-        /* Mobile menu button — fixed above everything else */
-        @media (max-width: 767px) {
-            #mobileMenuBtn {
-                position: fixed !important;
-                top: 14px !important;
-                right: 16px !important;
-                z-index: 9999 !important;
-                display: inline-flex !important;
-                align-items: center;
-                justify-content: center;
-                padding: 8px;
-            }
-        }
+  /* ── Sign in ─────────────────────────────────────────── */
+  #login { min-height:100%; display:grid; place-items:center; padding:24px; background:radial-gradient(1200px 600px at 20% -10%, #0d3a8a 0%, transparent 60%), linear-gradient(160deg,#001845 0%,#0b1b33 60%,#2a0610 100%); }
+  .login-card { width:100%; max-width:400px; background:#fff; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.45); overflow:hidden; }
+  .login-top { background:var(--navy); color:#fff; padding:26px 28px 22px; border-bottom:4px solid var(--red); display:flex; align-items:center; gap:14px; }
+  .login-top b { font:700 20px/1.05 Oswald,sans-serif; letter-spacing:.04em; text-transform:uppercase; }
+  .login-top small { display:block; font:600 11px/1 'Public Sans',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#b9c7e6; margin-top:6px; }
+  .login-body { padding:28px; }
+  .login-body h1 { margin:0 0 4px; font:700 26px/1.1 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.02em; }
+  .login-body p { margin:0 0 20px; color:var(--muted); }
+  .pw { position:relative; }
+  .pw input { padding-right:64px; }
+  .pw button { position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:none; color:var(--muted); font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:8px; cursor:pointer; }
+  .err { color:var(--red); font-weight:600; min-height:22px; margin:10px 0 0; }
+  .back-site { display:block; text-align:center; margin-top:18px; color:#b9c7e6; font-size:13px; text-decoration:none; }
+  .back-site:hover { color:#fff; }
 
-        /* Hamburger button */
-        .hamburger { width: 28px; height: 22px; position: relative; display: inline-block; }
-        .hamburger span { position: absolute; left: 0; height: 2px; width: 100%; background-color: currentColor; border-radius: 2px; transition: transform 0.35s ease, top 0.35s ease, opacity 0.2s ease, background-color 0.3s ease; }
-        .hamburger span:nth-child(1) { top: 2px; }
-        .hamburger span:nth-child(2) { top: 10px; width: 75%; }
-        .hamburger span:nth-child(3) { top: 18px; }
-        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(1) { top: 10px; transform: rotate(45deg); }
-        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
-        #mobileMenuBtn[aria-expanded="true"] .hamburger span:nth-child(3) { top: 10px; transform: rotate(-45deg); }
-        #mobileMenuBtn { transition: color 0.25s ease, background-color 0.25s ease; border-radius: 999px; }
-        #mobileMenuBtn[aria-expanded="true"] { color: #fff; background-color: rgba(255, 255, 255, 0.12); }
+  /* ── Form bits ───────────────────────────────────────── */
+  label.f { display:block; font-weight:700; font-size:13px; margin:0 0 6px; }
+  .in { width:100%; height:46px; border:1px solid #cfd8e5; border-radius:10px; background:#fff; padding:0 14px; font-size:16px; outline:none; transition:border-color .15s, box-shadow .15s; }
+  textarea.in { height:auto; padding:12px 14px; resize:vertical; }
+  .in:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(0,40,104,.12); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 20px; border-radius:10px; border:1px solid transparent; background:var(--red); color:#fff; font-weight:700; font-size:14px; letter-spacing:.04em; cursor:pointer; white-space:nowrap; text-decoration:none; transition:background .15s, border-color .15s, color .15s; }
+  .btn:hover { background:var(--red-d); }
+  .btn:disabled { opacity:.6; cursor:default; }
+  .btn.wide { width:100%; }
+  .btn.ghost { background:#fff; color:var(--ink); border-color:#cfd8e5; }
+  .btn.ghost:hover { border-color:var(--navy); color:var(--navy); }
+  .btn.sm { height:36px; padding:0 12px; font-size:13px; border-radius:8px; }
+  .btn.danger { background:#fff; color:var(--red); border-color:#f0c4cd; }
+  .btn.danger:hover { background:var(--red); color:#fff; border-color:var(--red); }
+  .btn.danger.armed { background:var(--red); color:#fff; }
 
-        /* Mobile menu — editorial fade-in */
-        #mobileMenu { transform: translateX(100%); visibility: hidden; transition: transform 0.58s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.58s; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; will-change: transform; }
-        #mobileMenu.open { transform: translateX(0); visibility: visible; transition: transform 0.62s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0s; }
-        #mobileMenu .menu-item { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
-        #mobileMenu.open .menu-item { opacity: 1; transform: translateY(0); }
-        #mobileMenu.open .menu-item:nth-child(1) { transition-delay: 0.22s; }
-        #mobileMenu.open .menu-item:nth-child(2) { transition-delay: 0.30s; }
-        #mobileMenu.open .menu-item:nth-child(3) { transition-delay: 0.38s; }
-        #mobileMenu.open .menu-item:nth-child(4) { transition-delay: 0.46s; }
-        #mobileMenu.open .menu-item:nth-child(5) { transition-delay: 0.56s; }
-        #mobileMenu .menu-index { font-variant-numeric: tabular-nums; }
+  /* ── App shell ───────────────────────────────────────── */
+  #app { min-height:100%; display:grid; grid-template-columns:248px minmax(0,1fr); }
+  .side { background:var(--ink); color:#c9d4e8; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; padding:20px 14px; }
+  .brand { display:flex; align-items:center; gap:12px; padding:4px 10px 20px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:14px; text-decoration:none; color:#fff; }
+  .brand b { font:700 16px/1.05 Oswald,sans-serif; letter-spacing:.05em; text-transform:uppercase; }
+  .brand small { display:block; font:700 10px/1 'Public Sans',sans-serif; letter-spacing:.22em; color:#ff8fa5; margin-top:5px; }
+  .nav { display:flex; flex-direction:column; gap:2px; }
+  .nav a { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:9px; color:#c9d4e8; text-decoration:none; font-weight:600; font-size:14px; }
+  .nav a svg { width:18px; height:18px; flex:none; opacity:.8; }
+  .nav a:hover { background:rgba(255,255,255,.06); color:#fff; }
+  .nav a.on { background:rgba(255,255,255,.1); color:#fff; box-shadow:inset 3px 0 0 var(--red); }
+  .nav a .n { margin-left:auto; font-size:12px; font-weight:700; background:rgba(255,255,255,.1); border-radius:99px; padding:1px 8px; color:#fff; }
+  .side-foot { margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); display:flex; flex-direction:column; gap:2px; }
+  .side-foot a, .side-foot button { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:9px; color:#9fb0cc; text-decoration:none; font-weight:600; font-size:14px; background:none; border:0; cursor:pointer; text-align:left; }
+  .side-foot a:hover, .side-foot button:hover { background:rgba(255,255,255,.06); color:#fff; }
+  .side-foot svg { width:18px; height:18px; }
 
-.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        .reveal { opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease; }
-        .reveal.visible { opacity: 1; transform: translate(0, 0) !important; }
-        .reveal-up { transform: translateY(40px); }
-        .reveal-left { transform: translateX(-40px); }
-        .reveal-right { transform: translateX(40px); }
-    
-        /* Social share bar */
-        .share-bar { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; }
-        @media (min-width: 640px) { .share-bar { flex-direction: row; align-items: center; } }
-        .share-bar .share-label { font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.3em; text-transform: uppercase; color: #5d0011; }
-        .share-bar .share-icons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e5e7eb; background: #fff; color: #1a1c1c; transition: all 0.2s ease; cursor: pointer; }
-        .share-btn:hover { color: #fff; border-color: transparent; transform: translateY(-2px); }
-        .share-btn svg { width: 18px; height: 18px; fill: currentColor; }
-        .share-btn[data-share="facebook"]:hover { background: #1877f2; }
-        .share-btn[data-share="x"]:hover { background: #000; }
-        .share-btn[data-share="truth"]:hover { background: #5d0011; }
-        .share-btn[data-share="telegram"]:hover { background: #229ED9; }
-        .share-btn[data-share="whatsapp"]:hover { background: #25D366; }
-        .share-btn[data-share="email"]:hover { background: #5d0011; }
-        .share-btn[data-share="copy"]:hover { background: #1a1c1c; }
-        .share-btn .copied-msg { display: none; }
-        .share-btn.copied { background: #16a34a; color: #fff; border-color: transparent; }
-        .share-bar.on-dark .share-label { color: rgba(255,255,255,0.6); }
-        .share-bar.on-dark .share-btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff; }
-        .share-bar.on-dark .share-btn:hover { border-color: transparent; }
+  main { min-width:0; }
+  .top { position:sticky; top:0; z-index:5; background:rgba(243,245,249,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:18px 32px; display:flex; align-items:center; gap:16px; }
+  .top h1 { margin:0; font:700 24px/1.1 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.02em; }
+  .top .sub { color:var(--muted); font-size:13px; }
+  .top .right { margin-left:auto; display:flex; gap:8px; }
+  .wrap { padding:28px 32px 60px; max-width:1240px; }
 
-        /* Smooth cross-page transitions (modern browsers: Chrome 126+, Safari 18+) */
-        @view-transition { navigation: auto; }
-        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
-    </style>
-<style id="tup-bar">
-.tup-bar{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;background:#002868!important;box-shadow:0 6px 22px rgba(0,16,48,.28)!important}
-.tup-logo{display:flex!important;align-items:center;gap:18px;color:#fff!important;text-decoration:none;background:#002868;padding:12px 40px 12px 32px;flex:none;width:min(39%,720px)}
-.tup-logo svg{width:clamp(52px,4.6vw,88px);height:auto;flex:none}
-.tup-word{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(22px,2.1vw,40px);line-height:1.02;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
-.tup-right{flex:1;display:none;flex-direction:column;min-width:0}
-.tup-menu{flex:1;background:#fff;display:flex;align-items:center;justify-content:flex-start;gap:clamp(28px,2.4vw,52px);padding:0 clamp(20px,2vw,40px)}
-.tup-menu a{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif!important;font-weight:800!important;font-variation-settings:"opsz" 11;font-size:clamp(20px,1.56vw,30px)!important;text-transform:uppercase;letter-spacing:.06em!important;color:#0b1b33!important;position:relative;padding-block:6px;line-height:1.2}
-.tup-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#bf0a30;transform:scaleX(0);transform-origin:left;transition:transform .2s}
-.tup-menu a:hover::after,.tup-menu a.text-primary::after{transform:scaleX(1)}
-.tup-red{flex:1;background:#bf0a30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,2vw,40px);font:700 clamp(17px,1.15vw,22px) "Libre Franklin","Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
-.tup-acts{display:flex;align-items:center;gap:clamp(14px,1.4vw,26px)}
-.tup-signin{color:#fff!important;text-decoration:none;white-space:nowrap;font-weight:800;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;line-height:1}
-.tup-signin:hover{border-bottom-color:#fff}
-.tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
-.tup-join:hover{background:#002868;color:#fff!important}
-.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
-#mobileMenuBtn{color:#fff!important;top:16px!important}
-@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
-@media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
-@media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
+  /* ── Cards, stats, tables ───────────────────────────── */
+  .grid { display:grid; gap:16px; }
+  .stats { grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); margin-bottom:24px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px 18px 16px; text-decoration:none; color:inherit; position:relative; overflow:hidden; transition:border-color .15s, transform .15s; }
+  a.stat:hover { border-color:#b8c4d8; transform:translateY(-1px); }
+  .stat::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--c,var(--navy)); }
+  .stat .k { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .stat .v { font:700 36px/1.1 Oswald,sans-serif; margin-top:6px; }
+  .stat .h { font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--r); }
+  .panel-h { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:16px 20px; border-bottom:1px solid var(--line); }
+  .panel-h h2 { margin:0; font:700 17px/1.2 Oswald,sans-serif; text-transform:uppercase; letter-spacing:.03em; }
+  .panel-h .tools { margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .panel-b { padding:20px; }
+  .search { height:36px; width:220px; border:1px solid #cfd8e5; border-radius:8px; padding:0 12px; font-size:14px; outline:none; }
+  .search:focus { border-color:var(--navy); }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:11px 20px; background:#f8fafc; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:13px 20px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  tbody tr:hover td { background:#fafbfd; }
+  td .t { font-weight:700; }
+  td .s { color:var(--muted); font-size:13px; word-break:break-word; }
+  td.act { text-align:right; white-space:nowrap; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.04em; padding:3px 9px; border-radius:99px; background:#eef2f8; color:var(--navy); white-space:nowrap; }
+  .pill.ok { background:var(--ok-bg); color:var(--ok); }
+  .pill.warn { background:var(--warn-bg); color:var(--warn); }
+  .pill.red { background:#fde8ec; color:var(--red); }
+  .empty { padding:36px 20px; text-align:center; color:var(--muted); }
+  .note { border-radius:10px; padding:12px 14px; font-weight:600; margin-top:14px; }
+  .note.ok { background:var(--ok-bg); color:var(--ok); }
+  .note.bad { background:#fde8ec; color:var(--red); }
+  .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .stack > * + * { margin-top:14px; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:14px; cursor:pointer; }
+  .check input { width:18px; height:18px; margin-top:2px; accent-color:var(--red); }
+  .feed li { display:flex; gap:12px; align-items:flex-start; padding:12px 20px; border-bottom:1px solid var(--line); }
+  .feed li:last-child { border-bottom:0; }
+  .feed { list-style:none; margin:0; padding:0; }
+  .dot { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; flex:none; font-size:15px; }
+  .feed .when { margin-left:auto; color:var(--muted); font-size:12.5px; white-space:nowrap; padding-left:10px; }
+  .loading { color:var(--muted); padding:28px 20px; text-align:center; }
+  .help-out p { margin:0 0 6px; }
+  .help-out ul { margin:8px 0 0; padding-left:18px; color:var(--muted); }
+
+  /* Phones and tablets: sidebar becomes a top bar with a scrolling tab row */
+  @media (max-width: 900px) {
+    #app { grid-template-columns:minmax(0,1fr); }
+    .side { min-width:0; }
+    .stats { grid-template-columns:1fr 1fr; gap:10px; }
+    .stat { padding:14px 14px 12px; }
+    .stat .v { font-size:30px; }
+    .top h1 { font-size:21px; }
+    .side { position:sticky; top:0; z-index:10; height:auto; padding:12px 12px 0; flex-direction:column; }
+    .brand { padding:0 4px 10px; margin:0; border:0; }
+    .nav { flex-direction:row; overflow-x:auto; gap:4px; padding-bottom:10px; scrollbar-width:none; }
+    .nav::-webkit-scrollbar { display:none; }
+    .nav a { white-space:nowrap; padding:8px 12px; font-size:13px; }
+    .nav a.on { box-shadow:inset 0 -3px 0 var(--red); }
+    .nav a svg { display:none; }
+    .side-foot { display:none; }
+    .top { position:static; padding:16px 18px; flex-wrap:wrap; }
+    .top .right { margin-left:0; width:100%; }
+    .wrap { padding:18px 14px 50px; }
+    .two, .row2 { grid-template-columns:1fr; }
+    .search { width:100%; }
+    .panel-h .tools { width:100%; margin-left:0; }
+    /* Tables turn into stacked cards */
+    table.cards thead { display:none; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display:block; width:100%; }
+    table.cards tr { padding:12px 16px; border-bottom:1px solid var(--line); }
+    table.cards td { border:0; padding:3px 0; }
+    table.cards td[data-l]::before { content:attr(data-l) ": "; font-size:12px; font-weight:700; color:var(--muted); }
+    table.cards td.act { text-align:left; padding-top:10px; }
+    #mobileOut { display:flex !important; }
+  }
+  #mobileOut { display:none; }
 </style>
-<style id="tup-foot">
-/* Site footer (Bart, 2026-12-04: "too blocky… make it look more professional… across the whole website"). */
-.tf{background:#0b1b33;color:rgba(255,255,255,.72);border-top:5px solid #bf0a30;font-family:"Public Sans",system-ui,sans-serif}
-.tf-in{max-width:1200px;margin:0 auto;padding:36px 20px 26px}
-.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
-.tf-id{display:flex;flex-direction:column;align-items:center;gap:10px}
-.tf-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none}
-.tf-brand svg{width:38px;height:38px;flex:none}
-.tf-brand span{font:900 19px/1.02 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.01em;text-align:left}
-.tf-tag{margin:0;font:700 11px/1 "Libre Franklin","Public Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ff9aab}
-.tf-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}
-.tf-nav a{font:500 15px/1 "Oswald","Public Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff!important;text-decoration:none;padding:8px 0;transition:color .2s cubic-bezier(.33,0,.67,1)}
-.tf-nav a:hover{color:#ff9aab!important}
-.tf-bottom{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:20px;text-align:center}
-.tf-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px}
-.tf-legal a{font:500 13px/1.4 "Public Sans",system-ui,sans-serif;color:rgba(255,255,255,.75)!important;text-decoration:none;padding:4px 0}
-.tf-legal a:hover{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
-.tf-fine{margin:0;max-width:640px;font:400 12px/1.6 "Public Sans",system-ui,sans-serif;color:rgba(255,255,255,.5)}
-@media (min-width:768px){
-.tf-in{padding:48px 48px 30px}
-.tf-top{flex-direction:row;justify-content:space-between;text-align:left;padding-bottom:30px}
-.tf-id{align-items:flex-start}
-.tf-brand svg{width:44px;height:44px}.tf-brand span{font-size:22px}
-.tf-bottom{flex-direction:row-reverse;justify-content:space-between;align-items:center;text-align:left;padding-top:22px}
-.tf-fine{max-width:760px}
-}
-@media (prefers-reduced-motion:reduce){.tf-nav a{transition:none}}
-</style>
-    <link rel="alternate" type="application/rss+xml" title="Texas United Patriots" href="https://texasunitedpatriots.org/feed.xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#002868" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="TX Patriots" />
-    <script src="/app.js" defer data-tup-app></script>
 </head>
+<body>
 
-<body class="bg-surface text-on-surface font-body">
-
-    <!-- Nav -->
-    <nav id="mainNav" class="tup-bar fixed top-0 w-full z-50">
-        <a href="./index.html" class="tup-logo" aria-label="Texas United Patriots home"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff"/></svg><span class="tup-word">Texas United<br>Patriots</span></a>
-        <div class="tup-right">
-            <div class="tup-menu"><a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./issues.html">Issues</a>
-
-            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./index.html#news">News</a>
-            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./national.html">National</a>
-            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./members.html">Members</a>
-            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./gear.html">Gear</a>
-            <a class="font-headline font-bold text-xl 2xl:text-[1.75rem] uppercase tracking-wider text-on-surface hover:text-primary transition-colors" href="./about.html">About</a></div>
-            <div class="tup-red"><span>Faith &middot; Family &middot; Freedom</span><span class="tup-acts"><a class="tup-signin" href="/sign-in.html">Sign in</a><a class="tup-join" href="./members.html">Join the Movement</a></span></div>
-        </div>
-    </nav>
-    <button id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden fixed top-3 right-4 text-primary p-2 z-[80]"><span class="hamburger"><span></span><span></span><span></span></span></button>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
-        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
-        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
-            <a href="index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED PATRIOTS</a>
-        </div>
-        <nav class="flex-1 flex flex-col px-6 pt-6">
-            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="issues.html">
-                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">01</span>
-                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Issues</span>
-                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
-            </a>
-            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="index.html#news">
-                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">02</span>
-                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">News</span>
-                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
-            </a>
-            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="./national.html">
-                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">03</span>
-                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">National</span>
-                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
-            </a>
-            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="./members.html">
-                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">04</span>
-                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Members</span>
-                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
-            </a>
-            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="./gear.html">
-                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">05</span>
-                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">Gear</span>
-                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
-            </a>
-            <a class="menu-item group flex items-center gap-5 py-4 border-b border-white/[0.06] text-white/90 hover:text-white transition-colors" href="about.html">
-                <span class="menu-index font-headline font-bold text-lg tracking-[0.08em] text-primary w-8">06</span>
-                <span class="font-headline font-semibold text-2xl uppercase tracking-wide flex-1">About</span>
-                <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
-            </a>
-        </nav>
-        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
-<a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
-<p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
-        </div>
+<!-- ══ Sign in ══ -->
+<section id="login" class="hidden">
+  <div style="width:100%;max-width:400px">
+    <div class="login-card">
+      <div class="login-top">
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff"/></svg>
+        <div><b>Texas United Patriots</b><small>Back End</small></div>
+      </div>
+      <form id="loginForm" class="login-body" autocomplete="on">
+        <h1>Sign in</h1>
+        <p>Staff only. Enter the admin password.</p>
+        <input type="text" name="username" value="TUP admin" autocomplete="username" class="hidden" aria-hidden="true" tabindex="-1" />
+        <label class="f" for="adminKey">Admin password</label>
+        <div class="pw"><input id="adminKey" class="in" type="password" autocomplete="current-password" required /><button type="button" id="pwToggle">Show</button></div>
+        <p class="err" id="loginErr" role="alert"></p>
+        <button class="btn wide" id="loginBtn">Sign in</button>
+      </form>
     </div>
+    <a class="back-site" href="/index.html">← Back to texasunitedpatriots.org</a>
+  </div>
+</section>
 
+<!-- ══ App ══ -->
+<div id="app" class="hidden">
+  <aside class="side">
+    <a class="brand" href="#overview">
+      <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff"/></svg>
+      <div><b>Texas United<br>Patriots</b><small>Back End</small></div>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a>
+      <a href="#free" data-v="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>Free memberships<span class="n" id="nFree"></span></a>
+      <a href="#help" data-v="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Member help</a>
+      <a href="#sponsors" data-v="sponsors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Sponsors<span class="n" id="nSponsors"></span></a>
+      <a href="#readers" data-v="readers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>Reader sign-ups<span class="n" id="nReaders"></span></a>
+      <a href="#cards" data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Member cards<span class="n" id="nCards"></span></a>
+      <a href="#directory" data-v="directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Directory<span class="n" id="nDir"></span></a>
+      <a href="#" id="mobileOut" data-out>Sign out</a>
+    </nav>
+    <div class="side-foot">
+      <a href="/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>View website</a>
+      <button type="button" data-out><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3"/></svg>Sign out</button>
+    </div>
+  </aside>
 
-    <!-- Hero -->
-    <header class="relative pt-36 pb-16 md:pt-40 md:pb-20 bg-[#0a0c10] text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-30"><img srcset="./texas_flag_hero-w480.webp 480w, ./texas_flag_hero-w800.webp 800w, ./texas_flag_hero.webp 1024w" sizes="(min-width: 1024px) 50vw, 100vw" src="./texas_flag_hero.webp" alt="" class="w-full h-full object-cover"/></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
-        <div class="container mx-auto px-6 md:px-12 relative z-10">
-            <span class="inline-flex items-center gap-2 bg-primary text-on-primary px-3 py-1 mb-6 font-headline font-bold text-lg tracking-[0.08em] uppercase">
-                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>Back End</span>
-            <h1 class="font-headline font-black text-5xl sm:text-6xl md:text-7xl leading-[0.9] tracking-tighter uppercase mb-6">Members<br/>Admin.</h1>
-            <p class="font-body italic text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl leading-snug">Reader sign-ups from the article wall, and the member directory.</p>
-        </div>
+  <main>
+    <header class="top">
+      <div><h1 id="title">Overview</h1><div class="sub" id="subtitle"></div></div>
+      <div class="right"><button class="btn ghost sm" id="refresh" type="button">↻ Refresh</button></div>
     </header>
+    <div class="wrap">
 
-    <section class="py-16 md:py-24 bg-white">
-        <div class="container mx-auto px-6 md:px-12 max-w-3xl">
-            <form id="keyForm" class="flex flex-col sm:flex-row gap-3">
-                <input id="adminKey" type="password" placeholder="Admin key" autocomplete="current-password" class="w-full border border-slate-300 bg-white px-4 py-3 font-headline text-xl text-on-surface focus:border-primary focus:ring-primary"/>
-                <button class="bg-primary text-white font-headline font-black text-lg uppercase tracking-[0.08em] px-8 py-3">Open</button>
+      <!-- Overview -->
+      <section data-view="overview">
+        <div class="grid stats">
+          <div class="stat" style="--c:var(--red)"><div class="k">Paying members</div><div class="v" id="sPaying">–</div><div class="h">Live in Stripe</div></div>
+          <a class="stat" href="#free" style="--c:#0f7b45"><div class="k">Free memberships</div><div class="v" id="sFree">–</div><div class="h">Given from here</div></a>
+          <a class="stat" href="#readers"><div class="k">Reader sign-ups</div><div class="v" id="sReaders">–</div><div class="h">From the article wall</div></a>
+          <a class="stat" href="#sponsors" style="--c:#b7791f"><div class="k">Sponsor sign-ups</div><div class="v" id="sSponsors">–</div><div class="h">Businesses</div></a>
+          <a class="stat" href="#cards" style="--c:#5b3fd1"><div class="k">Member cards</div><div class="v" id="sCards">–</div><div class="h">2026 cards claimed</div></a>
+          <a class="stat" href="#directory" style="--c:#0e7490"><div class="k">Directory</div><div class="v" id="sDir">–</div><div class="h">Listings</div></a>
+        </div>
+        <div class="two">
+          <div class="panel">
+            <div class="panel-h"><h2>Latest activity</h2></div>
+            <ul class="feed" id="feed"><li class="loading">Loading…</li></ul>
+          </div>
+          <div class="panel">
+            <div class="panel-h"><h2>Quick actions</h2></div>
+            <div class="panel-b stack">
+              <a class="btn wide" href="#free">Give a free membership</a>
+              <a class="btn ghost wide" href="#help">Help a member sign in</a>
+              <a class="btn ghost wide" href="#sponsors">See sponsor sign-ups</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Free memberships -->
+      <section data-view="free" class="hidden">
+        <div class="two">
+          <div class="panel">
+            <div class="panel-h"><h2>Give a free membership</h2></div>
+            <form id="compForm" class="panel-b stack">
+              <div class="row2">
+                <div><label class="f" for="cName">Name</label><input id="cName" class="in" required maxlength="80" autocomplete="off" /></div>
+                <div><label class="f" for="cEmail">Email</label><input id="cEmail" class="in" type="email" inputmode="email" autocapitalize="none" required autocomplete="off" /></div>
+              </div>
+              <div class="row2">
+                <div><label class="f" for="cLen">How long</label>
+                  <select id="cLen" class="in"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>1 year</option><option value="0">No end date</option></select></div>
+                <div><label class="f" for="cNote">Note (only you see it)</label><input id="cNote" class="in" maxlength="200" placeholder="e.g. Rick's friend, volunteer" autocomplete="off" /></div>
+              </div>
+              <label class="check"><input type="checkbox" id="cSend" checked /> <span>Email them a link to set their password (works for 7 days). From no-reply@texasunitedpatriots.org.</span></label>
+              <button class="btn" id="cBtn">Give free membership</button>
+              <div id="cOut" role="status"></div>
             </form>
-            <p id="adminMsg" class="mt-4 font-headline text-lg text-primary" role="status"></p>
-            <div id="readersBox" class="hidden mt-10">
-                <!-- Member sign-in help (Bart, 2026-12-09): look up a paid member's sign-in, or reset it when she
-                     forgets her password or is stuck at the device limit. Reset clears her password and signs out
-                     all her devices; she then sets up again on the Sign in page with her email. -->
-                <h2 class="font-headline font-black text-3xl uppercase tracking-tight">Member Sign-In Help</h2>
-                <form id="signinHelp" class="mt-4 flex flex-col sm:flex-row gap-3">
-                    <input id="shEmail" type="email" inputmode="email" autocapitalize="none" placeholder="Member's email" class="w-full border border-slate-300 bg-white px-4 py-3 font-body text-xl text-on-surface"/>
-                    <button class="bg-primary text-white font-headline font-black text-lg uppercase tracking-[0.08em] px-8 py-3">Look up</button>
-                </form>
-                <div id="shOut" class="mt-4 mb-14 font-body text-lg" role="status"></div>
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="font-headline font-black text-3xl uppercase tracking-tight">Sponsor Sign-Ups <span id="sponsorCount" class="text-primary"></span></h2>
-                    <button id="sponsorsCsv" type="button" class="border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2">Download CSV</button>
-                </div>
-                <ul id="sponsorList" class="mt-4 mb-14 divide-y divide-slate-200 border-y border-slate-200"></ul>
-                <div class="flex flex-wrap items-end justify-between gap-3">
-                    <h2 class="font-headline font-black text-3xl uppercase tracking-tight">Reader Sign-Ups <span id="readerCount" class="text-primary"></span></h2>
-                    <button id="readersCsv" type="button" class="border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2">Download CSV</button>
-                </div>
-                <ul id="readerList" class="mt-4 divide-y divide-slate-200 border-y border-slate-200"></ul>
-                <div class="flex flex-wrap items-end justify-between gap-3 mt-14">
-                    <h2 class="font-headline font-black text-3xl uppercase tracking-tight">2026 Member Cards <span id="cardCount" class="text-primary"></span></h2>
-                    <button id="cardsCsv" type="button" class="border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2">Download CSV</button>
-                </div>
-                <ul id="cardList" class="mt-4 divide-y divide-slate-200 border-y border-slate-200"></ul>
-                <h2 class="font-headline font-black text-3xl uppercase tracking-tight mt-14">Members <span id="memberCount" class="text-primary"></span></h2>
+          </div>
+          <div class="panel">
+            <div class="panel-h"><h2>How it works</h2></div>
+            <div class="panel-b" style="color:var(--muted)">
+              <p style="margin-top:0">They get the same full membership as a paying member: every story, sign-in on up to 2 devices at a time (the TX Patriots app counts as one).</p>
+              <p>No card and no Stripe. It ends by itself on the end date, or when you press <b>End</b> below (that signs them out within 15 minutes).</p>
+              <p style="margin-bottom:0">If they didn't get the email, they can tap <b>Forgot your password?</b> on the Sign in page with this email, or give the membership again to send a new link.</p>
             </div>
-            <ul id="adminList" class="mt-4 divide-y divide-slate-200 border-y border-slate-200"></ul>
+          </div>
         </div>
-    </section>
-    <script>
-    (function () {
-      var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
-      var key = ""; try { key = localStorage.getItem("tup_admin_key") || ""; } catch (e) {}
-      var msg = document.getElementById("adminMsg"), list = document.getElementById("adminList");
-      var readers = [];
-      function loadReaders() {
-        fetch("/api/readers?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d.ok) return;
-          readers = d.readers;
-          document.getElementById("readersBox").classList.remove("hidden");
-          document.getElementById("readerCount").textContent = "(" + readers.length + ")";
-          document.getElementById("readerList").innerHTML = readers.length ? readers.map(function (x) {
-            return '<li class="py-3"><p class="font-headline font-black text-lg">' + esc(x.name) + ' <span class="font-body font-normal text-xl text-on-surface-variant break-all">· ' + esc(x.email) + '</span></p><p class="font-headline text-base uppercase tracking-[0.12em] text-on-surface-variant">' + new Date(x.at).toLocaleString() + (x.article ? " · " + esc(x.article) : "") + '</p></li>';
-          }).join("") : '<li class="py-3 font-body text-xl text-on-surface-variant">No sign-ups yet.</li>';
-        }).catch(function () {});
-      }
-      document.getElementById("readersCsv").addEventListener("click", function () {
-        var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
-        var rows = [["Signed up", "First name", "Email", "Article", "Source", "Referrer"]].concat(readers.map(function (x) { return [x.at, x.name, x.email, x.article, x.source, x.referrer]; }));
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv" }));
-        a.download = "tup-reader-signups-" + new Date().toISOString().slice(0, 10) + ".csv";
-        a.click();
-      });
-      var sponsors = [], TIER = { listing: "Sponsor Listing", featured: "Featured Sponsor", news: "News Sponsor", partner: "Presenting Partner (quote)" };
-      function loadSponsors() {
-        fetch("/api/sponsors?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d.ok) return;
-          sponsors = d.sponsors;
-          document.getElementById("sponsorCount").textContent = "(" + sponsors.length + ")";
-          document.getElementById("sponsorList").innerHTML = sponsors.length ? sponsors.map(function (x) {
-            return '<li class="py-4"><p class="font-headline font-black text-lg">' + esc(x.business) + ' <span class="text-primary">' + esc(TIER[x.tier] || x.tier) + '</span></p>' +
-              '<p class="font-body text-xl text-on-surface-variant">' + esc(x.about) + '</p>' +
-              '<p class="font-body text-xl break-all">' + esc(x.contact) + ' · <a class="underline" href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a> · <a class="underline" href="tel:' + esc(x.phone) + '">' + esc(x.phone) + '</a>' + (x.website ? ' · <a class="underline" target="_blank" rel="noopener" href="' + esc(x.website) + '">' + esc(x.website) + '</a>' : '') + '</p>' +
-              (x.notes ? '<p class="font-body text-lg text-on-surface-variant italic">' + esc(x.notes) + '</p>' : '') +
-              '<p class="font-headline text-base uppercase tracking-[0.12em] text-on-surface-variant">' + new Date(x.at).toLocaleString() + ' · ' + esc(x.category) + ' · ' + esc(x.city) + '</p></li>';
-          }).join("") : '<li class="py-3 font-body text-xl text-on-surface-variant">No sponsor sign-ups yet.</li>';
-        }).catch(function () {});
-      }
-      document.getElementById("sponsorsCsv").addEventListener("click", function () {
-        var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
-        var rows = [["Signed up", "Tier", "Business", "Category", "City", "Website", "What they do", "Contact", "Email", "Phone", "Notes"]].concat(sponsors.map(function (x) { return [x.at, TIER[x.tier] || x.tier, x.business, x.category, x.city, x.website, x.about, x.contact, x.email, x.phone, x.notes]; }));
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv" }));
-        a.download = "tup-sponsor-signups-" + new Date().toISOString().slice(0, 10) + ".csv";
-        a.click();
-      });
-      var cards = [];
-      function loadCards() {
-        fetch("/api/cards?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d.ok) return;
-          cards = d.cards;
-          document.getElementById("cardCount").textContent = "(" + cards.length + ")";
-          document.getElementById("cardList").innerHTML = cards.length ? cards.map(function (x) {
-            return '<li class="py-3"><p class="font-headline font-black text-lg">' + esc(x.firstName + " " + x.lastName) + ' <span class="text-primary">' + esc(x.memberNo) + '</span> <span class="font-body font-normal text-xl text-on-surface-variant break-all">· ' + esc(x.email) + '</span></p><p class="font-headline text-base uppercase tracking-[0.12em] text-on-surface-variant">' + new Date(x.at).toLocaleString() + ' · ZIP ' + esc(x.zip) + '</p></li>';
-          }).join("") : '<li class="py-3 font-body text-xl text-on-surface-variant">No cards claimed yet.</li>';
-        }).catch(function () {});
-      }
-      document.getElementById("cardsCsv").addEventListener("click", function () {
-        var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
-        var rows = [["Claimed", "Member #", "First name", "Last name", "Email", "ZIP"]].concat(cards.map(function (x) { return [x.at, x.memberNo, x.firstName, x.lastName, x.email, x.zip]; }));
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv" }));
-        a.download = "tup-member-cards-" + new Date().toISOString().slice(0, 10) + ".csv";
-        a.click();
-      });
-      function load() {
-        if (!key) return;
-        loadSponsors();
-        loadReaders();
-        loadCards();
-        fetch("/api/members?admin=1", { headers: { "x-admin-key": key }, cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d.ok) { msg.textContent = d.error || "Wrong admin key."; list.innerHTML = ""; return; }
-          msg.textContent = ""; document.getElementById("memberCount").textContent = "(" + d.members.length + ")";
-          list.innerHTML = d.members.map(function (m) {
-            return '<li class="py-4 flex items-start gap-4"><div class="min-w-0 flex-1"><p class="font-headline font-black text-lg">' + esc(m.name) + '</p><p class="font-body text-xl text-on-surface-variant break-all">' + esc(m.email) + (m.website ? " · " + esc(m.website) : "") + '</p><p class="font-headline text-lg uppercase tracking-[0.15em] text-on-surface-variant mt-1">Joined ' + new Date(m.joinedAt).toLocaleDateString() + (m.city ? " · " + esc(m.city) : "") + '</p></div><button data-id="' + m.id + '" data-name="' + esc(m.name) + '" class="shrink-0 border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2.5">Remove</button></li>';
-          }).join("");
-        }).catch(function () { msg.textContent = "Couldn't load. Try again."; });
-      }
-      document.getElementById("keyForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var entered = document.getElementById("adminKey").value.trim();
-        if (entered === "admin123") {                      // Bart's reader back-way-in — NOT the staff admin key (Bart, 2026-12-10)
-          try { localStorage.setItem("tup_owner_v1", "1"); } catch (x) {}
-          location.href = "/news.html";                     // unlocked for reading on this browser; go read
-          return;
-        }
-        key = entered; try { localStorage.setItem("tup_admin_key", key); } catch (x) {} load();
-      });
-      list.addEventListener("click", function (e) {
-        var b = e.target.closest("button[data-id]"); if (!b) return;
-        if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Tap again to remove"; return; }
-        b.disabled = true; b.textContent = "Removing…";
-        fetch("/api/members?id=" + encodeURIComponent(b.dataset.id), { method: "DELETE", headers: { "x-admin-key": key } }).then(function (r) { return r.json(); }).then(function (d) { msg.textContent = d.ok ? "Removed " + b.dataset.name + "." : (d.error || "Couldn't remove."); load(); });
-      });
-      load();
-    })();
-    </script>
-
-    <footer class="tf">
-        <div class="tf-in">
-            <div class="tf-top">
-                <div class="tf-id">
-                    <a href="./index.html" class="tf-brand" aria-label="Texas United Patriots home"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff"/></svg><span>Texas United<br>Patriots</span></a>
-                    <p class="tf-tag">Faith &middot; Family &middot; Freedom</p>
-                </div>
-                <nav class="tf-nav" aria-label="Footer">
-                    <a href="./about.html">About</a>
-                    <a href="./issues.html">Issues</a>
-                    <a href="./index.html#news">News</a>
-                    <a href="./members.html">Members</a>
-                    <a href="./sponsors.html">Sponsors</a>
-                </nav>
-            </div>
-            <div class="tf-bottom">
-                <nav class="tf-legal" aria-label="Legal">
-                    <a href="./privacy.html">Privacy Policy</a>
-                    <a href="./terms.html">Terms of Service</a>
-                    <a href="./contact.html">Membership Help</a>
-                </nav>
-                <p class="tf-fine"><a href="/members-admin.html" aria-label="Copyright" style="color:inherit;text-decoration:none">&copy;</a> 2026 Texas United Patriots.</p>
-            </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-h"><h2>Free memberships</h2><div class="tools"><input class="search" data-search="free" placeholder="Search name or email" /></div></div>
+          <div id="compList"><div class="loading">Loading…</div></div>
         </div>
-    </footer>
+      </section>
 
-    <script>
-        (function () {
-            const reveals = document.querySelectorAll('.reveal');
-            const observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-            reveals.forEach(function (el) { observer.observe(el); });
-        })();
-    </script>
+      <!-- Member help -->
+      <section data-view="help" class="hidden">
+        <div class="panel" style="max-width:760px">
+          <div class="panel-h"><h2>Member sign-in help</h2></div>
+          <div class="panel-b">
+            <p style="margin-top:0;color:var(--muted)">Look up a member by the email they joined with. You'll see their devices, and you can reset their sign-in if they're stuck.</p>
+            <form id="helpForm" style="display:flex;gap:10px;flex-wrap:wrap">
+              <input id="hEmail" class="in" style="flex:1;min-width:220px" type="email" inputmode="email" autocapitalize="none" placeholder="Member's email" required />
+              <button class="btn">Look up</button>
+            </form>
+            <div id="hOut" class="help-out" style="margin-top:16px" role="status"></div>
+          </div>
+        </div>
+      </section>
 
-    <script>
-        (function () {
-            const btn = document.getElementById('mobileMenuBtn');
-            const menu = document.getElementById('mobileMenu');
-            if (!btn || !menu) return;
-            function open() {
-                menu.classList.add('open');
-                btn.setAttribute('aria-expanded', 'true');
-                btn.setAttribute('aria-label', 'Close menu');
-                document.body.style.overflow = 'hidden';
-            }
-            function close() {
-                menu.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-                btn.setAttribute('aria-label', 'Open menu');
-                document.body.style.overflow = '';
-            }
-            let lastToggle = 0;
-            btn.addEventListener('click', function () {
-                const now = Date.now();
-                if (now - lastToggle < 400) return;
-                lastToggle = now;
-                if (btn.getAttribute('aria-expanded') === 'true') close(); else open();
-            });
-            menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.style.transition = 'none'; close(); }); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') close(); });
-        })();
-    </script>
+      <!-- Sponsors -->
+      <section data-view="sponsors" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>Sponsor sign-ups</h2><div class="tools"><input class="search" data-search="sponsors" placeholder="Search" /><button class="btn ghost sm" type="button" data-csv="sponsors">Download CSV</button></div></div>
+          <div id="sponsorList"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- Readers -->
+      <section data-view="readers" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>Reader sign-ups</h2><div class="tools"><input class="search" data-search="readers" placeholder="Search" /><button class="btn ghost sm" type="button" data-csv="readers">Download CSV</button></div></div>
+          <div id="readerList"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section data-view="cards" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>2026 member cards</h2><div class="tools"><input class="search" data-search="cards" placeholder="Search" /><button class="btn ghost sm" type="button" data-csv="cards">Download CSV</button></div></div>
+          <div id="cardList"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- Directory -->
+      <section data-view="directory" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>Member directory</h2><div class="tools"><input class="search" data-search="directory" placeholder="Search" /></div></div>
+          <div id="dirList"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
 
 <script>
-        // Social share bar
-        (function () {
-            const bars = document.querySelectorAll('[data-share-bar]');
-            if (!bars.length) return;
-            const pageUrl = window.location.href;
-            const pageTitle = document.title;
-            bars.forEach(function (bar) {
-                bar.querySelectorAll('.share-btn').forEach(function (btn) {
-                    const type = btn.getAttribute('data-share');
-                    const u = encodeURIComponent(pageUrl);
-                    const t = encodeURIComponent(pageTitle);
-                    btn.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        let url = '';
-                        if (type === 'facebook') url = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
-                        else if (type === 'x') url = 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t;
-                        else if (type === 'truth') url = 'https://truthsocial.com/share?url=' + u + '&text=' + t;
-                        else if (type === 'telegram') url = 'https://t.me/share/url?url=' + u + '&text=' + t;
-                        else if (type === 'whatsapp') url = 'https://api.whatsapp.com/send?text=' + t + '%20' + u;
-                        else if (type === 'email') url = 'mailto:?subject=' + t + '&body=' + t + '%0A%0A' + u;
-                        else if (type === 'copy') {
-                            navigator.clipboard.writeText(pageUrl).then(function () {
-                                btn.classList.add('copied');
-                                const original = btn.getAttribute('title');
-                                btn.setAttribute('title', 'Link copied!');
-                                setTimeout(function () {
-                                    btn.classList.remove('copied');
-                                    btn.setAttribute('title', original);
-                                }, 1800);
-                            });
-                            return;
-                        }
-                        if (url) window.open(url, '_blank', 'noopener,width=600,height=540');
-                    });
-                });
-            });
-        })();
+(function () {
+  var KEY_STORE = "tup_admin_key";
+  var key = ""; try { key = localStorage.getItem(KEY_STORE) || ""; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var fmtDate = function (v) { if (!v) return ""; var d = new Date(v); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+  var fmtWhen = function (v) { var d = new Date(v); if (isNaN(d)) return ""; var s = (Date.now() - d) / 1000; if (s < 3600) return Math.max(1, Math.round(s / 60)) + "m ago"; if (s < 86400) return Math.round(s / 3600) + "h ago"; if (s < 86400 * 7) return Math.round(s / 86400) + "d ago"; return fmtDate(v); };
+  var data = { sponsors: [], readers: [], cards: [], directory: [], free: [] };
+  var TIER = { listing: "Sponsor Listing", featured: "Featured Sponsor", news: "News Sponsor", partner: "Presenting Partner" };
 
+  function api(path, opts) {
+    opts = opts || {}; opts.headers = Object.assign({ "x-admin-key": key }, opts.headers || {}); opts.cache = "no-store";
+    return fetch(path, opts).then(function (r) { return r.json().catch(function () { return { ok: false, error: "Server error (" + r.status + ")." }; }); });
+  }
+  var post = function (body) { return api("/api/membership", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); };
+
+  /* ── Sign in / out ── */
+  function showLogin(msg) { $("app").classList.add("hidden"); $("login").classList.remove("hidden"); $("loginErr").textContent = msg || ""; setTimeout(function () { $("adminKey").focus(); }, 50); }
+  function showApp() { $("login").classList.add("hidden"); $("app").classList.remove("hidden"); route(); loadAll(); }
+  $("pwToggle").addEventListener("click", function () { var i = $("adminKey"); var on = i.type === "password"; i.type = on ? "text" : "password"; this.textContent = on ? "Hide" : "Show"; });
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var entered = $("adminKey").value.trim();
+    if (!entered) return;
+    if (entered === "admin123") { // Bart's reader back-way-in, NOT the staff admin key (Bart, 2026-12-10)
+      try { localStorage.setItem("tup_owner_v1", "1"); } catch (x) {}
+      location.href = "/news.html"; return;
+    }
+    $("loginBtn").disabled = true; $("loginBtn").textContent = "Signing in…"; $("loginErr").textContent = "";
+    key = entered;
+    api("/api/members?admin=1").then(function (d) {
+      $("loginBtn").disabled = false; $("loginBtn").textContent = "Sign in";
+      if (!d.ok) { key = ""; $("loginErr").textContent = d.error === "Wrong admin key." ? "That password isn't right." : (d.error || "Couldn't sign in."); return; }
+      try { localStorage.setItem(KEY_STORE, key); } catch (x) {}
+      $("adminKey").value = ""; showApp();
+    }, function () { $("loginBtn").disabled = false; $("loginBtn").textContent = "Sign in"; $("loginErr").textContent = "Couldn't reach the server. Try again."; });
+  });
+  document.querySelectorAll("[data-out]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); key = ""; try { localStorage.removeItem(KEY_STORE); } catch (x) {} history.replaceState(null, "", location.pathname); showLogin("You're signed out."); }); });
+
+  /* ── Views ── */
+  var TITLES = { overview: ["Overview", "Everything at a glance"], free: ["Free memberships", "Give someone full access at no charge"], help: ["Member help", "Look up or reset a member's sign-in"], sponsors: ["Sponsors", "Businesses that signed up to sponsor"], readers: ["Reader sign-ups", "Free sign-ups from the article wall"], cards: ["Member cards", "2026 member cards claimed"], directory: ["Directory", "Member directory listings"] };
+  function route() {
+    var v = (location.hash || "#overview").slice(1); if (!TITLES[v]) v = "overview";
+    document.querySelectorAll("[data-view]").forEach(function (s) { s.classList.toggle("hidden", s.dataset.view !== v); });
+    document.querySelectorAll("#nav a[data-v]").forEach(function (a) { a.classList.toggle("on", a.dataset.v === v); });
+    $("title").textContent = TITLES[v][0]; $("subtitle").textContent = TITLES[v][1];
+    var on = document.querySelector("#nav a.on"); if (on && on.scrollIntoView && window.innerWidth <= 900) on.scrollIntoView({ inline: "center", block: "nearest" });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ── Loading ── */
+  function count(id, n) { var el = $(id); if (el) el.textContent = n == null ? "" : n; }
+  function loadAll() {
+    return Promise.all([
+      api("/api/sponsors?admin=1").then(function (d) { if (d.ok) data.sponsors = d.sponsors || []; }),
+      api("/api/readers?admin=1").then(function (d) { if (d.ok) data.readers = d.readers || []; }),
+      api("/api/cards?admin=1").then(function (d) { if (d.ok) data.cards = d.cards || []; }),
+      api("/api/members?admin=1").then(function (d) { if (d.ok) data.directory = d.members || []; else if (/admin key/i.test(d.error || "")) throw "auth"; }),
+      post({ action: "comp_list" }).then(function (d) { if (d.ok) data.free = d.comps || []; }),
+    ]).then(function () {
+      count("nSponsors", data.sponsors.length); count("nReaders", data.readers.length); count("nCards", data.cards.length); count("nDir", data.directory.length);
+      count("nFree", data.free.filter(function (x) { return x.active; }).length);
+      count("sSponsors", data.sponsors.length); count("sReaders", data.readers.length); count("sCards", data.cards.length); count("sDir", data.directory.length);
+      count("sFree", data.free.filter(function (x) { return x.active; }).length);
+      renderAll(); renderFeed();
+      post({ action: "admin_stats" }).then(function (d) { count("sPaying", d.ok && d.paying != null ? d.paying : "–"); });
+    }).catch(function (e) { if (e === "auth") { key = ""; try { localStorage.removeItem(KEY_STORE); } catch (x) {} showLogin("Your admin password changed. Sign in again."); } });
+  }
+  $("refresh").addEventListener("click", function () { var b = this; b.disabled = true; loadAll().then(function () { b.disabled = false; }, function () { b.disabled = false; }); });
+
+  /* ── Rendering ── */
+  var filters = {};
+  document.querySelectorAll("[data-search]").forEach(function (i) { i.addEventListener("input", function () { filters[i.dataset.search] = i.value.toLowerCase(); renderAll(); }); });
+  var match = function (view, parts) { var q = filters[view]; return !q || parts.join(" ").toLowerCase().indexOf(q) >= 0; };
+  function table(heads, rows, emptyMsg) {
+    if (!rows.length) return '<div class="empty">' + emptyMsg + '</div>';
+    return '<div style="overflow-x:auto"><table class="cards"><thead><tr>' + heads.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.join("") + "</tbody></table></div>";
+  }
+  function renderAll() {
+    // Free memberships
+    var fr = data.free.filter(function (x) { return match("free", [x.name, x.email, x.note]); }).map(function (x) {
+      var status = x.active ? '<span class="pill ok">Active</span>' : '<span class="pill red">Ended</span>';
+      return '<tr><td data-l="Member"><div class="t">' + esc(x.name) + '</div><div class="s">' + esc(x.email) + '</div></td>' +
+        '<td data-l="Given">' + fmtDate(x.at) + '</td><td data-l="Ends">' + (x.until ? fmtDate(x.until) : "No end date") + '</td>' +
+        '<td data-l="Note"><span class="s">' + esc(x.note || "") + '</span></td><td data-l="Status">' + status + '</td>' +
+        '<td class="act"><button class="btn danger sm" data-end="' + esc(x.email) + '">End</button></td></tr>';
+    });
+    $("compList").innerHTML = table(["Member", "Given", "Ends", "Note", "Status", ""], fr, data.free.length ? "No matches." : "No free memberships yet. Give one above.");
+    // Sponsors
+    var sp = data.sponsors.filter(function (x) { return match("sponsors", [x.business, x.contact, x.email, x.city, x.category, x.tier]); }).map(function (x) {
+      return '<tr><td data-l="Business"><div class="t">' + esc(x.business) + '</div><div class="s">' + esc(x.about) + (x.notes ? '<br><i>' + esc(x.notes) + '</i>' : '') + '</div></td>' +
+        '<td data-l="Tier"><span class="pill">' + esc(TIER[x.tier] || x.tier) + '</span></td>' +
+        '<td data-l="Contact"><div>' + esc(x.contact) + '</div><div class="s"><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a><br><a href="tel:' + esc(x.phone) + '">' + esc(x.phone) + '</a>' + (x.website ? '<br><a target="_blank" rel="noopener" href="' + esc(x.website) + '">' + esc(x.website) + '</a>' : '') + '</div></td>' +
+        '<td data-l="Where"><div>' + esc(x.city) + '</div><div class="s">' + esc(x.category) + '</div></td><td data-l="Signed up">' + fmtDate(x.at) + '</td></tr>';
+    });
+    $("sponsorList").innerHTML = table(["Business", "Tier", "Contact", "Where", "Signed up"], sp, data.sponsors.length ? "No matches." : "No sponsor sign-ups yet.");
+    // Readers
+    var rd = data.readers.filter(function (x) { return match("readers", [x.name, x.email, x.article, x.city]); }).map(function (x) {
+      return '<tr><td data-l="Reader"><div class="t">' + esc(x.name) + '</div><div class="s"><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></div></td>' +
+        '<td data-l="From"><span class="s">' + esc(x.article || x.source || "") + '</span></td><td data-l="Where">' + esc([x.city, x.zip].filter(Boolean).join(" ")) + '</td><td data-l="Signed up">' + fmtDate(x.at) + '</td></tr>';
+    });
+    $("readerList").innerHTML = table(["Reader", "Signed up from", "Where", "Date"], rd, data.readers.length ? "No matches." : "No reader sign-ups yet.");
+    // Cards
+    var cd = data.cards.filter(function (x) { return match("cards", [x.firstName, x.lastName, x.email, x.memberNo, x.zip]); }).map(function (x) {
+      return '<tr><td data-l="Member"><div class="t">' + esc(x.firstName + " " + x.lastName) + '</div><div class="s">' + esc(x.email) + '</div></td>' +
+        '<td data-l="Member #"><span class="pill">' + esc(x.memberNo) + '</span></td><td data-l="ZIP">' + esc(x.zip) + '</td><td data-l="Claimed">' + fmtDate(x.at) + '</td></tr>';
+    });
+    $("cardList").innerHTML = table(["Member", "Member #", "ZIP", "Claimed"], cd, data.cards.length ? "No matches." : "No cards claimed yet.");
+    // Directory
+    var dr = data.directory.filter(function (x) { return match("directory", [x.name, x.email, x.city, x.website]); }).map(function (m) {
+      return '<tr><td data-l="Name"><div class="t">' + esc(m.name) + '</div><div class="s">' + esc(m.description || "") + '</div></td>' +
+        '<td data-l="Contact"><div class="s">' + esc(m.email) + (m.website ? '<br>' + esc(m.website) : '') + '</div></td><td data-l="City">' + esc(m.city || "") + '</td><td data-l="Joined">' + fmtDate(m.joinedAt) + '</td>' +
+        '<td class="act"><button class="btn danger sm" data-rm="' + esc(m.id) + '" data-name="' + esc(m.name) + '">Remove</button></td></tr>';
+    });
+    $("dirList").innerHTML = table(["Name", "Contact", "City", "Joined", ""], dr, data.directory.length ? "No matches." : "No listings yet.");
+  }
+  function renderFeed() {
+    var items = []
+      .concat(data.sponsors.map(function (x) { return { at: x.at, ic: "🏢", bg: "#fff4df", t: esc(x.business) + " signed up to sponsor", s: TIER[x.tier] || x.tier, h: "#sponsors" }; }))
+      .concat(data.readers.map(function (x) { return { at: x.at, ic: "✉️", bg: "#eef2f8", t: esc(x.name) + " signed up to read", s: esc(x.email), h: "#readers" }; }))
+      .concat(data.cards.map(function (x) { return { at: x.at, ic: "🪪", bg: "#efeafd", t: esc(x.firstName + " " + x.lastName) + " claimed a member card", s: esc(x.memberNo), h: "#cards" }; }))
+      .concat(data.free.map(function (x) { return { at: x.at, ic: "🎁", bg: "#e6f5ec", t: esc(x.name) + " was given a free membership", s: esc(x.email), h: "#free" }; }))
+      .concat(data.directory.map(function (x) { return { at: x.joinedAt, ic: "📇", bg: "#e3f4f8", t: esc(x.name) + " joined the directory", s: esc(x.city || ""), h: "#directory" }; }))
+      .filter(function (x) { return x.at; }).sort(function (a, b) { return new Date(b.at) - new Date(a.at); }).slice(0, 10);
+    $("feed").innerHTML = items.length ? items.map(function (x) {
+      return '<li><span class="dot" style="background:' + x.bg + '">' + x.ic + '</span><a href="' + x.h + '" style="text-decoration:none;color:inherit;min-width:0"><div style="font-weight:600">' + x.t + '</div><div class="s" style="color:var(--muted);font-size:13px">' + x.s + '</div></a><span class="when">' + fmtWhen(x.at) + '</span></li>';
+    }).join("") : '<li class="empty" style="display:block">Nothing yet.</li>';
+  }
+
+  /* ── Free memberships ── */
+  $("compForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = $("cBtn"), out = $("cOut");
+    b.disabled = true; b.textContent = "Giving…"; out.innerHTML = "";
+    post({ action: "comp_grant", name: $("cName").value.trim(), email: $("cEmail").value.trim(), months: Number($("cLen").value), note: $("cNote").value.trim(), sendEmail: $("cSend").checked }).then(function (d) {
+      b.disabled = false; b.textContent = "Give free membership";
+      if (!d.ok) { out.innerHTML = '<div class="note bad">' + esc(d.error || "Couldn't do that.") + '</div>'; return; }
+      var end = d.until ? "until " + fmtDate(d.until) : "with no end date";
+      var mail = d.emailed ? " We emailed " + esc(d.email) + " a link to choose a password." : d.hadPassword ? " They already have a password, so they can sign in now." : " No email was sent: they can set up on the Sign in page with this email.";
+      out.innerHTML = '<div class="note ok">Done. ' + esc(d.name) + " has a free membership " + end + "." + mail + "</div>";
+      $("cName").value = ""; $("cEmail").value = ""; $("cNote").value = "";
+      loadAll();
+    }, function () { b.disabled = false; b.textContent = "Give free membership"; out.innerHTML = '<div class="note bad">Couldn\'t reach the server. Try again.</div>'; });
+  });
+  $("compList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-end]"); if (!b) return;
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tap again to end"; setTimeout(function () { if (b.isConnected && !b.disabled) { b.classList.remove("armed"); b.textContent = "End"; } }, 4000); return; }
+    b.disabled = true; b.textContent = "Ending…";
+    post({ action: "comp_revoke", email: b.dataset.end }).then(function (d) { if (!d.ok) { b.disabled = false; b.textContent = d.error || "Failed"; return; } loadAll(); });
+  });
+
+  /* ── Directory remove ── */
+  $("dirList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-rm]"); if (!b) return;
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tap again to remove"; setTimeout(function () { if (b.isConnected && !b.disabled) { b.classList.remove("armed"); b.textContent = "Remove"; } }, 4000); return; }
+    b.disabled = true; b.textContent = "Removing…";
+    api("/api/members?id=" + encodeURIComponent(b.dataset.rm), { method: "DELETE" }).then(function (d) { if (!d.ok) { b.disabled = false; b.textContent = d.error || "Failed"; return; } loadAll(); });
+  });
+
+  /* ── Member help ── */
+  function help(email, reset) {
+    var out = $("hOut"); out.innerHTML = '<p style="color:var(--muted)">' + (reset ? "Resetting…" : "Looking up…") + "</p>";
+    post({ action: "admin", email: email, reset: !!reset }).then(function (d) {
+      if (!d.ok) { out.innerHTML = '<div class="note bad">' + esc(d.error || "Couldn't look that up.") + "</div>"; return; }
+      if (!d.found) { out.innerHTML = '<div class="note bad">' + (d.member ? "Active membership, but no sign-in set up yet. They can set it up on the Sign in page with their email." : "No active membership found for that email.") + "</div>"; return; }
+      out.innerHTML = (d.reset ? '<div class="note ok" style="margin:0 0 14px">Reset done. Their password is cleared and every device is signed out. Tell them to go to texasunitedpatriots.org/sign-in.html, tap “Set up your sign-in”, enter their email, and create a new password.</div>' : "") +
+        '<div class="panel" style="padding:16px 18px"><p><b>' + esc(d.email) + '</b></p><p style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<span class="pill ' + (d.hasPassword ? "ok" : "warn") + '">Password ' + (d.hasPassword ? "set" : "not set") + '</span><span class="pill">' + d.devices.length + ' of 2 devices</span><span class="pill">' + d.swapsLeft + ' device switches left this month</span></p>' +
+        (d.devices.length ? '<ul>' + d.devices.map(function (v) { return '<li>' + esc(v.name) + ' · added ' + fmtDate(v.added) + ', last used ' + fmtDate(v.seen) + '</li>'; }).join("") + '</ul>' : "") +
+        (d.reset ? "" : '<button type="button" id="hReset" class="btn danger sm" style="margin-top:14px">Reset their sign-in</button>') + '</div>';
+      var b = $("hReset");
+      if (b) b.addEventListener("click", function () { if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tap again: clears their password and signs out all devices"; return; } help(email, true); });
+    }, function () { out.innerHTML = '<div class="note bad">Couldn\'t reach the server. Try again.</div>'; });
+  }
+  $("helpForm").addEventListener("submit", function (e) { e.preventDefault(); var em = $("hEmail").value.trim(); if (em) help(em, false); });
+
+  /* ── CSV ── */
+  var CSV = {
+    sponsors: function () { return [["Signed up", "Tier", "Business", "Category", "City", "Website", "What they do", "Contact", "Email", "Phone", "Notes"]].concat(data.sponsors.map(function (x) { return [x.at, TIER[x.tier] || x.tier, x.business, x.category, x.city, x.website, x.about, x.contact, x.email, x.phone, x.notes]; })); },
+    readers: function () { return [["Signed up", "First name", "Email", "Article", "Source", "Referrer"]].concat(data.readers.map(function (x) { return [x.at, x.name, x.email, x.article, x.source, x.referrer]; })); },
+    cards: function () { return [["Claimed", "Member #", "First name", "Last name", "Email", "ZIP"]].concat(data.cards.map(function (x) { return [x.at, x.memberNo, x.firstName, x.lastName, x.email, x.zip]; })); },
+  };
+  var NAMES = { sponsors: "tup-sponsor-signups", readers: "tup-reader-signups", cards: "tup-member-cards" };
+  document.querySelectorAll("[data-csv]").forEach(function (b) { b.addEventListener("click", function () {
+    var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var rows = CSV[b.dataset.csv]();
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv" }));
+    a.download = NAMES[b.dataset.csv] + "-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+  }); });
+
+  /* ── Start ── */
+  if (key) {
+    api("/api/members?admin=1").then(function (d) { if (d.ok) showApp(); else { try { localStorage.removeItem(KEY_STORE); } catch (x) {} key = ""; showLogin(); } }, function () { showLogin("Couldn't reach the server."); });
+  } else showLogin();
+})();
 </script>
-    <script>
-    (function () {
-      var out = document.getElementById("shOut"), form = document.getElementById("signinHelp");
-      var esc = function (t) { return String(t || "").replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
-      function call(email, reset) {
-        var key = ""; try { key = localStorage.getItem("tup_admin_key") || document.getElementById("adminKey").value.trim(); } catch (e) {}
-        out.textContent = reset ? "Resetting…" : "Looking up…";
-        return fetch("/api/membership", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": key }, body: JSON.stringify({ action: "admin", email: email, reset: !!reset }) })
-          .then(function (r) { return r.json(); }).then(function (d) {
-            if (!d.ok) { out.textContent = d.error || "Couldn't look that up."; return; }
-            if (!d.found) { out.textContent = d.member ? "Active membership, but no sign-in set up yet. She can set it up herself on the Sign in page with her email." : "No active membership found for that email."; return; }
-            out.innerHTML = (d.reset ? '<p class="text-primary font-bold">Reset done. Her password is cleared and every device is signed out. Tell her to go to texasunitedpatriots.org/sign-in.html, tap “Set up your sign-in”, enter her email, and create a new password.</p>' : "") +
-              '<p><b>' + esc(d.email) + '</b> · password ' + (d.hasPassword ? "set" : "not set") + ' · ' + d.devices.length + ' of 2 devices · ' + d.swapsLeft + ' new devices left this month</p>' +
-              '<ul class="mt-2">' + d.devices.map(function (v) { return '<li>• ' + esc(v.name) + ' (added ' + new Date(v.added).toLocaleDateString() + ', last used ' + new Date(v.seen).toLocaleDateString() + ')</li>'; }).join("") + '</ul>' +
-              (d.reset ? "" : '<button type="button" id="shReset" class="mt-4 border border-primary text-primary hover:bg-primary hover:text-white font-headline font-bold text-lg uppercase tracking-[0.15em] px-4 py-2.5">Reset her sign-in</button>');
-            var b = document.getElementById("shReset");
-            if (b) b.addEventListener("click", function () { if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Tap again: clears her password and signs out all devices"; return; } call(email, true); });
-          }, function () { out.textContent = "Couldn't reach the server. Try again."; });
-      }
-      form.addEventListener("submit", function (e) { e.preventDefault(); var em = document.getElementById("shEmail").value.trim(); if (em) call(em, false); });
-    })();
-    </script>
 </body>
 </html>

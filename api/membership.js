@@ -28,6 +28,13 @@
 //                                               email is a member's, so the form can't be used to find members.
 //   POST {action:"reset_check", token}       → is this reset link still good? (shows her email on the page)
 //   POST {action:"reset", token, password}   → save the new password and sign this device in (device rules unchanged).
+//   POST {action:"comp_grant", email, name, months, note, sendEmail} + x-admin-key → a FREE membership (Bart,
+//        2026-12-11: "a way to give someone a free membership from back here"). It's an account with no Stripe
+//        customer: id comp_<random>, acct.comp = {by:"admin", at, until (null = no end), note}. months 0 = no end.
+//        sendEmail mails her a 7-day link to choose her password (same sealed link as a reset).
+//   POST {action:"comp_list"} / {action:"comp_revoke", email} + x-admin-key → see / end free memberships. Ending
+//        one signs out her devices; the index of free memberships is comps/<email hash>.json.
+//   POST {action:"admin_stats"} + x-admin-key → paying members (Stripe active + trialing) and free memberships.
 //
 // Reset links: sealed {t:"reset", c, n, x}, good for 30 minutes and once (n must match the account's current reset).
 // At most 3 reset emails per membership per hour. Sent through Resend (RESEND_API_KEY, Rick's account; from
@@ -38,7 +45,7 @@
 // points an email at its customer. STRIPE_SECRET_KEY is Rick's restricted key, read-only on Customers, Subscriptions
 // and Checkout Sessions.
 import crypto from "node:crypto";
-import { get, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 
 const COOKIE = "tup_m";
 const MAX_AGE = 400 * 86400; // the pass lives long; it's re-verified
@@ -93,11 +100,17 @@ async function keyWorks() {
   catch (e) { keyCheck = { at: Date.now(), ok: !(e.status === 401 || e.status === 403) }; if (!keyCheck.ok) console.error("tup membership: Stripe key rejected:", e.message); }
   return keyCheck.ok;
 }
+// Free memberships (see comp_grant): live until their end date, unless ended from the back end.
+const isComp = (c) => /^comp_/.test(String(c || ""));
+const compActive = (a) => !!a?.comp && !a.comp.revoked && (!a.comp.until || now() < a.comp.until);
 async function customerIsMember(customer) {
+  if (isComp(customer)) { const cur = await loadAccount(customer); return compActive(cur?.acct); }
   const subs = await stripe(`subscriptions?customer=${encodeURIComponent(customer)}&status=all&limit=20`);
   return (subs.data || []).some((s) => LIVE.has(s.status));
 }
 async function memberCustomerForEmail(email) {
+  const own = await customerForEmail(email);
+  if (isComp(own) && (await customerIsMember(own))) return own;
   const found = await stripe(`customers?email=${encodeURIComponent(email)}&limit=10`);
   for (const c of found.data || []) if (await customerIsMember(c.id)) return c.id;
   return null;
@@ -250,6 +263,58 @@ async function sendReset(to, link) {
   });
   if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text().catch(() => "")).slice(0, 200)}`);
 }
+/* ── Free memberships (comps) ─────────────────────────────────────────────────────── */
+const WELCOME_MS = 7 * 86400 * 1000; // the set-your-password link in the welcome email
+const compPath = (email) => `comps/${emailKey(email)}.json`;
+async function listComps() {
+  const out = [];
+  let cursor;
+  do {
+    const r = await list({ prefix: "comps/", cursor, limit: 1000 });
+    for (const bl of r.blobs) { const x = await readBlob(bl.pathname).catch(() => null); if (x?.data) out.push(x.data); }
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  const t = now();
+  return out.map((x) => ({ ...x, active: !x.until || t < x.until })).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+async function payingCount() { // Stripe subscriptions that are live (active, trialing, past_due)
+  let n = 0;
+  for (const status of ["active", "trialing", "past_due"]) {
+    let after = "";
+    for (let page = 0; page < 20; page++) {
+      const r = await stripe(`subscriptions?status=${status}&limit=100${after ? `&starting_after=${after}` : ""}`);
+      n += (r.data || []).length;
+      if (!r.has_more || !r.data?.length) break;
+      after = r.data[r.data.length - 1].id;
+    }
+  }
+  return n;
+}
+async function sendWelcome(to, name, link, until) {
+  const first = esc(name.split(/\s+/)[0] || "there");
+  const term = until ? `through ${new Date(until).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Chicago" })}` : "with no end date";
+  const text = `Texas United Patriots\n\nHi ${name.split(/\s+/)[0] || "there"},\n\nYou've been given a free membership to Texas United Patriots, ${term}. Every story, every morning, no charge.\n\nOpen this link to choose your password (it works for 7 days):\n\n${link}\n\nAfter that, sign in any time at texasunitedpatriots.org/sign-in.html with this email and your password, on up to 2 devices at a time. The TX Patriots app counts as one.\n\nTexas United Patriots · texasunitedpatriots.org`;
+  const html = `<!doctype html><html><body style="margin:0;background:#f1f5fb;font-family:Arial,Helvetica,sans-serif;color:#0b1b33">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5fb;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-top:5px solid #bf0a30">
+<tr><td style="background:#002868;color:#fff;padding:18px 24px;font:900 20px Georgia,serif;letter-spacing:.02em;text-transform:uppercase">&#9733; Texas United Patriots</td></tr>
+<tr><td style="padding:28px 24px 8px"><h1 style="margin:0 0 12px;font:900 26px Georgia,serif;color:#002868">Your free membership is ready</h1>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.55">Hi ${first}, you've been given a free membership to Texas United Patriots, ${esc(term)}. Every story, every morning, no charge.</p>
+<p style="margin:0 0 22px;font-size:16px;line-height:1.55">Tap the button to choose your password. The link works for 7 days.</p>
+<p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#bf0a30;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:15px 26px">Choose my password</a></p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#475569">After that, sign in any time with this email and your password, on up to 2 devices at a time. The TX Patriots app counts as one.</p></td></tr>
+<tr><td style="padding:16px 24px 22px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom &middot; texasunitedpatriots.org</td></tr>
+</table></td></tr></table></body></html>`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: process.env.RESEND_FROM || "Texas United Patriots <no-reply@texasunitedpatriots.org>", reply_to: "hello@texasunitedpatriots.org", to: [to], subject: "Your free Texas United Patriots membership", text, html }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text().catch(() => "")).slice(0, 200)}`);
+}
+const esc = (t) => String(t || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+
 function readReset(token) {
   const tk = unseal(token);
   return tk && tk.t === "reset" && typeof tk.c === "string" && typeof tk.n === "string" && now() <= tk.x ? tk : null;
@@ -413,6 +478,55 @@ export default async function handler(req, res) {
       const p = readPass(req);
       if (p?.c === tk.c && p.d && r.acct.devices.some((d) => d.id === p.d)) return res.json({ ok: true, member: true, email: r.acct.email, reset: true });
       return joinDevice(req, res, tk.c, { reset: true });
+    }
+
+    if (action === "comp_grant" || action === "comp_list" || action === "comp_revoke" || action === "admin_stats") {
+      if (!isAdmin(req)) return res.status(401).json({ ok: false, error: "Not allowed." });
+      if (action === "comp_list") return res.json({ ok: true, comps: await listComps() });
+      if (action === "admin_stats") {
+        const [paying, comps] = await Promise.all([payingCount().catch(() => null), listComps()]);
+        return res.json({ ok: true, paying, comps: comps.filter((x) => x.active).length });
+      }
+      const email = cleanEmail(b.email);
+      if (!okEmail(email)) return res.status(400).json({ ok: false, error: "Enter a real email address." });
+      const existing = await customerForEmail(email);
+      if (action === "comp_revoke") {
+        if (!isComp(existing)) return res.status(404).json({ ok: false, error: "That email doesn't have a free membership." });
+        await update(existing, (acct) => { if (acct.comp) acct.comp.revoked = new Date().toISOString(); acct.devices = []; acct.reset = null; });
+        await del(compPath(email)).catch(() => {});
+        return res.json({ ok: true });
+      }
+      // comp_grant
+      const name = String(b.name || "").trim().slice(0, 80);
+      if (!name) return res.status(400).json({ ok: false, error: "Enter their name." });
+      const months = [0, 1, 3, 6, 12].includes(Number(b.months)) ? Number(b.months) : 12;
+      const note = String(b.note || "").trim().slice(0, 200);
+      const paying = (existing && !isComp(existing) && (await customerIsMember(existing).catch(() => false))) ? existing : await (async () => {
+        const found = await stripe(`customers?email=${encodeURIComponent(email)}&limit=10`);
+        for (const cu of found.data || []) if (await customerIsMember(cu.id)) return cu.id;
+        return null;
+      })();
+      if (paying) return res.status(409).json({ ok: false, error: "That email already has a paid membership, so it doesn't need a free one." });
+      const at = new Date().toISOString(), until = months ? now() + months * 30 * 86400 * 1000 : null;
+      const comp = { by: "admin", at, until, note };
+      const c = isComp(existing) ? existing : `comp_${crypto.randomBytes(10).toString("hex")}`;
+      const send = b.sendEmail !== false && !!process.env.RESEND_API_KEY;
+      const welcome = send ? { n: crypto.randomBytes(12).toString("base64url"), x: now() + WELCOME_MS } : null;
+      const cur = await loadAccount(c);
+      let acct;
+      if (cur) {
+        acct = (await update(c, (a) => { a.comp = comp; a.name = name; if (welcome && !a.pw) a.reset = welcome; })).acct;
+      } else {
+        acct = { c, email, name, pw: null, devices: [], adds: [], fails: [], created: at, comp, reset: welcome };
+        await saveAccount(acct, null);
+      }
+      await put(compPath(email), JSON.stringify({ c, email, name, at, until, note }), opts({ allowOverwrite: true }));
+      let emailed = false;
+      if (welcome && !acct.pw) {
+        const link = `${SITE}/sign-in.html?reset=${encodeURIComponent(seal({ t: "reset", c, n: welcome.n, x: welcome.x }))}`;
+        try { await sendWelcome(email, name, link, until); emailed = true; } catch (e) { console.error("tup comp welcome:", e.message); }
+      }
+      return res.json({ ok: true, email, name, until, emailed, hadPassword: !!acct.pw });
     }
 
     if (action === "admin") {
