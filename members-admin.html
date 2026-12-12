@@ -194,6 +194,7 @@
     <nav class="nav" id="nav">
       <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a>
       <a href="#free" data-v="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>Free memberships<span class="n" id="nFree"></span></a>
+      <a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Email sign-ups</a>
       <a href="#help" data-v="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Member help</a>
       <a href="#sponsors" data-v="sponsors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Sponsors<span class="n" id="nSponsors"></span></a>
       <a href="#readers" data-v="readers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>Reader sign-ups<span class="n" id="nReaders"></span></a>
@@ -233,6 +234,7 @@
             <div class="panel-h"><h2>Quick actions</h2></div>
             <div class="panel-b stack">
               <a class="btn wide" href="#free">Give a free membership</a>
+              <a class="btn ghost wide" href="#email">Email sign-ups: membership is open</a>
               <a class="btn ghost wide" href="#help">Help a member sign in</a>
               <a class="btn ghost wide" href="#sponsors">See sponsor sign-ups</a>
             </div>
@@ -273,6 +275,47 @@
           <div class="panel-h"><h2>Free memberships</h2><div class="tools"><input class="search" data-search="free" placeholder="Search name or email" /></div></div>
           <div id="compList"><div class="loading">Loading…</div></div>
         </div>
+      </section>
+
+      <!-- Email sign-ups (Bart, 2026-12-11: "a way to mass email existing signups to tell them membership is now open") -->
+      <section data-view="email" class="hidden">
+        <div class="two">
+          <div class="panel">
+            <div class="panel-h"><h2>Write the email</h2></div>
+            <form id="bForm" class="panel-b stack" onsubmit="return false">
+              <div><label class="f" for="bSubject">Subject</label><input id="bSubject" class="in" maxlength="150" value="Texas United Patriots membership is now open" /></div>
+              <div><label class="f" for="bMsg">Message <span style="font-weight:400;color:var(--muted)">(starts with "Hi [first name]," and ends with a Become a member button)</span></label>
+                <textarea id="bMsg" class="in" rows="9">Membership in Texas United Patriots is now open, and we'd love to have you.
+
+Members get every story, every morning: Texas news told by Texans, with faith, family and freedom first, plus members-only briefings.
+
+Try it free for 7 days, then $2.99 a month. Cancel anytime.</textarea></div>
+              <div><label class="f" for="bAddr">Your mailing address <span style="font-weight:400;color:var(--muted)">(required by law in this kind of email; a P.O. box is fine)</span></label><input id="bAddr" class="in" maxlength="200" placeholder="P.O. Box 123, San Antonio, TX 78201" /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="bPreview">Preview</button></div>
+              <div style="border-top:1px solid var(--line);padding-top:14px">
+                <label class="f" for="bTest">Send a test to yourself first</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="bTest" class="in" style="flex:1;min-width:200px" type="email" inputmode="email" autocapitalize="none" placeholder="your@email.com" /><button type="button" class="btn ghost" id="bTestBtn">Send test</button></div>
+              </div>
+              <div id="bOut" role="status"></div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-h"><h2>Who gets it</h2></div>
+            <div class="panel-b stack">
+              <div id="bOne" class="hidden note ok" style="margin:0"></div>
+              <div id="bLists" class="stack">
+              <label class="check"><input type="checkbox" data-list="readers" checked /> <span><b>Reader sign-ups</b>: people who gave their name and email to join</span></label>
+              <label class="check"><input type="checkbox" data-list="directory" checked /> <span><b>Directory listings</b></span></label>
+              <label class="check"><input type="checkbox" data-list="cards" /> <span><b>Member card holders</b></span></label>
+              <label class="check"><input type="checkbox" data-list="sponsors" /> <span><b>Sponsor sign-ups</b></span></label>
+              </div>
+              <div id="bAud" class="panel" style="padding:14px 16px;background:#f8fafc"><span class="s" style="color:var(--muted)">Counting…</span></div>
+              <p style="margin:0;font-size:13px;color:var(--muted)">Left out automatically: paying members, free members, anyone who unsubscribed, and anyone who already got this announcement. Nobody gets it twice. Every email has an unsubscribe link.</p>
+              <button type="button" class="btn wide" id="bSend" disabled>Send</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel hidden" id="bPrevBox" style="margin-top:16px"><div class="panel-h"><h2>Preview</h2><div class="tools"><button type="button" class="btn ghost sm" id="bPrevClose">Close</button></div></div><iframe id="bFrame" title="Email preview" style="width:100%;height:640px;border:0;display:block"></iframe></div>
       </section>
 
       <!-- Member help -->
@@ -326,6 +369,21 @@
   </main>
 </div>
 
+<!-- Read the email before it sends, like the RSM back end (Bart, 2026-12-11) -->
+<div id="sendModal" class="hidden" style="position:fixed;inset:0;z-index:50;background:rgba(11,27,51,.6);display:grid;place-items:center;padding:16px">
+  <div style="background:#fff;border-radius:14px;width:100%;max-width:680px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)">
+      <div style="font:700 18px Oswald,sans-serif;text-transform:uppercase;margin-bottom:10px">Read it before it sends</div>
+      <div style="font-size:14px;line-height:1.7"><b style="display:inline-block;width:70px;color:var(--muted)">From</b><span id="mFrom"></span><br><b style="display:inline-block;width:70px;color:var(--muted)">To</b><span id="mTo"></span><br><b style="display:inline-block;width:70px;color:var(--muted)">Subject</b><span id="mSubj"></span></div>
+    </div>
+    <iframe id="mFrame" title="The email" style="flex:1;min-height:320px;height:52vh;border:0;background:#f1f5fb"></iframe>
+    <div style="padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+      <button type="button" class="btn ghost" id="mCancel">Cancel</button>
+      <button type="button" class="btn" id="mYes">Yes, send it</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var KEY_STORE = "tup_admin_key";
@@ -367,7 +425,7 @@
   document.querySelectorAll("[data-out]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); key = ""; try { localStorage.removeItem(KEY_STORE); } catch (x) {} history.replaceState(null, "", location.pathname); showLogin("You're signed out."); }); });
 
   /* ── Views ── */
-  var TITLES = { overview: ["Overview", "Everything at a glance"], free: ["Free memberships", "Give someone full access at no charge"], help: ["Member help", "Look up or reset a member's sign-in"], sponsors: ["Sponsors", "Businesses that signed up to sponsor"], readers: ["Reader sign-ups", "Free sign-ups from the article wall"], cards: ["Member cards", "2026 member cards claimed"], directory: ["Directory", "Member directory listings"] };
+  var TITLES = { overview: ["Overview", "Everything at a glance"], free: ["Free memberships", "Give someone full access at no charge"], email: ["Email sign-ups", "Tell people who signed up that membership is open"], help: ["Member help", "Look up or reset a member's sign-in"], sponsors: ["Sponsors", "Businesses that signed up to sponsor"], readers: ["Reader sign-ups", "Free sign-ups from the article wall"], cards: ["Member cards", "2026 member cards claimed"], directory: ["Directory", "Member directory listings"] };
   function route() {
     var v = (location.hash || "#overview").slice(1); if (!TITLES[v]) v = "overview";
     document.querySelectorAll("[data-view]").forEach(function (s) { s.classList.toggle("hidden", s.dataset.view !== v); });
@@ -427,7 +485,7 @@
     // Readers
     var rd = data.readers.filter(function (x) { return match("readers", [x.name, x.email, x.article, x.city]); }).map(function (x) {
       return '<tr><td data-l="Reader"><div class="t">' + esc(x.name) + '</div><div class="s"><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></div></td>' +
-        '<td data-l="From"><span class="s">' + esc(x.article || x.source || "") + '</span></td><td data-l="Where">' + esc([x.city, x.zip].filter(Boolean).join(" ")) + '</td><td data-l="Signed up">' + fmtDate(x.at) + '</td>' + '<td class="act"><button class="btn danger sm" data-del="readers" data-key="' + esc(x._key) + '">Delete</button></td>' + '</tr>';
+        '<td data-l="From"><span class="s">' + esc(x.article || x.source || "") + '</span></td><td data-l="Where">' + esc([x.city, x.zip].filter(Boolean).join(" ")) + '</td><td data-l="Signed up">' + fmtDate(x.at) + '</td>' + '<td class="act"><button class="btn ghost sm" data-mail="' + esc(x.email) + '" data-name="' + esc(x.name) + '">Email</button> <button class="btn danger sm" data-del="readers" data-key="' + esc(x._key) + '">Delete</button></td>' + '</tr>';
     });
     $("readerList").innerHTML = table(["Reader", "Signed up from", "Where", "Date", ""], rd, data.readers.length ? "No matches." : "No reader sign-ups yet.");
     // Cards
@@ -440,20 +498,20 @@
     var dr = data.directory.filter(function (x) { return match("directory", [x.name, x.email, x.city, x.website]); }).map(function (m) {
       return '<tr><td data-l="Name"><div class="t">' + esc(m.name) + '</div><div class="s">' + esc(m.description || "") + '</div></td>' +
         '<td data-l="Contact"><div class="s">' + esc(m.email) + (m.website ? '<br>' + esc(m.website) : '') + '</div></td><td data-l="City">' + esc(m.city || "") + '</td><td data-l="Joined">' + fmtDate(m.joinedAt) + '</td>' +
-        '<td class="act"><button class="btn danger sm" data-rm="' + esc(m.id) + '" data-name="' + esc(m.name) + '">Remove</button></td></tr>';
+        '<td class="act"><button class="btn ghost sm" data-mail="' + esc(m.email) + '" data-name="' + esc(m.name) + '">Email</button> <button class="btn danger sm" data-rm="' + esc(m.id) + '" data-name="' + esc(m.name) + '">Remove</button></td></tr>';
     });
     $("dirList").innerHTML = table(["Name", "Contact", "City", "Joined", ""], dr, data.directory.length ? "No matches." : "No listings yet.");
   }
   function renderFeed() {
     var items = []
-      .concat(data.sponsors.map(function (x) { return { at: x.at, ic: "🏢", bg: "#fff4df", t: esc(x.business) + " signed up to sponsor", s: TIER[x.tier] || x.tier, h: "#sponsors" }; }))
-      .concat(data.readers.map(function (x) { return { at: x.at, ic: "✉️", bg: "#eef2f8", t: esc(x.name) + " signed up to read", s: esc(x.email), h: "#readers" }; }))
-      .concat(data.cards.map(function (x) { return { at: x.at, ic: "🪪", bg: "#efeafd", t: esc(x.firstName + " " + x.lastName) + " claimed a member card", s: esc(x.memberNo), h: "#cards" }; }))
-      .concat(data.free.map(function (x) { return { at: x.at, ic: "🎁", bg: "#e6f5ec", t: esc(x.name) + " was given a free membership", s: esc(x.email), h: "#free" }; }))
-      .concat(data.directory.map(function (x) { return { at: x.joinedAt, ic: "📇", bg: "#e3f4f8", t: esc(x.name) + " joined the directory", s: esc(x.city || ""), h: "#directory" }; }))
+      .concat(data.sponsors.map(function (x) { return { at: x.at, ic: "🏢", bg: "#fff4df", t: esc(x.business) + " signed up to sponsor", s: TIER[x.tier] || x.tier, h: "#sponsors", k: "sponsors", key: x._key }; }))
+      .concat(data.readers.map(function (x) { return { at: x.at, ic: "✉️", bg: "#eef2f8", t: esc(x.name) + " signed up to read", s: esc(x.email), h: "#readers", k: "readers", key: x._key }; }))
+      .concat(data.cards.map(function (x) { return { at: x.at, ic: "🪪", bg: "#efeafd", t: esc(x.firstName + " " + x.lastName) + " claimed a member card", s: esc(x.memberNo), h: "#cards", k: "cards", key: x._key }; }))
+      .concat(data.free.map(function (x) { return { at: x.at, ic: "🎁", bg: "#e6f5ec", t: esc(x.name) + " was given a free membership", s: esc(x.email), h: "#free", k: "free", key: x.email }; }))
+      .concat(data.directory.map(function (x) { return { at: x.joinedAt, ic: "📇", bg: "#e3f4f8", t: esc(x.name) + " joined the directory", s: esc(x.city || ""), h: "#directory", k: "directory", key: x.id }; }))
       .filter(function (x) { return x.at; }).sort(function (a, b) { return new Date(b.at) - new Date(a.at); }).slice(0, 10);
     $("feed").innerHTML = items.length ? items.map(function (x) {
-      return '<li><span class="dot" style="background:' + x.bg + '">' + x.ic + '</span><a href="' + x.h + '" style="text-decoration:none;color:inherit;min-width:0"><div style="font-weight:600">' + x.t + '</div><div class="s" style="color:var(--muted);font-size:13px">' + x.s + '</div></a><span class="when">' + fmtWhen(x.at) + '</span></li>';
+      return '<li><span class="dot" style="background:' + x.bg + '">' + x.ic + '</span><a href="' + x.h + '" style="text-decoration:none;color:inherit;min-width:0"><div style="font-weight:600">' + x.t + '</div><div class="s" style="color:var(--muted);font-size:13px">' + x.s + '</div></a><span class="when">' + fmtWhen(x.at) + (x.key ? '<br><button type="button" class="btn danger sm" style="margin-top:6px" data-fdel="' + x.k + '" data-key="' + esc(x.key) + '">' + (x.k === "free" ? "End" : "Delete") + '</button>' : "") + '</span></li>';
     }).join("") : '<li class="empty" style="display:block">Nothing yet.</li>';
   }
 
@@ -494,6 +552,95 @@
     b.disabled = true; b.textContent = "Deleting…";
     api("/api/" + b.dataset.del + "?key=" + encodeURIComponent(b.dataset.key), { method: "DELETE" }).then(function (d) { if (!d.ok) { b.disabled = false; b.textContent = d.error || "Failed"; return; } loadAll(); });
   }); });
+
+  /* ── Delete straight from Latest activity (Bart, 2026-12-11: "needs to be a way to delete from here too") ── */
+  $("feed").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-fdel]"); if (!b) return;
+    var word = b.dataset.fdel === "free" ? "end" : "delete";
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tap again to " + word; setTimeout(function () { if (b.isConnected && !b.disabled) { b.classList.remove("armed"); b.textContent = word === "end" ? "End" : "Delete"; } }, 4000); return; }
+    b.disabled = true; b.textContent = word === "end" ? "Ending…" : "Deleting…";
+    var k = b.dataset.fdel, key = b.dataset.key, req;
+    if (k === "free") req = post({ action: "comp_revoke", email: key });
+    else if (k === "directory") req = api("/api/members?id=" + encodeURIComponent(key), { method: "DELETE" });
+    else req = api("/api/" + k + "?key=" + encodeURIComponent(key), { method: "DELETE" });
+    req.then(function (d) { if (!d.ok) { b.disabled = false; b.textContent = d.error || "Failed"; return; } loadAll(); });
+  });
+
+  /* ── Email sign-ups ── */
+  var CAMPAIGN = "membership-open", aud = null, shown = false;
+  try { $("bAddr").value = localStorage.getItem("tup_mail_addr") || ""; $("bTest").value = localStorage.getItem("tup_test_email") || ""; } catch (x) {}
+  $("bAddr").addEventListener("change", function () { try { localStorage.setItem("tup_mail_addr", this.value.trim()); } catch (x) {} });
+  var lists = function () { return [].slice.call(document.querySelectorAll("[data-list]")).filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.list; }); };
+  var one = null; // { email, name } when emailing one person
+  function setOne(p) {
+    one = p;
+    $("bLists").classList.toggle("hidden", !!p); $("bOne").classList.toggle("hidden", !p);
+    if (p) $("bOne").innerHTML = 'Emailing just <b>' + esc(p.name || p.email) + '</b> (' + esc(p.email) + '). <a href="#email" id="bAll" style="color:inherit">Email everyone instead</a>';
+    var a = $("bAll"); if (a) a.addEventListener("click", function (e) { e.preventDefault(); setOne(null); loadAudience(); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-mail]"); if (!b) return;
+    setOne({ email: b.dataset.mail, name: b.dataset.name }); shown = true; $("bOut").innerHTML = "";
+    location.hash = "#email"; loadAudience();
+  });
+  var bcast = function (body) { return api("/api/broadcast", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ campaign: CAMPAIGN, lists: one ? [] : lists(), to: one ? one.email : undefined, toName: one ? one.name : undefined, subject: $("bSubject").value, message: $("bMsg").value, address: $("bAddr").value }, body)) }); };
+  var bSend = $("bSend");
+  function setSend() { bSend.classList.remove("armed"); bSend.disabled = !aud || !aud.count; bSend.textContent = !aud ? "Send" : aud.count ? "Send to " + aud.count + (aud.count === 1 ? " person" : " people") : "Nobody to send to"; }
+  function loadAudience() {
+    aud = null; setSend(); $("bAud").innerHTML = '<span style="color:var(--muted)">Counting…</span>';
+    bcast({ action: "audience" }).then(function (d) {
+      if (!d.ok) { $("bAud").innerHTML = '<span style="color:var(--red)">' + esc(d.error || "Couldn't count.") + "</span>"; return; }
+      aud = d; setSend();
+      var sk = d.skipped, bits = [];
+      if (sk.member) bits.push(sk.member + " already paying"); if (sk.free) bits.push(sk.free + " free members"); if (sk.unsubscribed) bits.push(sk.unsubscribed + " unsubscribed"); if (sk.already) bits.push(sk.already + " already sent");
+      $("bAud").innerHTML = '<div style="font:700 28px/1 Oswald,sans-serif">' + d.count + '</div><div style="color:var(--muted);font-size:13px;margin:4px 0 8px">will get it' + (bits.length ? " · left out: " + bits.join(", ") : "") + '</div>' +
+        (d.people.length ? '<details><summary style="cursor:pointer;font-weight:600;font-size:13px">See who</summary><ul style="margin:8px 0 0;padding-left:18px;font-size:13px;max-height:220px;overflow:auto">' + d.people.map(function (p) { return "<li>" + esc(p.name || "(no name)") + " · " + esc(p.email) + "</li>"; }).join("") + "</ul></details>" : "");
+    }, function () { $("bAud").innerHTML = '<span style="color:var(--red)">Couldn\'t reach the server.</span>'; });
+  }
+  document.querySelectorAll("[data-list]").forEach(function (c) { c.addEventListener("change", loadAudience); });
+  window.addEventListener("hashchange", function () { if (location.hash === "#email" && !shown) { shown = true; loadAudience(); } });
+  if (location.hash === "#email") { shown = true; setTimeout(loadAudience, 400); }
+  var bOut = function (ok, msg) { $("bOut").innerHTML = '<div class="note ' + (ok ? "ok" : "bad") + '">' + esc(msg) + "</div>"; };
+  $("bPreview").addEventListener("click", function () {
+    var first = (aud && aud.people[0]) || {};
+    bcast({ action: "preview", previewName: first.name, previewEmail: first.email }).then(function (d) { if (!d.ok) return bOut(false, d.error || "Couldn't preview."); $("bPrevBox").classList.remove("hidden"); $("bFrame").srcdoc = d.html; $("bPrevBox").scrollIntoView({ behavior: "smooth" }); });
+  });
+  $("bPrevClose").addEventListener("click", function () { $("bPrevBox").classList.add("hidden"); });
+  $("bTestBtn").addEventListener("click", function () {
+    var b = this, to = $("bTest").value.trim(); if (!to) return bOut(false, "Enter your email for the test.");
+    try { localStorage.setItem("tup_test_email", to); localStorage.setItem("tup_mail_addr", $("bAddr").value.trim()); } catch (x) {}
+    b.disabled = true; b.textContent = "Sending…";
+    bcast({ action: "send", test: to }).then(function (d) { b.disabled = false; b.textContent = "Send test"; d.ok ? bOut(true, "Test sent to " + to + ". Check your inbox (and spam)." ) : bOut(false, d.error || "Couldn't send the test."); }, function () { b.disabled = false; b.textContent = "Send test"; bOut(false, "Couldn't reach the server."); });
+  });
+  function closeModal() { $("sendModal").classList.add("hidden"); document.body.style.overflow = ""; }
+  $("mCancel").addEventListener("click", closeModal);
+  $("sendModal").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+  bSend.addEventListener("click", function () {
+    if (!aud || !aud.count) return;
+    if ($("bAddr").value.trim().length < 10) return bOut(false, "Add your mailing address first. The law requires one in every promotional email.");
+    try { localStorage.setItem("tup_mail_addr", $("bAddr").value.trim()); } catch (x) {}
+    var first = aud.people[0] || {};
+    bSend.disabled = true; bSend.textContent = "Opening…";
+    bcast({ action: "preview", previewName: first.name, previewEmail: first.email }).then(function (d) {
+      setSend();
+      if (!d.ok) return bOut(false, d.error || "Couldn't build the email.");
+      $("mFrom").textContent = d.from;
+      $("mTo").innerHTML = aud.count === 1 ? esc((first.name ? first.name + " <" + first.email + ">" : first.email)) : "<b>" + aud.count + " people</b> (each gets their own copy with their first name; shown here as " + esc(first.name || first.email) + ")";
+      $("mSubj").textContent = $("bSubject").value;
+      $("mFrame").srcdoc = d.html;
+      $("mYes").disabled = false; $("mYes").textContent = aud.count === 1 ? "Yes, send it" : "Yes, send to " + aud.count + " people";
+      $("sendModal").classList.remove("hidden"); document.body.style.overflow = "hidden";
+    }, function () { setSend(); bOut(false, "Couldn't reach the server."); });
+  });
+  $("mYes").addEventListener("click", function () {
+    var b = this; b.disabled = true; b.textContent = "Sending…";
+    bcast({ action: "send", confirm: aud.count }).then(function (d) {
+      closeModal();
+      if (d.ok) bOut(true, "Sent to " + d.sent + (d.sent === 1 ? " person." : " people.")); else bOut(false, d.error || "Couldn't send.");
+      if (d.ok && one) setOne(null);
+      loadAudience();
+    }, function () { closeModal(); bOut(false, "Couldn't reach the server. Check before sending again: some may have gone out."); loadAudience(); });
+  });
 
   /* ── Member help ── */
   function help(email, reset) {
