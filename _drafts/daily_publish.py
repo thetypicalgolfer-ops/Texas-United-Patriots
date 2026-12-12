@@ -256,6 +256,8 @@ def main():
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--indexnow-key-file")
     ap.add_argument("--push-key-file")  # breaking-news alert for the lead story (2026-12-10); see api/push.js
+    ap.add_argument("--by", default="the TUP daily news job")  # who published, for the commit message; the cloud backup
+                                                                # passes "the TUP cloud backup" so the Deck can tell (2026-12-12)
     o = ap.parse_args()
     paths = sorted(glob.glob(f"_drafts/daily/{o.date}/[12]-*.json"))
     errs, arts = validate(paths)
@@ -322,7 +324,7 @@ def main():
         print("BUILT (not pushed): " + a1["title"] + " | " + a2["title"] + kept); return
     run(["git", "add", "--"] + changed)
     run(["git", "-c", "user.name=thetypicalgolfer-ops", "-c", "user.email=thetypicalgolfer@gmail.com", "commit", "-q", "-m",
-         f"News (daily): {a1['title'].strip()} / {a2['title'].strip()}\n\nPublished automatically by the TUP daily news job (Bart, 2026-12-04)."])
+         f"News (daily): {a1['title'].strip()} / {a2['title'].strip()}\n\nPublished automatically by {o.by} (Bart, 2026-12-04)."])
     sha = run(["git", "rev-parse", "--short", "HEAD"]).strip()
     run(["git", "push", "-q", "origin", "HEAD:main"])
     live = False
