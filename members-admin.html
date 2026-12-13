@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <!-- TUP back end, rebuilt 2026-12-11 (Bart: "this backend has to look waaaay better like a professional backend and I
      also want a way to give someone a free membership from back here"). Same admin key (ADMIN_KEY) and the same APIs;
-     the key box is a sign-in screen now and disappears once you're in. Typing admin123 there still unlocks reading on
-     this browser (Bart's back way in, 2026-12-10). -->
+     the key box is a sign-in screen now and disappears once you're in. The reader back way in that used to live
+     here was removed 2026-12-13 at Bart's word. -->
 <style>
   :root { --navy:#002868; --ink:#0b1b33; --red:#bf0a30; --red-d:#9b0827; --bg:#f3f5f9; --card:#fff; --line:#e3e8f0; --muted:#5b6b82; --ok:#0f7b45; --ok-bg:#e6f5ec; --warn:#9a5b00; --warn-bg:#fff4df; --r:12px; }
   * { box-sizing:border-box; }
@@ -409,10 +409,6 @@ Try it free for 7 days, then $2.99 a month. Cancel anytime.</textarea></div>
     e.preventDefault();
     var entered = $("adminKey").value.trim();
     if (!entered) return;
-    if (entered === "admin123") { // Bart's reader back-way-in, NOT the staff admin key (Bart, 2026-12-10)
-      try { localStorage.setItem("tup_owner_v1", "1"); } catch (x) {}
-      location.href = "/news.html"; return;
-    }
     $("loginBtn").disabled = true; $("loginBtn").textContent = "Signing in…"; $("loginErr").textContent = "";
     key = entered;
     api("/api/members?admin=1").then(function (d) {
