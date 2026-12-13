@@ -1,0 +1,65 @@
+{
+ "slug": "ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas",
+ "label": "State Sovereignty",
+ "read": 4,
+ "img": "ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas",
+ "alt": "A tangled mass of blue, white and red network cables in a computer equipment rack",
+ "title": "Hackers Hit State Payroll Systems in a Dozen States. Here's What the White House Is Ordering",
+ "dek": "AI-powered cyberattacks knocked out government payroll and unemployment systems, and a new White House memo ties some federal grants to basic security rules for states.",
+ "desc": "Cyberattacks hit payroll and unemployment systems in more than a dozen states, and a December 11, 2026 White House memo ties some federal grants to security rules. What it means for Texas.",
+ "lead": "Cyberattacks hit the computers that pay state workers and send unemployment checks in more than a dozen states this week. The White House answered on Friday with a memo that reaches all the way down to state governments.",
+ "body": [
+  [
+   "What Happened This Week",
+   "Hackers hit state government computers hard this week. The Associated Press reported that \"Cyberattacks impacted government payroll and unemployment insurance benefit systems in more than a dozen states this week.\" That means the systems that pay state workers and send checks to laid-off workers were disrupted.\n\nMaryland's governor declared a state of emergency on Friday, December 11, 2026, in response to the outage. The AP also reported that Apple, JPMorgan Chase and Microsoft had systems go down last month, that the National Security Agency temporarily lost access to an internal system for classified communications, and that an unclassified CIA system that handles open-source intelligence was breached. The reports do not list which states were hit, so we cannot say whether Texas systems were affected."
+  ],
+  [
+   "What the President Ordered",
+   "On Friday, the AP reported, the president \"directed his administration Friday to require states that receive some federal grants to follow basic security protocols.\" The order is a White House document called National Security Presidential Memorandum 19, titled \"Strengthening American Cybersecurity in the Era of Super Intelligence.\"\n\nThe memo sets deadlines for federal agencies. Within 30 days they must build an inventory of their systems that face the internet. Within 90 days they must complete a risk assessment of each system. Outdated systems must be removed or replaced within 12 months. Each agency must name a senior official to act as its point person within 15 days.\n\nThe part that touches the states says the government must review its funding programs for preparedness, resilience and cybersecurity, and \"condition funding from such programs on the adoption of minimum, risk-based cybersecurity practices.\" The memo also tells agencies to use advanced AI tools to shore up their own defenses and upgrade older technology. A senior administration official told reporters the administration wants to make sure AI companies \"don't face antitrust scrutiny\" for sharing safety information."
+  ],
+  [
+   "Why AI Is Part of the Story",
+   "The AP reports that the memo points to the growing power of artificial intelligence, which has made cyberattacks and system outages worse. The same tools that help defenders find weak spots can help attackers find them too. That is why the order tells agencies to fight AI with AI, and to look at whether some systems should be disconnected from the internet altogether.\n\nThe order cites an earlier executive order from June 2, 2026, which set up a clearinghouse to find and fix software weaknesses with help from AI companies and the owners of critical infrastructure."
+  ],
+  [
+   "What It Means for Texas and Texans",
+   "Texas runs its own payroll, its own unemployment system and its own benefit programs, and every one of them is a target. When those systems go down, it is state workers, teachers, troopers and laid-off Texans who feel it first. Texans also pay for these systems, so we have a right to expect them to be locked down.\n\nThere is a fair question here too. Federal grants with strings attached have long been a way for Washington to push rules onto the states. Some will ask whether tying money to federal security rules gives Washington more control over how Texas runs its own government. Others will answer that minimum standards are a small price when a single hack can freeze paychecks. The memo says its funding steps are \"subject to the availability of appropriations,\" and the details are still to be written, so the Texas Legislature has time to watch closely.\n\nThe 2027 session starts January 12. That is the time for lawmakers to ask how Texas agencies keep their systems safe, what Texas would have to do to keep its federal grants, and whether our state already meets the standards the White House is asking for."
+  ],
+  [
+   "What You Can Do",
+   "Call your state representative and your state senator. Ask them two plain questions: are Texas payroll and unemployment systems protected, and will the state keep its own control over how it meets any federal rules? Share this story with a friend who works for the state or a local government. And stand with Texas United Patriots as we keep watching for the Texans who keep our government honest and our data safe."
+  ]
+ ],
+ "sources": [
+  [
+   "Associated Press via The Business Journal: Trump orders federal cybersecurity review as AI-fueled attacks hit states (Dec. 11, 2026)",
+   "https://thebusinessjournal.com/trump-federal-cybersecurity-review-ai-cyberattacks/"
+  ],
+  [
+   "Associated Press via Broadband Breakfast: Trump orders federal cybersecurity review as AI-fueled attacks hit states (Dec. 11, 2026)",
+   "https://broadbandbreakfast.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/"
+  ],
+  [
+   "White House: National Security Presidential Memorandum/NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence (Dec. 11, 2026)",
+   "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+  ],
+  [
+   "Photo: Kim Scarborough, CC BY-SA 2.0, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Server_Rack_with_Spaghetti-Like_Mass_of_Network_Cables.jpg"
+  ]
+ ],
+ "faq": [
+  [
+   "What did the White House order on December 11, 2026?",
+   "A national security memorandum, NSPM-19, orders a cybersecurity review across federal civilian agencies and tells the government to review its funding programs and condition funding on minimum, risk-based cybersecurity practices."
+  ],
+  [
+   "Were Texas systems hit?",
+   "The Associated Press reports payroll and unemployment systems were hit in more than a dozen states but does not list them, so it is not known from these reports whether Texas was affected."
+  ],
+  [
+   "Does the memo change what Texas must do right now?",
+   "No. The funding steps are reviews that still have to be carried out, and the memo says they are subject to the availability of appropriations."
+  ]
+ ]
+}

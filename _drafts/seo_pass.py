@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas": [
+  ("What did the White House order on December 11, 2026?", "A national security memorandum, NSPM-19, orders a cybersecurity review across federal civilian agencies and tells the government to review its funding programs and condition funding on minimum, risk-based cybersecurity practices."),
+  ("Were Texas systems hit?", "The Associated Press reports payroll and unemployment systems were hit in more than a dozen states but does not list them, so it is not known from these reports whether Texas was affected."),
+  ("Does the memo change what Texas must do right now?", "No. The funding steps are reviews that still have to be carried out, and the memo says they are subject to the availability of appropriations.")],
+ "supreme-court-venezuela-tps-kagan-stay-what-texans-should-know": [
+  ("What did Justice Kagan do?", "On December 11, 2026, she signed a temporary administrative stay that pauses a Ninth Circuit ruling. That ruling would have taken effect December 15 and restored Temporary Protected Status for Venezuelans."),
+  ("What happens next?", "The people who brought the case must answer the administration's request by noon Eastern time on December 18, 2026. The full Supreme Court can then pause the ruling longer, reverse it, or let it stand."),
+  ("How many Venezuelans are affected?", "The Associated Press reports that about 600,000 Venezuelans have received TPS. Neither the AP nor SCOTUSblog says how many live in Texas.")],
  "texas-first-state-to-drop-aba-law-school-accreditation": [
   ("Does losing ABA recognition change which Texas law schools are approved right now?", "No. The Texas Supreme Court and the U.S. Department of Education both say current students and currently approved schools keep their status for now."),
   ("Why did Texas stop relying on the ABA before the federal government acted?", "The Texas Supreme Court said the ABA should no longer have the final say on whether a law school's graduates can sit for the Texas bar exam, and amended its rules on January 6, 2026, to approve law schools itself."),
