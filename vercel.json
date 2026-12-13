@@ -99,6 +99,14 @@
   ],
   "rewrites": [
     {
+      "source": "/watch/:slug",
+      "destination": "/api/watch?slug=:slug"
+    },
+    {
+      "source": "/video-sitemap.xml",
+      "destination": "/api/video-sitemap"
+    },
+    {
       "source": "/watch",
       "destination": "/watch.html"
     },
@@ -110,6 +118,9 @@
   "functions": {
     "api/push.js": {
       "maxDuration": 60
+    },
+    "api/watch.js": {
+      "includeFiles": "api/_*.html"
     }
   }
 }

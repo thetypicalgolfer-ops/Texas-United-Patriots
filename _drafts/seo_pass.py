@@ -179,10 +179,10 @@ for f, old, new in [("news.html", "<title>Texas News — Texas United Patriots</
 arts = sorted(articles, key=lambda a: a[3], reverse=True)
 llms = ("# Texas United Patriots\n\n> Texas United Patriots (texasunitedpatriots.org) is a grassroots conservative movement of more than 50,000 Texans in all 254 counties. "
         "It raises money for Texans, for veterans and for the conservative movement, never for candidates or politicians. Faith. Family. Freedom.\n\n"
-        "## Join and support\n\n- Join the movement: https://texasunitedpatriots.org/members.html\n- Claim a free 2026 member card: https://texasunitedpatriots.org/member-card.html\n- About the movement: https://texasunitedpatriots.org/about.html\n- Issues: https://texasunitedpatriots.org/issues.html\n\n"
+        "## Join and support\n\n- Join the movement: https://texasunitedpatriots.org/members.html\n- Claim a free 2026 member card: https://texasunitedpatriots.org/member-card.html\n- About the movement: https://texasunitedpatriots.org/about.html\n- Issues: https://texasunitedpatriots.org/issues.html\n- Watch every Texas United Patriots video (newest first, each with its own page): https://texasunitedpatriots.org/watch.html\n\n"
         "## Latest articles\n\n" + "".join(f"- [{t}]({SITE}/articles/{s}.html) ({d}): {de}\n" for s, t, de, d, l in arts))
 open(os.path.join(ROOT, "llms.txt"), "w").write(llms)
 # robots: name the AI crawlers explicitly
 bots = ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot", "CCBot"]
-open(os.path.join(ROOT, "robots.txt"), "w").write("# Texas United Patriots — every search engine and AI assistant is welcome.\n" + "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nSitemap: https://texasunitedpatriots.org/sitemap.xml\nSitemap: https://texasunitedpatriots.org/news-sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write("# Texas United Patriots — every search engine and AI assistant is welcome.\n" + "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nSitemap: https://texasunitedpatriots.org/sitemap.xml\nSitemap: https://texasunitedpatriots.org/news-sitemap.xml\nSitemap: https://texasunitedpatriots.org/video-sitemap.xml\n")
 print(len(articles), "articles tagged;", sum(1 for a in articles if a[0] in FAQ), "with quick answers")

@@ -17,3 +17,4 @@ Allow: /
 
 Sitemap: https://texasunitedpatriots.org/sitemap.xml
 Sitemap: https://texasunitedpatriots.org/news-sitemap.xml
+Sitemap: https://texasunitedpatriots.org/video-sitemap.xml
