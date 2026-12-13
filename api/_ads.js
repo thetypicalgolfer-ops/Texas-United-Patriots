@@ -3,25 +3,14 @@
 // (/watch), each ad's own page (/watch/<slug>) and the video sitemap.
 //
 // An ad is invisible everywhere until its `live` time: before that /api/ads leaves it out, /watch/<slug> redirects to
-// /watch, and the video sitemap skips it. Ad 2 goes live Monday 2026-12-14 00:00 CST (= 06:00 UTC) on Bart's word.
+// /watch, and the video sitemap skips it.
+//
+// Ad 2 "Wear the Star" was scheduled for Mon 2026-12-14 00:00 CST and was CANCELLED by Bart on 2026-12-13 (Ad 1 stays
+// the live ad; Rick presents it Monday). Ad 2 is only on a private preview page for Rick (p/star-day-*.html, noindex).
 //
 // To add an ad: put its files at the site root (16:9 + 9:16 mp4, two posters, a 1200x630 share card), add an entry
 // at the TOP of this list, set `live`, push. Nothing else changes.
 export const ADS = [
-  {
-    slug: "wear-the-star",
-    live: "2026-12-14T06:00:00Z",
-    kicker: "Star Day · January 12",
-    title: "You Were Never the Only One",
-    head: ["You were never", "the only one."],
-    blurb: "They need every one of you to think you're the only one. Look around. You never were. On January 12, wear the star.",
-    description: "Texas United Patriots: \"You Were Never the Only One.\" Fed-up Texans who thought they were alone spot a small silver star on strangers. Star Day is January 12: wear the star. Watch the 40-second video, then try Texas United Patriots free for 7 days.",
-    cardAlt: "A man and a woman in a crowded office elevator, each wearing a small silver star, beside the words You were never the only one, with a red play button",
-    length: "0:40", duration: "PT40S",
-    wide: "/tup-ad-wear-the-star-wide.mp4", tall: "/tup-ad-wear-the-star-tall.mp4",
-    posterWide: "/tup-ad-wear-the-star-poster-wide.jpg", posterTall: "/tup-ad-wear-the-star-poster-tall.jpg",
-    card: "/tup-ad-wear-the-star-share.jpg",
-  },
   {
     slug: "texas-news-told-by-texans",
     live: "2026-12-09T07:30:00Z",
