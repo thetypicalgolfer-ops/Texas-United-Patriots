@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "federal-hemp-thc-ban-takes-effect-what-it-means-for-texas": [
+  ("When did the federal hemp THC ban take effect?", "December 11, 2026. Congress had delayed the original November start date."),
+  ("What is the THC limit under the new law?", "The language bans hemp-derived products with more than 0.4 milligrams of THC per product, according to the Texas Tribune."),
+  ("Are Texas hemp rules still in place?", "Yes. The Texas Department of State Health Services and the Texas Alcoholic Beverage Commission said they will keep enforcing current state law unless the Legislature or a court orders otherwise.")],
+ "labor-department-h-1b-wage-rule-what-it-means-for-texas-workers": [
+  ("When does the new H-1B wage rule take effect?", "February 9, 2027. It was published in the Federal Register on December 11, 2026."),
+  ("Who does the rule cover?", "H-1B workers and the PERM labor certification used for some green cards. Fox Business also lists H-1B1 and E-3 visas."),
+  ("Does the rule change existing approved cases?", "No. SHRM reports that previously approved wage determinations, PERM applications and labor condition applications will not be automatically recalculated.")],
  "ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas": [
   ("What did the White House order on December 11, 2026?", "A national security memorandum, NSPM-19, orders a cybersecurity review across federal civilian agencies and tells the government to review its funding programs and condition funding on minimum, risk-based cybersecurity practices."),
   ("Were Texas systems hit?", "The Associated Press reports payroll and unemployment systems were hit in more than a dozen states but does not list them, so it is not known from these reports whether Texas was affected."),
