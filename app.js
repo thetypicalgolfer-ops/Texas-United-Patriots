@@ -410,4 +410,54 @@
     };
     if (document.readyState === "complete") addSave(); else window.addEventListener("load", addSave);
   }
+
+  // 8. Signed-in members see a welcome, not "Sign in" / "Join the Movement" (Bart, 2026-12-14: "when I look at the
+  //    front of the thing, I don't know if I'm signed in or not"). The truth is /api/membership (the signed pass);
+  //    the localStorage hint only stops the header flashing "Sign in" while that check runs. "Get the App" stays.
+  (function () {
+    var HINT = "tup_signed_in";
+    var paint = function (on) { root.classList.toggle("tup-member", !!on); };
+    try { paint(localStorage.getItem(HINT) === "1"); } catch (e) {}
+    var star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg>';
+    var build = function () {
+      if (document.getElementById("tup-member-css")) return;
+      var css = document.createElement("style");
+      css.id = "tup-member-css";
+      css.textContent =
+        "html.tup-member .tup-signin,html.tup-member .tup-join,html.tup-member #mobileMenu .tup-msignin{display:none!important}" +
+        "@media (min-width:1400px){html.tup-member .tup-red>span:first-child{white-space:nowrap}}" +
+        ".tup-welcome,.tup-mwelcome{display:none!important}" +
+        "html.tup-member .tup-welcome{display:inline-flex!important;align-items:center;gap:clamp(12px,1.2vw,20px);white-space:nowrap}" +
+        ".tup-welcome .hi{display:inline-flex;align-items:center;gap:7px;line-height:1}" +
+        ".tup-welcome svg,.tup-mwelcome svg{width:1em;height:1em;fill:currentColor;flex:none}" +
+        ".tup-welcome a{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}" +
+        ".tup-welcome a:hover{background:#002868;color:#fff!important}" +
+        "html.tup-member #mobileMenu .tup-mwelcome{display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:52px;" +
+        "border:2px solid rgba(255,255,255,.3);color:#fff!important;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;" +
+        "text-transform:uppercase;text-decoration:none}";
+      (document.head || document.documentElement).appendChild(css);
+      var acts = document.querySelector(".tup-acts");
+      if (acts && !acts.querySelector(".tup-welcome")) {
+        var w = document.createElement("span");
+        w.className = "tup-welcome";
+        w.innerHTML = '<span class="hi">' + star + "Welcome back</span>" + '<a href="/sign-in.html">My Account</a>';
+        acts.appendChild(w);
+      }
+      var ms = document.querySelector("#mobileMenu .tup-msignin");
+      if (ms && !document.querySelector(".tup-mwelcome")) {
+        var m = document.createElement("a");
+        m.className = "tup-mwelcome"; m.href = "/sign-in.html";
+        m.innerHTML = star + "Welcome back · My Account";
+        ms.parentNode.insertBefore(m, ms.nextSibling);
+      }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+    fetch("/api/membership", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || (j.ok === false && !j.member)) return; // check unavailable: keep whatever we showed
+        try { if (j.member) localStorage.setItem(HINT, "1"); else localStorage.removeItem(HINT); } catch (e) {}
+        paint(j.member);
+      }, function () {});
+  })();
 })();
