@@ -352,9 +352,20 @@ export default async function handler(req, res) {
         p.v = t; setPass(res, p);
       }
       if (!wantAccount) return res.json({ ok: true, member: true });
-      const { acct } = await loadAccount(p.c);
+      let { acct } = await loadAccount(p.c);
       prune(acct);
-      return res.json({ ok: true, member: true, email: acct.email, hasPassword: !!acct.pw, devices: publicDevices(acct, p.d), max: MAX_DEVICES, swapsLeft: swapsLeft(acct) });
+      // Her first name for the header greeting ("Welcome, Rick", Bart 2026-12-14). Free memberships store it; for a
+      // paying member it's the name on her Stripe customer, looked up once and saved ("" = Stripe had none).
+      if (typeof acct.name !== "string") {
+        let nm = "";
+        try { nm = String((await stripe(`customers/${encodeURIComponent(p.c)}`)).name || "").trim().slice(0, 80); } catch (e) { nm = null; }
+        if (nm !== null) {
+          try { const u = await update(p.c, (a) => { if (typeof a.name !== "string") a.name = nm; }); if (u?.acct) acct = u.acct; } catch (e) { /* greeting only: never fail the account page */ }
+          if (typeof acct.name !== "string") acct.name = nm;
+        }
+      }
+      const first = String(acct.name || "").split(/\s+/)[0] || "";
+      return res.json({ ok: true, member: true, email: acct.email, name: first, hasPassword: !!acct.pw, devices: publicDevices(acct, p.d), max: MAX_DEVICES, swapsLeft: swapsLeft(acct) });
     }
     if (req.method !== "POST") { res.setHeader("Allow", "GET, POST"); return res.status(405).end(); }
     const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};

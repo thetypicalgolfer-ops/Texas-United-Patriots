@@ -411,52 +411,210 @@
     if (document.readyState === "complete") addSave(); else window.addEventListener("load", addSave);
   }
 
-  // 8. Signed-in members see a welcome, not "Sign in" / "Join the Movement" (Bart, 2026-12-14: "when I look at the
-  //    front of the thing, I don't know if I'm signed in or not"). The truth is /api/membership (the signed pass);
-  //    the localStorage hint only stops the header flashing "Sign in" while that check runs. "Get the App" stays.
+  // 8. Members get their own site (Bart, 2026-12-14: "if Rick signs in, then it should say, welcome, Rick… it should
+  //    look like his own personal website… we don't want to see any ads to join… turn into welcome, thank you for
+  //    being a part of this… tell your friends"; and on the article's blue join box: "This blue needs to go, it needs
+  //    to be turned into an ad"). The truth is /api/membership (the signed pass). html.tup-member shows the member
+  //    versions (.tup-m-only) and hides the join pitches (.tup-nm-only); the localStorage hint only stops a flash
+  //    while the check runs. Her first name comes once from /api/membership?account=1 and is kept on the device.
   (function () {
-    var HINT = "tup_signed_in";
+    var HINT = "tup_signed_in", NAME = "tup_member_name", SITE = "https://texasunitedpatriots.org";
+    var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
     var paint = function (on) { root.classList.toggle("tup-member", !!on); };
-    try { paint(localStorage.getItem(HINT) === "1"); } catch (e) {}
+    paint(ls(HINT) === "1");
+    var esc = function (t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var first = function () { var n = ls(NAME); try { n = n ? JSON.parse(n).n : ""; } catch (e) { n = ""; } return n || ""; };
+    // ", Rick" when we know her name, nothing when we don't (.tup-nn holds the no-name wording, e.g. " back").
+    var NM = '<span class="tup-nm"></span>', NN = function (t) { return '<span class="tup-nn">' + t + "</span>"; };
+    var fillNames = function () {
+      var n = first();
+      Array.prototype.forEach.call(document.querySelectorAll(".tup-nm"), function (el) { el.textContent = n ? ", " + n : ""; });
+      Array.prototype.forEach.call(document.querySelectorAll(".tup-nn"), function (el) { el.style.display = n ? "none" : ""; });
+    };
     var star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg>';
+
+    // ── Tell a friend: the phone's own share sheet, else a small box with Text / Email / Facebook / X / Copy ──
+    var shareInfo = function (story) {
+      if (story) return { title: document.title, text: "Read this on Texas United Patriots, Texas news told by Texans:", url: SITE + location.pathname };
+      return { title: "Texas United Patriots", text: "I'm a member of Texas United Patriots: Texas news, told by Texans. Two new stories every morning. Check it out:", url: SITE + "/" };
+    };
+    var shareBox = function (d) {
+      var old = document.getElementById("tup-sharebox"); if (old) old.remove();
+      var u = encodeURIComponent(d.url), body = encodeURIComponent(d.text + " " + d.url);
+      var box = document.createElement("div"); box.id = "tup-sharebox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Tell a friend");
+      box.innerHTML = '<div class="sb-card"><button type="button" class="sb-x" aria-label="Close">&times;</button>' +
+        '<span class="sb-k">Tell a friend</span><h3>Bring a Texan in.</h3><p>Send Texas United Patriots to someone who should be reading it.</p>' +
+        '<div class="sb-row"><a href="sms:?&body=' + body + '">Text</a><a href="mailto:?subject=' + encodeURIComponent(d.title) + "&body=" + body + '">Email</a>' +
+        '<a href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener">Facebook</a>' +
+        '<a href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(d.text) + "&url=" + u + '" target="_blank" rel="noopener">X</a>' +
+        '<button type="button" class="sb-copy">Copy link</button></div><p class="sb-msg" aria-live="polite"></p></div>';
+      box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("sb-x")) box.remove(); });
+      box.querySelector(".sb-copy").addEventListener("click", function () {
+        var msg = box.querySelector(".sb-msg");
+        (navigator.clipboard ? navigator.clipboard.writeText(d.url) : Promise.reject()).then(function () { msg.textContent = "Link copied. Paste it to a friend."; }, function () { msg.textContent = d.url; });
+      });
+      document.body.appendChild(box);
+    };
+    var share = function (story) {
+      var d = shareInfo(story);
+      if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+      shareBox(d);
+    };
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-tup-share]");
+      if (!b) return; e.preventDefault(); share(b.getAttribute("data-tup-share") === "story");
+    });
+
+    // ── The member versions, placed beside the join pitches they replace ──
+    var mk = function (tag, cls, html) { var el = document.createElement(tag); el.className = cls + " tup-m-only"; el.innerHTML = html; return el; };
+    var hide = function (el) { if (el) el.classList.add("tup-nm-only"); return el; };
+    var after = function (ref, el) { ref.parentNode.insertBefore(el, ref.nextSibling); return el; };
+    var sponsorAd = function (slot) {
+      var draw = function () {
+        var all = (window.TUP_SPONSORS || []).filter(function (s) { return s.name && s.url; });
+        var s = all.filter(function (x) { return x.news === "partner"; })[0] || all.filter(function (x) { return x.featured; })[0] || all[0];
+        slot.innerHTML = s
+          ? '<span class="ad-k">Sponsor</span>' + (s.logo ? '<img src="' + esc(/^(https?:)?\//.test(s.logo) ? s.logo : "/" + s.logo) + '" alt="' + esc(s.name) + '" loading="lazy">' : "") +
+            "<h2>" + esc(s.name) + "</h2>" + (s.city ? '<span class="ad-city">' + esc(s.city) + ", Texas</span>" : "") + "<p>" + esc(s.blurb) + "</p>" +
+            '<a class="ad-btn" href="' + esc(s.url) + '" target="_blank" rel="sponsored noopener">Visit ' + esc(s.name) + "</a>" +
+            '<a class="ad-more" href="/sponsors.html">See all our sponsors</a>'
+          : '<span class="ad-k">Advertise</span><h2>Your business here.</h2><p>Put your business in front of Texas United Patriots members every morning.</p>' +
+            '<a class="ad-btn" href="/become-a-sponsor.html">Become a sponsor</a>';
+      };
+      if (window.TUP_SPONSORS) return draw();
+      draw(); // placeholder until the list loads
+      var sc = document.createElement("script"); sc.src = "/sponsors.js"; sc.onload = draw; document.head.appendChild(sc);
+    };
     var build = function () {
       if (document.getElementById("tup-member-css")) return;
       var css = document.createElement("style");
       css.id = "tup-member-css";
       css.textContent =
-        "html.tup-member .tup-signin,html.tup-member .tup-join,html.tup-member #mobileMenu .tup-msignin{display:none!important}" +
+        "html:not(.tup-member) .tup-m-only{display:none!important}html.tup-member .tup-nm-only{display:none!important}" +
         "@media (min-width:1400px){html.tup-member .tup-red>span:first-child{white-space:nowrap}}" +
-        ".tup-welcome,.tup-mwelcome{display:none!important}" +
-        "html.tup-member .tup-welcome{display:inline-flex!important;align-items:center;gap:clamp(12px,1.2vw,20px);white-space:nowrap}" +
+        ".tup-welcome{display:inline-flex;align-items:center;gap:clamp(12px,1.2vw,20px);white-space:nowrap}" +
         ".tup-welcome .hi{display:inline-flex;align-items:center;gap:7px;line-height:1}" +
-        ".tup-welcome svg,.tup-mwelcome svg{width:1em;height:1em;fill:currentColor;flex:none}" +
+        ".tup-welcome svg,.tup-mwelcome svg,.tup-mtag svg{width:1em;height:1em;fill:currentColor;flex:none}" +
         ".tup-welcome a{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}" +
         ".tup-welcome a:hover{background:#002868;color:#fff!important}" +
-        "html.tup-member #mobileMenu .tup-mwelcome{display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:52px;" +
-        "border:2px solid rgba(255,255,255,.3);color:#fff!important;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;" +
-        "text-transform:uppercase;text-decoration:none}";
+        "#mobileMenu .tup-mwelcome{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);" +
+        "color:#fff!important;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}" +
+        // the article rail: a sponsor ad, not the blue join box
+        ".tup-railad{background:#fff;color:#1a1c1c;border:1px solid #e3e6ea;border-top:4px solid #bf0a30;padding:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.08)}" +
+        "@media (min-width:1024px){.tup-railad{position:sticky;top:96px}}" +
+        ".tup-railad .ad-k{display:inline-block;font:700 .66rem/1 'Public Sans',Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6b7280;border:1px solid #d1d5db;padding:4px 7px}" +
+        ".tup-railad img{display:block;max-width:100%;max-height:90px;margin:1rem 0 0}" +
+        ".tup-railad h2{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:1.55rem;line-height:1.1;margin:.8rem 0 .3rem;color:#002868}" +
+        ".tup-railad .ad-city{display:block;font:700 .78rem/1.3 'Public Sans',Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bf0a30}" +
+        ".tup-railad p{font:400 .95rem/1.55 'Public Sans',Helvetica,Arial,sans-serif;color:#374151;margin:.8rem 0 1.1rem}" +
+        ".tup-railad .ad-btn{display:block;text-align:center;background:#bf0a30;color:#fff;font:900 .9rem/1.2 'Public Sans',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.95rem 1rem;text-decoration:none}" +
+        ".tup-railad .ad-btn:hover{background:#002868}" +
+        ".tup-railad .ad-more{display:block;text-align:center;margin-top:.7rem;font:600 .82rem 'Public Sans',Helvetica,Arial,sans-serif;color:#4b5563;text-decoration:underline}" +
+        // share box
+        "#tup-sharebox{position:fixed;inset:0;z-index:2000;background:rgba(5,12,28,.6);display:flex;align-items:center;justify-content:center;padding:16px}" +
+        "#tup-sharebox .sb-card{position:relative;background:#fff;color:#0b1b33;max-width:420px;width:100%;padding:26px 22px 20px;border-top:5px solid #bf0a30;box-shadow:0 24px 60px rgba(0,0,0,.4)}" +
+        "#tup-sharebox .sb-x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:30px;line-height:1;color:#6b7280;cursor:pointer}" +
+        "#tup-sharebox .sb-k{font:700 12px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#bf0a30}" +
+        "#tup-sharebox h3{font:700 26px/1.1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;margin:8px 0 6px}" +
+        "#tup-sharebox p{font:400 16px/1.45 'Public Sans',system-ui,sans-serif;color:#374151;margin:0 0 16px}" +
+        "#tup-sharebox .sb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+        "#tup-sharebox .sb-row a,#tup-sharebox .sb-row button{display:flex;align-items:center;justify-content:center;min-height:48px;background:#002868;color:#fff;border:0;cursor:pointer;" +
+        "font:700 15px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}" +
+        "#tup-sharebox .sb-row .sb-copy{background:#bf0a30;grid-column:1/-1}#tup-sharebox .sb-msg{margin:10px 0 0;font-size:14px;word-break:break-all}" +
+        // the homepage "thank you" box (replaces Join Our Patriot Team)
+        ".tup-thanks .tt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}" +
+        ".tup-thanks .tt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:#bf0a30;color:#fff;border:0;cursor:pointer;" +
+        "font:700 17px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}" +
+        ".tup-thanks .tt-btn.alt{background:#002868}" +
+        ".tup-mtag{display:inline-flex;align-items:center;gap:8px}";
       (document.head || document.documentElement).appendChild(css);
+
+      // a. header: Welcome, Rick · My Account (Get the App stays)
       var acts = document.querySelector(".tup-acts");
-      if (acts && !acts.querySelector(".tup-welcome")) {
-        var w = document.createElement("span");
-        w.className = "tup-welcome";
-        w.innerHTML = '<span class="hi">' + star + "Welcome back</span>" + '<a href="/sign-in.html">My Account</a>';
-        acts.appendChild(w);
+      if (acts) {
+        hide(acts.querySelector(".tup-signin")); hide(acts.querySelector(".tup-join"));
+        acts.appendChild(mk("span", "tup-welcome", '<span class="hi">' + star + "<span>Welcome" + NN(" back") + NM + '</span></span><a href="/sign-in.html">My Account</a>'));
       }
+      // b. phone menu
       var ms = document.querySelector("#mobileMenu .tup-msignin");
-      if (ms && !document.querySelector(".tup-mwelcome")) {
-        var m = document.createElement("a");
-        m.className = "tup-mwelcome"; m.href = "/sign-in.html";
-        m.innerHTML = star + "Welcome back · My Account";
-        ms.parentNode.insertBefore(m, ms.nextSibling);
+      if (ms) { hide(ms); after(ms, mk("a", "tup-mwelcome", star + "<span>Welcome" + NN(" back") + NM + " · My Account</span>")).href = "/sign-in.html"; }
+      // c. article rail: the blue join box becomes an ad
+      var rail = document.querySelector(".tup-rail > .tup-join");
+      if (rail) { hide(rail); sponsorAd(after(rail, mk("div", "tup-railad", ""))); }
+      // d. end-of-article "Don't just get mad. Get in." → thank you + send this story to a friend
+      var sol = document.querySelector("[data-tup-solution]");
+      if (sol) {
+        hide(sol);
+        after(sol, mk("div", sol.className.replace(/\btup-nm-only\b/, ""),
+          '<h3 class="font-headline font-black text-3xl md:text-4xl uppercase tracking-tight mb-4">Thank you' + NM + ".</h3>" +
+          '<p class="font-body text-white/85 text-lg mb-7 max-w-2xl mx-auto">You&#x27;re one of the Texans keeping independent Texas news alive. Know someone who should read this story? Send it to them.</p>' +
+          '<a href="#" class="tup-sol-btn" data-tup-share="story">Send this story to a friend</a>' +
+          '<p class="font-body text-white/70 text-sm mt-4">Every Texan you bring in makes the movement louder.</p>'));
       }
+      // e. homepage "Join Our Patriot Team" box → thank you + tell your friends
+      var jb = document.querySelector("section.tup-joinbox#join");
+      if (jb) {
+        hide(jb);
+        after(jb, mk("section", "tup-joinbox tup-thanks",
+          '<div class="container mx-auto px-6 md:px-12"><div class="tj-grid"><div class="tj-copy"><span class="tj-kick">Member</span>' +
+          "<h2>Thank you for standing with us" + NM + ".</h2>" +
+          "<p>Your membership keeps independent Texas news coming every morning and puts the movement in every county. We couldn&#x27;t do it without you.</p>" +
+          '<ul class="tj-perks"><li>Every story unlocked</li><li>First word on the bills that matter</li><li>Meetups and town halls near you</li></ul></div>' +
+          '<div class="tj-card"><h3>Tell your friends</h3><p style="margin:0 0 14px;font-size:16px;line-height:1.45;color:#374151">The movement grows one Texan at a time. Send Texas United Patriots to a friend who should be reading it.</p>' +
+          '<div class="tt-btns"><a href="#" class="tt-btn" data-tup-share="site">Tell a friend</a><a href="/sign-in.html" class="tt-btn alt">My Account</a></div></div></div></div>'));
+      }
+      // f. homepage "Are you in?" banner → thank you
+      var aside = document.querySelector('aside[aria-label="Join Texas United Patriots"]');
+      if (aside) {
+        var c = aside.cloneNode(true); hide(aside);
+        c.classList.add("tup-m-only"); c.setAttribute("aria-label", "Thank you for being a member");
+        var pp = c.querySelector("p"); if (pp) pp.innerHTML = "50,000+ Texans in all 254 counties, and you&#x27;re one of them. Thank you" + NM + ".";
+        var ja = c.querySelector('a[href$="members.html"]'); if (ja) { ja.setAttribute("href", "#"); ja.setAttribute("data-tup-share", "site"); ja.textContent = "Tell a friend"; }
+        after(aside, c);
+      }
+      // g. homepage hero: the eyebrow greets her, the Join button becomes Tell a Friend
+      var h1 = document.querySelector("main h1, section h1, h1");
+      var eb = h1 && h1.previousElementSibling;
+      if (eb && /movement of the people/i.test(eb.textContent) && /\/(index\.html)?$/.test(location.pathname)) {
+        var e2 = eb.cloneNode(false); e2.classList.add("tup-m-only");
+        e2.innerHTML = '<span class="tup-mtag">' + star + "<span>Welcome" + NN(" back") + NM + "</span></span>";
+        hide(eb); after(eb, e2);
+      }
+      // h. members page: "Become a Member." → "Thank you, Rick."
+      if (/\/members(\.html)?$/.test(location.pathname)) {
+        var mh = document.querySelector("header h1");
+        if (mh) {
+          var hc = mh.className; hide(mh);
+          after(mh, mk("h1", hc, "Thank you" + NM + "."));
+          var mp = mh.parentNode.querySelector("p");
+          if (mp) { var pc = mp.className; hide(mp); after(mp, mk("p", pc, 'You already have every story. Know a Texan who should be reading? <a href="#" data-tup-share="site" style="color:#fff;text-decoration:underline">Tell a friend</a>.')); }
+        }
+      }
+      // i. any other "Join" button that goes to the members page (hero, About, Issues…) → Tell a Friend
+      Array.prototype.forEach.call(document.querySelectorAll('a[href*="members.html"]'), function (a) {
+        if (a.closest("nav, #mobileMenu, footer, .tf, .tup-acts, .tup-rail, [data-tup-solution], .tup-joinbox, aside, .tup-m-only, .tup-nm-only")) return;
+        if (!/join|become a member|get in|get involved|sign up/i.test(a.textContent)) return;
+        var t = a.cloneNode(true); t.classList.add("tup-m-only"); t.setAttribute("href", "#"); t.setAttribute("data-tup-share", "site");
+        var txt = Array.prototype.filter.call(t.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
+        if (txt) txt.textContent = " Tell a Friend "; else t.textContent = "Tell a Friend";
+        hide(a); after(a, t);
+      });
+      fillNames();
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+
+    var getName = function () {
+      var raw = ls(NAME), c = null; try { c = raw && JSON.parse(raw); } catch (e) {}
+      if (c && (c.n || Date.now() - (c.at || 0) < 7 * 864e5)) return; // have it, or Stripe had none and we asked this week
+      fetch("/api/membership?account=1", { credentials: "same-origin", cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.member) { ls(NAME, JSON.stringify({ n: String(j.name || "").slice(0, 40), at: Date.now() })); fillNames(); } }, function () {});
+    };
     fetch("/api/membership", { credentials: "same-origin", cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || (j.ok === false && !j.member)) return; // check unavailable: keep whatever we showed
-        try { if (j.member) localStorage.setItem(HINT, "1"); else localStorage.removeItem(HINT); } catch (e) {}
+        if (j.member) { ls(HINT, "1"); getName(); } else { ls(HINT, null); ls(NAME, null); }
         paint(j.member);
       }, function () {});
   })();

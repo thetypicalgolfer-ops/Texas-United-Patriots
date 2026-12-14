@@ -30,6 +30,9 @@
 @media (min-width:1024px){ .tup-join{ position:sticky; top:96px; } }
 /* The header's Join button shares the class name and sets white-space:nowrap; let this box's text wrap (2026-12-11). */
 .tup-rail .tup-join{ white-space:normal; }
+/* …and keep this box's look off the header's Join button: on articles it was turning navy with red text (2026-12-14). */
+.tup-acts .tup-join{ background:#fff; color:#bf0a30 !important; border-top:0; padding:7px 22px; box-shadow:none; position:static; }
+.tup-acts .tup-join:hover{ background:#002868; color:#fff !important; }
 .tup-join .eyebrow{ font:700 .7rem/1 'Public Sans',Helvetica,Arial,sans-serif;
   letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.7); }
 .tup-join h2{ font-family:'Playfair Display',Georgia,serif; font-weight:900; font-size:1.55rem;
