@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "alien-terrorist-removal-court-second-case-iraqi-refugee": [
+  ("Who is Ali Taha Hassan Al-Nisani?", "He is a 44-year-old Louisville, Kentucky man who entered the U.S. as a refugee in 2009. The Justice Department says he was a leader in al-Qa'ida in Iraq and led attacks on U.S. and Iraqi forces."),
+  ("Has he been convicted?", "No. The claims are in a government filing and have not been decided by the court. CBS News reports he has not been criminally charged."),
+  ("What is the Alien Terrorist Removal Court?", "Congress created it in 1996 for noncitizens who cannot be removed the usual way because the evidence is classified. This is only the second case ever filed there.")],
+ "doj-backs-church-norwalk-zoning-religious-discrimination": [
+  ("What did the Justice Department do in the Norwalk church case?", "On December 11, 2026 it filed a statement of interest saying St. George Greek Orthodox Church has properly alleged religious discrimination under RLUIPA and the case should go forward."),
+  ("Has a court ruled for the church?", "No. The Justice Department is not a party and its filing is not a ruling. The judge decides whether the claim moves ahead."),
+  ("What does the city say?", "Norwalk says zoning limits apply to live music near the church and that the church repeatedly broke its permit. The church denies breaking it.")],
  "federal-hemp-thc-ban-takes-effect-what-it-means-for-texas": [
   ("When did the federal hemp THC ban take effect?", "December 11, 2026. Congress had delayed the original November start date."),
   ("What is the THC limit under the new law?", "The language bans hemp-derived products with more than 0.4 milligrams of THC per product, according to the Texas Tribune."),
