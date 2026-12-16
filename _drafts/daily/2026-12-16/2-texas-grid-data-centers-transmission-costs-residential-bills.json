@@ -1,0 +1,61 @@
+{
+ "slug": "texas-grid-data-centers-transmission-costs-residential-bills",
+ "label": "Energy & Economy",
+ "read": 4,
+ "img": "texas-grid-data-centers-transmission-costs-residential-bills",
+ "alt": "High-voltage transmission towers and power lines silhouetted against a setting sun",
+ "title": "Who Pays for the Data Center Boom? Texas Regulators Vote on a New Grid Cost Plan",
+ "dek": "Homes paid 47% of Texas transmission costs while using 38% of peak power. A proposal before the Public Utility Commission would shift more of the bill to the biggest users.",
+ "desc": "Texas regulators are set to vote on a plan to change how transmission line costs are split, aimed at keeping data centers from raising home electric bills. What it does and what it doesn't.",
+ "lead": "Texas is about to decide who pays for the power lines that the data center boom will need. A vote at the Public Utility Commission of Texas was expected on Thursday, December 17, 2026.",
+ "body": [
+  [
+   "The Problem: Homes Pay a Big Share",
+   "Transmission lines carry electricity across the state from where it is made to where it is used. Every kind of customer pays a share of the cost. Texas decides each customer's share by looking at the highest 15-minute stretches of power use in June, July, August and September.\n\nThat formula was meant to push big users to cut back when the grid is tight. But it also left homes in a tough spot. Families tend to use the most power when they come home on a hot day and turn on the air conditioning, and not everyone can scale back. A Public Utility Commission report found that from 2020 to 2024, residential users paid 47% of transmission costs while accounting for 38% of peak demand when analyzed daily. The report called that \"a potential misalignment between demand and payment.\""
+  ],
+  [
+   "What the New Proposal Does",
+   "The proposal has two big changes, according to the Texas Tribune.\n\nFirst, instead of one 15-minute window across four summer months, operators would pick a 30-minute period in every month of the year. That makes it harder for large industrial users to game the system.\n\nSecond, a \"minimum billing demand\" would stick new, larger users with a fixed minimum amount to pay for over 20 years, based on their maximum potential use. The exact amount is still being debated.\n\nThis follows Senate Bill 6, passed in 2025, which told regulators to look at whether the way Texas pays for transmission lines still made sense. On June 10, 2026, Governor Greg Abbott directed the PUC to make data centers pay for the electric infrastructure they need so Texas families are not stuck with the bill."
+  ],
+  [
+   "What Supporters and Critics Say",
+   "The industry says it is on board. Cameron Poursoltan of the Data Center Coalition said, \"The ultimate goal … is to protect residential customers, and we support that mission.\" Data centers also backed a minimum billing demand. Mark Bell, head of the Association of Electric Companies of Texas, called the plan one of the \"key affordability features that we have seen for residential consumers.\" Two commissioners praised the draft earlier this month.\n\nThere are cautions. The first is that the savings may be small. A University of Houston study found the year-round formula alone would save power users in the CenterPoint region in Houston only about $10 a year. Because the grid is growing, the Tribune notes, the proposal \"doesn't necessarily mean utility bills will go down.\" The second is that factories and manufacturers are large power users too. Katie Coleman of Texas Industrial Energy Consumers said she believes the policies have swung \"a little bit too far.\" Former regulator Will McAdams warned that a minimum set too high could send companies to other states."
+  ],
+  [
+   "What It Means for Texas and Texans",
+   "For families, the goal is simple: new demand from big computer centers should not land on your electric bill. The rules matter because the grid is expanding, and every new line has to be paid for by someone.\n\nThe state is also looking at legislation. The PUC and ERCOT recommended that lawmakers cover large data centers under the Lone Star Infrastructure Protection Act so foreign actors cannot use them to threaten the Texas grid, and require data centers to register so the state knows their water and electricity use. The Governor said he will work with the Legislature to put these protections into law. Lawmakers meet January 12, 2027."
+  ],
+  [
+   "What You Can Do",
+   "Affordability is a family issue, and Texans have a say. Call your state representative and state senator now, before the session begins. Ask them to put ratepayers first, keep the grid reliable and make sure big users pay their fair share without driving jobs out of Texas. You can also follow the PUC's open meetings and send comments.\n\nStand with the Texas United Patriots movement as we keep watching who pays for Texas growth."
+  ]
+ ],
+ "sources": [
+  [
+   "Texas Tribune: Texas officials weigh shifting more power grid costs to data centers, large electrical users (Dec. 14, 2026)",
+   "https://www.texastribune.org/2026/12/14/data-centers-transmission-fees-electricity-residential-bills/"
+  ],
+  [
+   "Office of the Texas Governor: Governor Abbott Announces PUC And ERCOT Actions Protecting Residential Ratepayers From Data Center Costs (July 24, 2026)",
+   "https://gov.texas.gov/news/post/governor-abbott-announces-puc-and-ercot-actions-protecting-residential-ratepayers-from-data-center-costs"
+  ],
+  [
+   "Photo: Abhas Mishra, CC BY-SA 2.0, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Sunset_in_Texas.jpg"
+  ]
+ ],
+ "faq": [
+  [
+   "What is the Public Utility Commission deciding?",
+   "Regulators are considering a new formula for splitting the cost of transmission lines among users. It would use a 30-minute peak in every month and add a minimum billing demand for new, larger users."
+  ],
+  [
+   "Will my electric bill go down?",
+   "Not necessarily. Because the grid is expanding, there will be more transmission costs for all users, so the proposal mainly lowers your share of the pie. One University of Houston study found savings of about $10 a year in the CenterPoint region."
+  ],
+  [
+   "What did Governor Abbott order?",
+   "On June 10, 2026, he directed the PUC to make data centers pay for the electric infrastructure they need so Texas families are not stuck with the bill."
+  ]
+ ]
+}

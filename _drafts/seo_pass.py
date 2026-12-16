@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "screwworm-outbreak-texas-lawmakers-urge-faster-eradication": [
+  ("What is New World screwworm?", "It is a parasitic fly. The adult lays eggs in wounds and small openings on warm-blooded animals, and the larvae burrow into living flesh and feed on it. Most infestations are in mammals like cattle, pets and wildlife, but humans can be infested too."),
+  ("How does the sterile fly method work?", "Sterile flies are released in infested areas. They mate with female flies, which then lay eggs that cannot hatch, so the screwworm population eventually dies out. The method helped eradicate the pest before."),
+  ("When will the sterile fly plant in Edinburg be done?", "The $750 million facility at Moore Air Base is not scheduled to be finished until April. It is expected to produce about 300 million sterile flies per week.")],
+ "texas-grid-data-centers-transmission-costs-residential-bills": [
+  ("What is the Public Utility Commission deciding?", "Regulators are considering a new formula for splitting the cost of transmission lines among users. It would use a 30-minute peak in every month and add a minimum billing demand for new, larger users."),
+  ("Will my electric bill go down?", "Not necessarily. Because the grid is expanding, there will be more transmission costs for all users, so the proposal mainly lowers your share of the pie. One University of Houston study found savings of about $10 a year in the CenterPoint region."),
+  ("What did Governor Abbott order?", "On June 10, 2026, he directed the PUC to make data centers pay for the electric infrastructure they need so Texas families are not stuck with the bill.")],
  "alien-terrorist-removal-court-second-case-iraqi-refugee": [
   ("Who is Ali Taha Hassan Al-Nisani?", "He is a 44-year-old Louisville, Kentucky man who entered the U.S. as a refugee in 2009. The Justice Department says he was a leader in al-Qa'ida in Iraq and led attacks on U.S. and Iraqi forces."),
   ("Has he been convicted?", "No. The claims are in a government filing and have not been decided by the court. CBS News reports he has not been criminally charged."),
