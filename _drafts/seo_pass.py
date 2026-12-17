@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "national-parks-open-visitor-centers-to-lawful-gun-carry": [
+  ("Can I now carry a gun inside a national park visitor center?", "Yes, if you lawfully carry. On December 16, 2026 the National Park Service said lawful carry is allowed in public areas like visitor center lobbies and exhibit halls. Employee offices and other restricted areas are not included."),
+  ("Do state and local gun laws still apply in national parks?", "Yes. Visitors must follow federal, state and local firearms laws, including permit requirements. In a park that crosses a state line, the rules may change at the line."),
+  ("What is the Texas lawsuit about national park gun rules?", "Zimmerman v. Blanche was filed in March 2026 in federal court in the Northern District of Texas by the Second Amendment Foundation, the Firearms Policy Coalition and Texas gun owners. It challenges the gun ban in national park buildings.")],
+ "justice-department-sues-houston-over-ice-police-policy": [
+  ("Why did the Justice Department sue Houston?", "It says the mayor's November 6, 2026 executive order limiting when police contact ICE violates federal law and the Supremacy Clause of the Constitution."),
+  ("What does Texas law say about police cooperation with ICE?", "Senate Bill 4, passed in 2017, makes it illegal for a police department to limit cooperation with federal immigration authorities."),
+  ("What does the Houston order do?", "Houston police contact ICE only when someone is arrested for a jailable offense or has an immigration-related warrant. People stopped for minor traffic violations are not referred to ICE only because of an administrative warrant.")],
  "screwworm-outbreak-texas-lawmakers-urge-faster-eradication": [
   ("What is New World screwworm?", "It is a parasitic fly. The adult lays eggs in wounds and small openings on warm-blooded animals, and the larvae burrow into living flesh and feed on it. Most infestations are in mammals like cattle, pets and wildlife, but humans can be infested too."),
   ("How does the sterile fly method work?", "Sterile flies are released in infested areas. They mate with female flies, which then lay eggs that cannot hatch, so the screwworm population eventually dies out. The method helped eradicate the pest before."),
