@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "supreme-court-takes-up-new-jersey-magazine-ban-what-texans-need-to-know": [
+  ("What case did the Supreme Court take on magazine limits?", "Davenport v. Association of New Jersey Rifle and Pistol Clubs, No. 26-452. It is about New Jersey's ban on magazines holding more than 10 rounds. The Court agreed to hear it on December 16, 2026."),
+  ("When will the Court decide?", "Arguments are expected next year, with a decision by the end of June."),
+  ("Is New Jersey's magazine limit in effect now?", "Yes. The 3rd Circuit's ruling against the ban is on hold while New Jersey's appeal proceeds, so the state's restriction remains in effect for now.")],
+ "california-judge-fines-christian-charities-over-abortion-pill-reversal-speech": [
+  ("Who was fined in the California abortion pill reversal case?", "Heartbeat International, a national pregnancy help network, was assessed $1,026,750, and RealOptions, which has centers in Northern California, was assessed $48,750."),
+  ("Will the groups appeal?", "Yes. The Thomas More Society, which represents them, said it will appeal once the ruling becomes final, 15 days after the ruling, after the parties have had a chance to raise objections."),
+  ("Why did the judge say the speech was not protected?", "He ruled that promoting abortion pill reversal was commercial speech, even though the services are free, and that false or misleading claims in commercial speech can be punished.")],
  "national-parks-open-visitor-centers-to-lawful-gun-carry": [
   ("Can I now carry a gun inside a national park visitor center?", "Yes, if you lawfully carry. On December 16, 2026 the National Park Service said lawful carry is allowed in public areas like visitor center lobbies and exhibit halls. Employee offices and other restricted areas are not included."),
   ("Do state and local gun laws still apply in national parks?", "Yes. Visitors must follow federal, state and local firearms laws, including permit requirements. In a park that crosses a state line, the rules may change at the line."),
