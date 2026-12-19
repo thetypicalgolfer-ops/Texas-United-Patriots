@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "chinese-vehicle-ban-passes-congress-what-it-means-for-texas": [
+  ("Has the Chinese vehicle ban become law?", "Not yet, as of the latest reports. Congress gave final approval on December 17, 2026, and the bill now goes to President Trump for his signature."),
+  ("Which countries does the Connected Vehicle Security Act cover?", "China, Russia, Iran and North Korea. China is the main focus."),
+  ("How long would the ban last?", "At least 15 years. CBS News reports it bans connected Chinese vehicles until at least 2042, and the Commerce Department could grant exemptions or extend the ban.")],
+ "farm-bill-snap-delay-what-it-means-for-texas": [
+  ("Has the farm bill become law?", "Not as of the latest reports. The House passed it 376-43 on December 11, the Senate advanced it on December 14, and it would then go to the President."),
+  ("What does the SNAP delay do?", "It pushes back by two years the date when states with higher error rates start paying part of SNAP benefit costs, to 2030, according to Ballotpedia."),
+  ("How much could Texas owe?", "KSAT reported in August that Texas could owe up to $709 million a year, and potentially more than $1 billion if its error rate rises above 10 percent.")],
  "supreme-court-takes-up-new-jersey-magazine-ban-what-texans-need-to-know": [
   ("What case did the Supreme Court take on magazine limits?", "Davenport v. Association of New Jersey Rifle and Pistol Clubs, No. 26-452. It is about New Jersey's ban on magazines holding more than 10 rounds. The Court agreed to hear it on December 16, 2026."),
   ("When will the Court decide?", "Arguments are expected next year, with a decision by the end of June."),
