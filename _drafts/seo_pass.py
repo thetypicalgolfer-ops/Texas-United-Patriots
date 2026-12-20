@@ -5,6 +5,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "federal-gun-licensing-bill-what-it-means-for-texas": [
+  ("Would this bill require a license to own a gun?", "Yes. Senator Warren's release says it would require a federal or state-issued firearms license to purchase or own a gun. Bearing Arms reads the bill as covering ammunition too."),
+  ("Is the bill likely to become law?", "Bearing Arms says it has \"virtually no chance of becoming law\" while President Trump is in office. It has only been introduced, and it must pass both chambers of Congress."),
+  ("How would it affect Texans?", "As a federal law it would apply in every state, including Texas. Texans would face the same license, waiting period, age rule, bans and taxes as everyone else.")],
+ "minnesota-restores-easter-to-legislative-calendar-what-texans-should-know": [
+  ("Did Minnesota remove Easter from its legislative calendar?", "The first 2027 schedule posted December 16, 2026 called the Easter recess only \"the legislative break\" while naming Eid and Passover breaks. After backlash, leaders revised it so the March recess \"includes Easter.\""),
+  ("Who criticized the original calendar?", "Fox News reports criticism from Republican leaders and national figures, and Bishop Robert Barron also questioned it. Fox reports no Democratic response.")],
  "chinese-vehicle-ban-passes-congress-what-it-means-for-texas": [
   ("Has the Chinese vehicle ban become law?", "Not yet, as of the latest reports. Congress gave final approval on December 17, 2026, and the bill now goes to President Trump for his signature."),
   ("Which countries does the Connected Vehicle Security Act cover?", "China, Russia, Iran and North Korea. China is the main focus."),
