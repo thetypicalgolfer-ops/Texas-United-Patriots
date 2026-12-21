@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "congress-fails-to-pass-defense-bill-first-time-in-65-years-texas": [
+  ("What is the NDAA?", "The National Defense Authorization Act is the yearly bill that sets policy for the military. Congress has passed one every year for 65 years, according to Roll Call."),
+  ("Why did the defense bill fail?", "Democrats in both chambers opposed it over the Iran war and the lack of limits on war funding. The House rejected it three times in December, and the Senate vote fell short of the 60 votes needed."),
+  ("What happens to the troops' pay raise?", "Fox News reported that the delay holds up an up-to-6% pay bump for service members and many military construction contracts. A new bill would have to pass the new Congress.")],
+ "congress-extends-fisa-702-spying-law-no-warrant-requirement-texas": [
+  ("What is FISA Section 702?", "It lets intelligence agencies, especially the NSA, collect communications of foreign targets abroad without a traditional warrant. It can sweep up Americans' messages too, according to Deseret News."),
+  ("Did the extension require a warrant?", "No. KUTV reported that the House deal had minor reforms but no warrant requirement."),
+  ("What happens next?", "Roll Call reported the extension is short-term and meant to give Democratic negotiators time to work on a deal in the new Congress, which is sworn in January 3.")],
  "federal-gun-licensing-bill-what-it-means-for-texas": [
   ("Would this bill require a license to own a gun?", "Yes. Senator Warren's release says it would require a federal or state-issued firearms license to purchase or own a gun. Bearing Arms reads the bill as covering ammunition too."),
   ("Is the bill likely to become law?", "Bearing Arms says it has \"virtually no chance of becoming law\" while President Trump is in office. It has only been introduced, and it must pass both chambers of Congress."),
