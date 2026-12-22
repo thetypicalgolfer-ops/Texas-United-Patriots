@@ -1,0 +1,69 @@
+{
+ "slug": "congress-passes-china-ai-chip-export-controls-what-it-means-for-texas",
+ "label": "National",
+ "read": 4,
+ "img": "congress-passes-china-ai-chip-export-controls-what-it-means-for-texas",
+ "alt": "A federal officer directs traffic at a busy cargo port where shipments are inspected",
+ "title": "Congress Passes China AI Chip Export Controls, 331-0. Here's What It Means for Texas",
+ "dek": "The Senate passed it without objection and the House cleared it 331-0. The package aims to stop America's most advanced computer chips from reaching China.",
+ "desc": "Congress sent President Trump a three-bill package to keep advanced AI chips out of China. What the bills do, what the other side says, and what it means for Texas.",
+ "lead": "Democrats and Republicans do not agree on much. This week they agreed on this: America's most advanced computer chips should not end up in China. On Monday, December 21, 2026, the House passed a package of export rules 331-0, and it now goes to President Trump.",
+ "body": [
+  [
+   "What Congress Passed",
+   "The Senate passed the package without objection early Sunday, December 20, in an overnight session as senators wrapped up their work for the year. The House cleared it Monday by a vote of 331-0. It now goes to President Trump. The White House did not tell Fox News whether he will sign it.\n\nThe package bundles three bills. Lawmakers first tried to put the rules in the annual defense bill. When that bill stalled, they passed the chip rules on their own."
+  ],
+  [
+   "What the Three Bills Do",
+   "The AI OVERWATCH Act blocks sales of the most advanced U.S. AI chips to China and other countries of concern for at least 18 months. It also requires the Commerce Department to notify Congress before it approves certain other chip sales to Chinese companies. And it closes loopholes that let foreign buyers reach U.S. computing power through the cloud.\n\nThe Chip Security Act fights smuggling. It requires location tracking or other verification for chips once they leave the factory, and tamper alerts. The MATCH Act goes after the machines that make chips. It requires U.S. agencies to work with allies so chipmaking equipment does not reach countries of concern, and it threatens trade penalties on allies that do not set and enforce similar rules.\n\nSen. Tom Cotton, R-Ark., who led the Chip Security Act, said: \"Communist China's efforts to buy, smuggle, steal, and copy our cutting-edge technologies pose a direct threat to America's national security and long-term technological advantage.\" Sen. Elizabeth Warren, D-Mass., said: \"Passing these bills is a critical step forward to ensure advanced American technology does not end up in the hands of China or other countries of concern.\""
+  ],
+  [
+   "Why Now",
+   "The Associated Press reports that a widening congressional investigation is looking at how the Trump administration handled chip exports, because Nvidia's most advanced chips reached China despite U.S. restrictions. At a Senate Banking Committee hearing, Commerce Secretary Howard Lutnick was sharply criticized when he refused to take responsibility for the flow of exported chips, AP reports. He testified that Commerce was putting in place a GPS-like tracker requirement on certain exported chips.\n\nFox News says the aim is to keep Beijing from getting U.S. technology that could support autonomous weapons, cyberwarfare, surveillance and battlefield intelligence."
+  ],
+  [
+   "What It Means for Texas and Texans",
+   "Texas is where much of this technology is being put to work. The Texas Tribune reports that data centers have told the state they plan to invest $4 trillion in Texas over the life of the projects planned so far, and the number of state-qualified data centers has grown to 230. These buildings are full of the advanced chips the new law is about.\n\nFor Texans, the issue is simple. Chips that reach China can end up in weapons and spy tools aimed at American families and at the soldiers who train at Texas bases. Tracking rules also mean the companies building here have clear rules to follow.\n\nThere is a fair concern on the other side. Industry voices often warn that tight export rules can cost American companies sales. Supporters answer that this package passed unanimously because national security has to come first."
+  ],
+  [
+   "What You Can Do",
+   "The bills are headed to the President's desk, so the next step is to watch whether the rules are enforced. Texans can call their U.S. senators and their U.S. representative and ask them to keep pressing for real tracking and real penalties for smugglers.\n\nAt the state level, call your state representative and senator and ask how Texas will protect its grid and its taxpayers as the data center boom grows. And stand with the Texas United Patriots movement as we keep faith, family and freedom at the front of the conversation in Austin and in Washington."
+  ]
+ ],
+ "sources": [
+  [
+   "Fox News: Congress targets China's AI ambitions with sweeping bipartisan chip crackdown headed to Trump (Dec. 21, 2026)",
+   "https://www.foxnews.com/politics/congress-targets-chinas-ai-ambitions-sweeping-bipartisan-chip-crackdown-headed-trump"
+  ],
+  [
+   "Fox Business: Senate passes bipartisan AI chip export controls targeting China, sends package to House (Dec. 20, 2026)",
+   "https://www.foxbusiness.com/politics/senate-passes-bipartisan-ai-chip-export-controls-targeting-china-sends-package-house.amp"
+  ],
+  [
+   "Associated Press via WPXI: Congress rushes to tighten AI export controls in aftermath of Nvidia investigations (Dec. 20, 2026)",
+   "https://www.wpxi.com/news/business/congress-rushes/CMQKKBOUDA2GRDY3FDPW526X6Y/"
+  ],
+  [
+   "Texas Tribune: Texas data centers to receive $6.6 billion in sales tax breaks over the next two years (Dec. 19, 2026)",
+   "https://www.texastribune.org/2026/12/19/texas-data-centers-sales-tax-exemption-estimate-2027-2028/"
+  ],
+  [
+   "Photo: CBP Photography, Public domain, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Port_of_Savannah_Non-Intrusive_Inspections_(NII)_and_Cargo_Operations_(53068226222).jpg"
+  ]
+ ],
+ "faq": [
+  [
+   "What did Congress pass on AI chips?",
+   "A package of three bills, the AI OVERWATCH Act, the Chip Security Act and the MATCH Act. The Senate passed it without objection and the House passed it 331-0 on December 21, 2026."
+  ],
+  [
+   "Has President Trump signed it?",
+   "Not as of Fox News's report on December 21. The White House did not say whether he will sign it."
+  ],
+  [
+   "How does the Chip Security Act stop smuggling?",
+   "It requires location-tracking tools and tamper alerts once advanced chips leave the factory."
+  ]
+ ]
+}

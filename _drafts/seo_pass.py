@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "congress-passes-china-ai-chip-export-controls-what-it-means-for-texas": [
+  ("What did Congress pass on AI chips?", "A package of three bills, the AI OVERWATCH Act, the Chip Security Act and the MATCH Act. The Senate passed it without objection and the House passed it 331-0 on December 21, 2026."),
+  ("Has President Trump signed it?", "Not as of Fox News's report on December 21. The White House did not say whether he will sign it."),
+  ("How does the Chip Security Act stop smuggling?", "It requires location-tracking tools and tamper alerts once advanced chips leave the factory.")],
+ "texas-data-center-sales-tax-break-6-6-billion-what-texans-should-know": [
+  ("How much will the Texas data center sales tax break cost?", "The Comptroller's office estimates nearly $6.6 billion over 2027 and 2028: $2.61 billion in 2027 and $3.97 billion in 2028."),
+  ("What does Senate Bill 293 do?", "It would repeal the data center sales tax exemption. It was filed by Sen. Joan Huffman, R-Houston, and the Texas Tribune reports it has bipartisan support."),
+  ("When can the Legislature act?", "The 2027 session starts January 12, 2027.")],
  "congress-fails-to-pass-defense-bill-first-time-in-65-years-texas": [
   ("What is the NDAA?", "The National Defense Authorization Act is the yearly bill that sets policy for the military. Congress has passed one every year for 65 years, according to Roll Call."),
   ("Why did the defense bill fail?", "Democrats in both chambers opposed it over the Iran war and the lack of limits on war funding. The House rejected it three times in December, and the Senate vote fell short of the 60 votes needed."),
