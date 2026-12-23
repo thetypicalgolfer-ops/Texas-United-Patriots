@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "supreme-court-term-limits-bill-what-texans-need-to-know": [
+  ("What is the Reform the Court Act?", "It is a bill by Senator Elissa Slotkin, a Michigan Democrat, that would limit Supreme Court justices to 18 years of service or age 75, whichever comes first, with a new nomination about every two years."),
+  ("Which justices would be affected first?", "Fox News reported that Justices Clarence Thomas, John Roberts and Samuel Alito would be first in line to leave, because each has served more than 18 years."),
+  ("Is the bill likely to become law?", "Fox News reported that it could face constitutional challenges, because Article III has long been read to give justices lifetime appointments. The bill also still has to pass Congress.")],
+ "texas-bill-new-tax-on-guns-and-ammo-what-texans-need-to-know": [
+  ("What does Texas House Bill 1586 do?", "It would add a one percent tax on each dealer sale of a firearm, ammunition or firearm accessory, on top of the regular sales tax, starting September 1, 2027."),
+  ("Where would the money from the HB 1586 tax go?", "The bill says the money would go to a general revenue account that can be spent only on the family violence program of the Health and Human Services Commission."),
+  ("When does the Texas Legislature meet?", "The 2027 session begins January 12, and lawmakers can file bills until March 12, according to the NRA's lobbying arm.")],
  "congress-passes-china-ai-chip-export-controls-what-it-means-for-texas": [
   ("What did Congress pass on AI chips?", "A package of three bills, the AI OVERWATCH Act, the Chip Security Act and the MATCH Act. The Senate passed it without objection and the House passed it 331-0 on December 21, 2026."),
   ("Has President Trump signed it?", "Not as of Fox News's report on December 21. The White House did not say whether he will sign it."),
