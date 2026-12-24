@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "somali-refugee-deportation-pause-what-texans-need-to-know": [
+  ("How long does the pause on Somali refugee deportations last?", "The administrative stay runs until at least January 8, to give the court time for briefing and deliberation. It does not decide the case."),
+  ("Does the judge's order end the case?", "No. It is only a stay to allow time for briefing and deliberation. The court has not yet decided the underlying legal dispute."),
+  ("What is the deadline the administration set for refugees to leave?", "Refugees were told they have until February 15 to leave on their own, take $3,000 and a free flight home, or face removal.")],
+ "us-china-trade-truce-extended-what-it-means-for-texas": [
+  ("How long is the U.S.-China trade truce extended?", "The Busan Agreement is extended six months, through July 10, 2027. It was set to expire on January 10."),
+  ("What is the Export Controls Modernization Act?", "It is a bill Congress passed this week that strengthens export enforcement so advanced chips do not reach America's enemies. The White House has not said whether Trump will sign it."),
+  ("Why does the trade truce matter to Texans?", "Tariffs and trade deals change costs and customers for farmers, builders and small businesses. A six-month extension gives them time to plan.")],
  "supreme-court-term-limits-bill-what-texans-need-to-know": [
   ("What is the Reform the Court Act?", "It is a bill by Senator Elissa Slotkin, a Michigan Democrat, that would limit Supreme Court justices to 18 years of service or age 75, whichever comes first, with a new nomination about every two years."),
   ("Which justices would be affected first?", "Fox News reported that Justices Clarence Thomas, John Roberts and Samuel Alito would be first in line to leave, because each has served more than 18 years."),
