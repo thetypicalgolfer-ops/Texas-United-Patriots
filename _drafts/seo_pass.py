@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "doj-seeks-texas-voter-rolls-after-500000-registration-backlog": [
+  ("When will the Justice Department ask Texas for the voter roll?", "Democracy Docket reports the department plans to make the request on December 30, 2026."),
+  ("What records does the department want?", "The unredacted voter roll used for the 2026 midterms, and access to 500,000 voter records it says were affected by the backlog, according to Democracy Docket and Breitbart."),
+  ("Has a court blocked this?", "In October a federal judge blocked the department's nationwide voter-roll project. The department appealed and asked the court whether the Texas request conflicts with earlier orders.")],
+ "fbi-broke-spy-law-rules-court-ruling-what-americans-should-know": [
+  ("What is Section 702?", "It is part of the Foreign Intelligence Surveillance Act. It lets spy agencies compel U.S. tech and telecom companies to hand over communications of foreigners overseas without individual warrants, though Americans' messages can be swept up too."),
+  ("When was the ruling issued and released?", "The Foreign Intelligence Surveillance Court issued it on March 17, 2026, and the Office of the Director of National Intelligence released it on Monday, December 21, 2026."),
+  ("Did Congress add a warrant requirement?", "No. Nextgov reports the extension, which runs through June 17, 2027, does not include a measure to require warrants for searches of Americans' data.")],
  "somali-refugee-deportation-pause-what-texans-need-to-know": [
   ("How long does the pause on Somali refugee deportations last?", "The administrative stay runs until at least January 8, to give the court time for briefing and deliberation. It does not decide the case."),
   ("Does the judge's order end the case?", "No. It is only a stay to allow time for briefing and deliberation. The court has not yet decided the underlying legal dispute."),

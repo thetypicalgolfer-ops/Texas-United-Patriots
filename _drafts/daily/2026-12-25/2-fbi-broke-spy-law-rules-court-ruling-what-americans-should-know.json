@@ -1,0 +1,61 @@
+{
+ "slug": "fbi-broke-spy-law-rules-court-ruling-what-americans-should-know",
+ "label": "National",
+ "read": 4,
+ "img": "fbi-broke-spy-law-rules-court-ruling-what-americans-should-know",
+ "alt": "The south side of the J. Edgar Hoover FBI Building in Washington, D.C., with American flags",
+ "title": "A Court Says the FBI Broke Spy-Law Rules: What It Means for Texans' Privacy",
+ "dek": "A secret ruling made public on December 21 found the FBI did not properly track searches of Americans' data. Days earlier, the Senate voted 73-25 to extend the program.",
+ "desc": "A newly released court ruling says the FBI broke Section 702 spy-law rules. Here is what the court found, what the FBI's side says, and what it means for Texans.",
+ "lead": "A federal court has found that the FBI broke the rules on how it searches Americans' communications. The ruling is from March, but the public only saw it on Monday, December 21, 2026, one day after the Senate voted 73-25 to extend the program it covers.",
+ "body": [
+  [
+   "What the Court Found",
+   "The ruling comes from the Foreign Intelligence Surveillance Court and is dated March 17. The Office of the Director of National Intelligence released it this week. It concerns Section 702 of the Foreign Intelligence Surveillance Act, a program that lets spy agencies compel American tech and telecom companies to hand over texts, emails and phone calls of foreigners overseas without individual warrants.\n\nAmericans get swept up too, when they write or call those foreign targets. Nextgov reports that the court found FBI filtering tools let staff run extra searches of intelligence databases without the required privacy safeguards. The FBI also did not properly record certain searches, and it delayed fixing known violations, according to the opinion. The court said government reporting \"on the agencies’ querying practices has been significantly incomplete.\""
+  ],
+  [
+   "How Long the Problems Ran",
+   "Nextgov says the court began looking at one FBI filtering tool in September 2024. By March 2025, the Justice Department's National Security Division found the tool was running extra searches, but officials lacked the records to say whether they followed the rules. On January 15 of this year, the government told the court that several filtering functions across two FBI systems could break internal rules and the law itself. Some of those functions were designed around 2014.\n\nThe court's finding invalidated proposed search procedures across the FBI, NSA, CIA and the National Counterterrorism Center. This is not the first time. Fox News reports that in 2022 the same court found the FBI had conducted \"more than 278,000 improper queries of Section 702 intelligence data\" over several years."
+  ],
+  [
+   "The Other Side",
+   "The government's side is that the ruling is old news. The Office of the Director of National Intelligence says a higher court narrowed the March ruling and that \"stronger safeguards were put in place, including required written justifications and audit logs for all such searches.\" Intelligence officials also say a warrant requirement would threaten national security investigations, and Nextgov notes that some searches of Americans' data can help identify victims of cyberattacks."
+  ],
+  [
+   "What It Means for Texas and Texans",
+   "Texans write to relatives, customers and business partners overseas every day. Our ports, oil companies, ranches and border towns do business around the world. Under this program, those messages can end up in a government database, and agents can search them without a warrant.\n\nCongress did not add a warrant rule. Nextgov reports the extension runs through June 17, 2027, and does not include the warrant requirement privacy groups have wanted. Senator Rand Paul told reporters, \"I think it's a mistake to let FISA collect information on Americans, search that information without a warrant,\" after the vote. Our movement has always held that the government must follow the Constitution, including the Fourth Amendment's protection against unreasonable searches."
+  ],
+  [
+   "What You Can Do",
+   "The next fight over this program comes before June 2027. Call your state representative and state senator and tell them Texans expect their privacy protected and the law followed. Ask them to speak up with our members of Congress, who write the rules the FBI must follow. Then stand with Texas United Patriots, share this story with a neighbor, and help us keep watch."
+  ]
+ ],
+ "sources": [
+  [
+   "Nextgov/FCW: FBI failed to track some searches of Americans' data under contentious surveillance program, court says",
+   "https://www.nextgov.com/cybersecurity/2026/12/fbi-failed-track-some-searches-americans-data-under-contentious-surveillance-program-court-says/417967/"
+  ],
+  [
+   "Fox News: FBI broke Section 702 domestic surveillance rules, newly released court ruling shows",
+   "https://www.foxnews.com/politics/fbi-broke-section-702-domestic-surveillance-rules-newly-released-court-ruling-shows"
+  ],
+  [
+   "Photo: Tim Evanson, CC BY-SA 2.0, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Looking_WNW_at_south_facade_-_J_Edgar_Hoover_Building_-_Washington_DC_-_2012.jpg"
+  ]
+ ],
+ "faq": [
+  [
+   "What is Section 702?",
+   "It is part of the Foreign Intelligence Surveillance Act. It lets spy agencies compel U.S. tech and telecom companies to hand over communications of foreigners overseas without individual warrants, though Americans' messages can be swept up too."
+  ],
+  [
+   "When was the ruling issued and released?",
+   "The Foreign Intelligence Surveillance Court issued it on March 17, 2026, and the Office of the Director of National Intelligence released it on Monday, December 21, 2026."
+  ],
+  [
+   "Did Congress add a warrant requirement?",
+   "No. Nextgov reports the extension, which runs through June 17, 2027, does not include a measure to require warrants for searches of Americans' data."
+  ]
+ ]
+}
