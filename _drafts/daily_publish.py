@@ -180,6 +180,16 @@ def validate(paths):
     return errs, arts
 
 
+BUILDING = re.compile(r"\b(buildings?|courthouse|court house|capitol|city hall|headquarters|pentagon|white house|supreme court of|facade|skyline|office tower|statehouse)\b", re.I)
+PEOPLE = re.compile(r"\b(people|crowds?|m[ae]n|wom[ae]n|agents?|officers?|soldiers?|troops|famil(?:y|ies)|voters?|protesters?|marchers?|justices|judges?|workers?|deput(?:y|ies)|students?|parents?|veterans?|texans?|migrants?|refugees?|rally)\b", re.I)
+
+
+def building_photos(arts):
+    """Bart, 2026-12-25: "I hate buildings". The picture shows the story's subject, never the place where it was decided."""
+    return [f"{a['slug']}: the picture is a building ('{a['alt'].strip()}'); use one of the story's real subject (people, action, the thing itself)"
+            for a in arts if a.get("alt") and BUILDING.search(a["alt"]) and not PEOPLE.search(a["alt"])]
+
+
 def build_page(a):
     tpl = open(f"articles/{SRC}.html").read()
     old_t = re.search(r"<title>(.*?)(?: — Texas United Patriots)?</title>", tpl).group(1)  # suffix was dropped from titles 2026-12-09 (69f3566); stay tolerant either way
@@ -190,6 +200,8 @@ def build_page(a):
     s = tpl.replace(old_t, E(a["title"].strip())).replace(old_d, E(a["desc"].strip()))
     s = s.replace(f"{SRC}.html", f"{a['slug']}.html").replace(f"{SRC}_og.jpg", f"{a['img']}_og.jpg")
     s = s.replace(old_img, f'<img alt="{E(a["alt"].strip())}" class="w-full h-[50vh] object-cover" src="../{a["img"]}.webp"/>')
+    # the share preview must describe this story's photo, not the template's (2026-12-25: 31 pages said "Come and Take It flag")
+    s = re.sub(r'(<meta (?:property|name)="(?:og|twitter):image:alt" content=")[^"]*(")', lambda m: m.group(1) + E(a["alt"].strip()) + m.group(2), s)
     s = s.replace(f'uppercase px-3 py-1 mb-6">{old_label}</span>', f'uppercase px-3 py-1 mb-6">{E(a["label"])}</span>', 1)
     s = re.sub(r'(text-on-surface-variant">)\d+ min read(</span>)', rf'\g<1>{int(a["read"])} min read\2', s, count=1)
     body = f'                            <p class="font-body text-xl leading-relaxed text-on-surface mb-6 italic">{E(a["lead"].strip())}</p>\n'
@@ -261,6 +273,8 @@ def main():
     o = ap.parse_args()
     paths = sorted(glob.glob(f"_drafts/daily/{o.date}/[12]-*.json"))
     errs, arts = validate(paths)
+    if o.validate_only:  # only the writer is stopped by this one; a missed picture never costs the day its stories
+        errs += building_photos(arts)
     if errs:
         print("FAILED: " + "; ".join(errs)); sys.exit(1)
     if o.validate_only:
