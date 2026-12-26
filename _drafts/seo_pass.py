@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "roblox-75-million-texas-settlement-what-parents-should-know": [
+  ("How much is Roblox paying Texas?", "Roblox will pay $75 million in five installments of $15 million. The first is due by February 3, 2027, and $10 million of it covers the attorney general's legal fees and costs."),
+  ("Did Roblox admit it did anything wrong?", "No. Roblox denies the allegations and agreed to settle without admitting liability or violating any laws."),
+  ("What new protections will Roblox have to add?", "Age checks before chat, limits on adults chatting with children under 16, permanent bans after one confirmed severe violation, and more parental controls, including daily screen time limits for linked accounts by the end of 2027.")],
+ "texas-streaming-tax-fight-what-it-means-for-texans": [
+  ("Do Texans pay sales tax on Netflix and Hulu?", "Yes. Since 2014 the state has taxed streaming subscriptions under a rule based on a 1984 cable television law. A new rule amendment would end that, unless a court stops it."),
+  ("Why did Austin sue?", "The city says the state rushed the rule-making process and went beyond its authority, and that it would lose between $1.6 million and $2.4 million this fiscal year."),
+  ("How much could a family save?", "The comptroller's office says a YouTube TV base package subscriber could save up to $82.16 a year, and Amazon Prime or Apple TV+ subscribers $14.84 a year.")],
  "doj-seeks-texas-voter-rolls-after-500000-registration-backlog": [
   ("When will the Justice Department ask Texas for the voter roll?", "Democracy Docket reports the department plans to make the request on December 30, 2026."),
   ("What records does the department want?", "The unredacted voter roll used for the 2026 midterms, and access to 500,000 voter records it says were affected by the backlog, according to Democracy Docket and Breitbart."),
