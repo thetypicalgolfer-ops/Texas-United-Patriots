@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "texas-driverless-vehicles-nearly-triple-in-four-months-what-texans-should-know": [
+  ("How many driverless vehicles are on Texas roads?", "ABC13 reported that state DMV data shows 4,678 driverless vehicles on Texas roads this week, up from 1,632 four months earlier and 3,164 in October."),
+  ("What does Texas law require of driverless vehicle companies?", "Senate Bill 2807 requires companies that run driverless vehicles for business to hold an authorization from TxDMV and to give DPS a first-responder interaction plan. The requirement became enforceable on May 28, 2026."),
+  ("What gap did Texas lawmakers find?", "TxDMV officials told a Senate committee that current law does not require serious or deadly crashes involving driverless vehicles to be reported to the department.")],
+ "diesel-falls-below-5-a-gallon-first-time-since-july-what-it-means-for-texas": [
+  ("When did diesel fall below $5 a gallon?", "AAA's national average fell to $4.99 on December 24, 2026, the first time under $5 since July 15, according to CBS News."),
+  ("What was the record price for diesel in 2026?", "The record was $6.53 a gallon on September 22, according to AAA figures reported by CBS News and WLOS."),
+  ("Is diesel back to prewar prices?", "No. WLOS reported diesel is still about 33% more expensive than on February 28, when it averaged $3.76 a gallon.")],
  "roblox-75-million-texas-settlement-what-parents-should-know": [
   ("How much is Roblox paying Texas?", "Roblox will pay $75 million in five installments of $15 million. The first is due by February 3, 2027, and $10 million of it covers the attorney general's legal fees and costs."),
   ("Did Roblox admit it did anything wrong?", "No. Roblox denies the allegations and agreed to settle without admitting liability or violating any laws."),

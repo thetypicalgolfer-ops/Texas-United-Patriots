@@ -1,0 +1,65 @@
+{
+ "slug": "texas-driverless-vehicles-nearly-triple-in-four-months-what-texans-should-know",
+ "label": "Analysis",
+ "read": 4,
+ "img": "texas-driverless-vehicles-nearly-triple-in-four-months-what-texans-should-know",
+ "alt": "A white self-driving Jaguar I-Pace with a roof sensor dome on a San Francisco street; the photo was taken in California, not Texas",
+ "title": "Driverless Vehicles on Texas Roads Nearly Tripled in Four Months. Here's What Texans Should Know",
+ "dek": "State data shows 4,678 driverless vehicles on Texas roads, up from 1,632 in August. Lawmakers found a gap in the rules before the 2027 session.",
+ "desc": "Driverless vehicles on Texas roads rose from 1,632 to 4,678 in four months. What state data shows, the crash-reporting gap lawmakers found, and what Texans can do.",
+ "lead": "Driverless vehicles are no longer a test. State data shows 4,678 of them on Texas roads this week, up from 1,632 four months ago. Now Texas lawmakers are asking whether the rules written in 2025 keep up.",
+ "body": [
+  [
+   "The Numbers",
+   "ABC13 in Houston reported that Texas Department of Motor Vehicles data shows the number of driverless vehicles on Texas roads has grown fast. Four months ago there were 1,632. By October the count was 3,164. This week it is 4,678, a jump of nearly 200% in four months.\n\nThe growth is not only cars. A trucking company, Kodiak AI, launched automated 18-wheelers on I-45 between Dallas and Houston with no one behind the wheel. Only a couple of trucks run now, but the company plans to have 100 by next year. North Texas is a hub. Kodiak's Blake Calvert told state senators that Dallas-Fort Worth is the \"epicenter of autonomous trucking, not just in the United States, but in the world.\""
+  ],
+  [
+   "What Texas Law Requires",
+   "Senate Bill 2807, passed in 2025, says a company must get authorization from the Texas Department of Motor Vehicles (TxDMV) before it runs driverless vehicles for business. The company must also give the Texas Department of Public Safety a plan that tells police, firefighters and ambulance crews how to deal with the vehicle. The rule became enforceable on May 28, 2026.\n\nTxDMV can issue, restrict and revoke these authorizations. DPS and local police enforce traffic laws on the road. A car you own and use only for yourself does not need an authorization.\n\nKodiak's vice president of external affairs, Daniel Goff, told ABC13 the company must register its vehicles and file that first-responder plan. He said the truck \"can always pull itself over\" if something goes wrong, and that Kodiak has tested the technology for more than three million miles."
+  ],
+  [
+   "The Gap Lawmakers Found",
+   "On a Tuesday hearing covered by NBC 5 in Dallas-Fort Worth, the Texas Senate Committee on Transportation learned that TxDMV is not automatically told when a driverless vehicle is in a serious or deadly crash. TxDMV Enforcement Director Corrie Thompson said the agency learned of a deadly crash in Dallas through media reports. \"The current statute as written does not have a mandate for reporting to the department,\" she said.\n\nState Sen. Charles Perry, R-Lubbock, said that answer deeply alarmed him as a legislator and that news reports should not be the state's first source of information.\n\nFairness matters here. The preliminary Dallas police report did not name a final fault. TxDMV described it this way: a human-driven vehicle hit a person who entered the road outside a crosswalk and threw that person into a driverless vehicle going the other way. Lawmakers said they raised the crash as an example of a reporting gap, not as proof the driverless vehicle caused it.\n\nABC13 found more weak spots. State officials said they have investigated companies, but none has had an authorization revoked. The complaint form the state launched this summer is voluntary. ABC13 found only one closed complaint, and officials said it was filed by mistake. Attorney Sadi Antonmattei-Goitia told ABC13, \"I think it was a good start. I think it's important to recognize the need for regulation for this industry, but I think it doesn't go far enough.\" He said lawmakers should consider rules on how companies keep data after a crash."
+  ],
+  [
+   "What It Means for Texas and Texans",
+   "Supporters of the technology say it can make roads safer and move freight more cheaply. DPS said about 3,760 people died in crashes on Texas roads in 2025, even as fatal crashes fell nearly 10% from the year before, and one senator suggested the state eventually compare driverless vehicles with human drivers.\n\nTexans who share the road with these vehicles deserve a simple promise: when something goes wrong, the state knows quickly and can act. Today, by the agency's own words, the law does not require that. Families hurt in a crash also need the vehicle's data kept, or a case can be lost before it starts.\n\nThis is also a question of limited government done right. Texas welcomed new business. Clear, narrow rules on reporting and records protect drivers and keep honest companies from being blamed for the mistakes of others."
+  ],
+  [
+   "What You Can Do",
+   "The Texas Legislature starts its 2027 session in less than a month, and lawmakers have already filed bills tied to driverless vehicles. Call your state representative and your state senator. Ask them to require crash reporting to TxDMV and data preservation after a serious crash, without piling on rules that punish safe operators.\n\nThen stand with the movement. Share this story with a neighbor who drives I-45 or I-35, and keep watching what Austin does."
+  ]
+ ],
+ "sources": [
+  [
+   "ABC13 Houston: State data shows driverless vehicles have increased by nearly 200% since August",
+   "https://abc13.com/story/state-data-shows-driverless-vehicles-have-increased-200-august/20166708/"
+  ],
+  [
+   "NBC 5 Dallas-Fort Worth: As driverless vehicles grow in DFW, Texas lawmakers weigh safety",
+   "https://www.nbcdfw.com/news/local/texas-autonomous-vehicles-safety-dfw/4067723/"
+  ],
+  [
+   "Texas Department of Motor Vehicles: Automated Vehicles Regulatory Program",
+   "https://www.txdmv.gov/AVprogram"
+  ],
+  [
+   "Photo: 9yz, CC BY 4.0, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Front_Quarter_View_01.jpg"
+  ]
+ ],
+ "faq": [
+  [
+   "How many driverless vehicles are on Texas roads?",
+   "ABC13 reported that state DMV data shows 4,678 driverless vehicles on Texas roads this week, up from 1,632 four months earlier and 3,164 in October."
+  ],
+  [
+   "What does Texas law require of driverless vehicle companies?",
+   "Senate Bill 2807 requires companies that run driverless vehicles for business to hold an authorization from TxDMV and to give DPS a first-responder interaction plan. The requirement became enforceable on May 28, 2026."
+  ],
+  [
+   "What gap did Texas lawmakers find?",
+   "TxDMV officials told a Senate committee that current law does not require serious or deadly crashes involving driverless vehicles to be reported to the department."
+  ]
+ ]
+}
