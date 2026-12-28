@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "texas-school-voucher-program-faces-repeal-fight-what-parents-should-know": [
+  ("When do applications for Texas Education Freedom Accounts close?", "Applications for the 2027-28 school year opened December 8, 2026 and close March 4, 2027. Families are selected by lottery after the window closes."),
+  ("How many Texas students use Education Freedom Accounts?", "The Texas Tribune reports the $1 billion program has served more than 110,000 students this year, with more than 101,000 on the interest list for 2027-28."),
+  ("Can the Texas Legislature repeal the school choice program?", "Democrats won the Texas House and have filed repeal bills, but Fox News reports the Republican-controlled Senate stands in the way of outright repeal for now.")],
+ "federal-gun-license-bill-warren-what-texans-need-to-know": [
+  ("What is Senate Bill 6055?", "S. 6055 is the Gun Violence Prevention and Community Safety Act of 2026, introduced December 17, 2026 by Senator Elizabeth Warren with Senators Cory Booker and Ed Markey. It is 282 pages long and has been referred to the Senate Finance Committee."),
+  ("Would S. 6055 require a license to own a gun?", "Yes. Senator Warren's press release says it would require a federal or state-issued firearms license to purchase or own a gun. The NRA says the license would require a written exam and a live-fire test."),
+  ("Will S. 6055 become law?", "It is unlikely soon. The NRA says the bill's path is narrow in the current Congress and expects it to be reintroduced when the next Congress begins in January.")],
  "texas-driverless-vehicles-nearly-triple-in-four-months-what-texans-should-know": [
   ("How many driverless vehicles are on Texas roads?", "ABC13 reported that state DMV data shows 4,678 driverless vehicles on Texas roads this week, up from 1,632 four months earlier and 3,164 in October."),
   ("What does Texas law require of driverless vehicle companies?", "Senate Bill 2807 requires companies that run driverless vehicles for business to hold an authorization from TxDMV and to give DPS a first-responder interaction plan. The requirement became enforceable on May 28, 2026."),
