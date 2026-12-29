@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "cuba-strike-war-powers-congress-what-texans-need-to-know": [
+  ("What is the War Powers Act?", "It is a 1973 law. As PBS explains it, the President may use military force only with approval from Congress unless responding to a direct threat, must notify Congress within 48 hours of an attack, and is limited to 60 days before Congress must approve."),
+  ("What did the U.S. strike in Cuba?", "The administration says F-35 jets hit a military-industrial site known as the Havana shipyard on December 28, 2026, and destroyed offensive weapons including attack drones. Cuba's president disputes the U.S. reasons."),
+  ("What can Texans do?", "Call your U.S. representative and both U.S. senators and ask what evidence shows a direct threat and whether Congress will act under the War Powers Act.")],
+ "texas-app-store-law-parents-court-fight-what-texans-need-to-know": [
+  ("What does Texas SB 2420 require?", "App stores must verify users' ages, link a minor's account to a parent's account and get parental consent before a minor downloads, buys or uses an app. Developers must assign age ratings."),
+  ("Is the Texas app store law in effect?", "A federal judge blocked it in December 2025, but the Fifth Circuit stayed that order in May 2026 while the appeal goes on. The latest reports we reviewed do not show a final ruling, so check the court docket."),
+  ("Who is challenging the law?", "The Computer & Communications Industry Association, a tech trade group, and Students Engaged in Advancing Texas, a youth group.")],
  "texas-school-voucher-program-faces-repeal-fight-what-parents-should-know": [
   ("When do applications for Texas Education Freedom Accounts close?", "Applications for the 2027-28 school year opened December 8, 2026 and close March 4, 2027. Families are selected by lottery after the window closes."),
   ("How many Texas students use Education Freedom Accounts?", "The Texas Tribune reports the $1 billion program has served more than 110,000 students this year, with more than 101,000 on the interest list for 2027-28."),

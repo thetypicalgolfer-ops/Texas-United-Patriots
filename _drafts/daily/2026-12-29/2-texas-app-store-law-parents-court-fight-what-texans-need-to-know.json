@@ -1,0 +1,65 @@
+{
+ "slug": "texas-app-store-law-parents-court-fight-what-texans-need-to-know",
+ "label": "Parental Rights",
+ "read": 4,
+ "img": "texas-app-store-law-parents-court-fight-what-texans-need-to-know",
+ "alt": "A young woman with glasses looks down at a smartphone she holds in one hand in a Swedish cafe; the photo is a stock image, not a Texas family",
+ "title": "Parents or Big Tech? Where the Texas App Store Law Stands in Court",
+ "dek": "Texas Senate Bill 2420 would make app stores check ages and get a parent's okay before a minor downloads an app. Tech groups are fighting it in federal court.",
+ "desc": "Texas Senate Bill 2420 requires app stores to verify ages and get parental consent for minors. Here is what the law does, the court fight so far, and what parents can do.",
+ "lead": "Texas wrote a law to put parents, not Big Tech, in charge of what kids download. A trade group for the tech industry and a group of Texas students have been fighting it in federal court ever since.",
+ "body": [
+  [
+   "What the Law Does",
+   "Senate Bill 2420 is called the App Store Accountability Act. Governor Greg Abbott signed it on May 21, 2025, and it was set to take effect January 1, 2026. KXAN reports it requires an app store owner to use \"a commercially reasonable method of verification to verify the individual's age.\" It also requires the store to link a minor's account to a parent or guardian's account and to get parental consent before the minor can download, purchase or use an app.\n\nThe Texas Tribune reports app developers must also assign age ratings and tell app stores about big changes. Parental consent is not required for some emergency or educational apps, such as crisis hotlines. The Texas Attorney General enforces the law."
+  ],
+  [
+   "The Court Fight So Far",
+   "The Computer & Communications Industry Association, a tech trade group, sued in October 2025. A student group called Students Engaged in Advancing Texas filed its own case. On December 23, 2025, Judge Robert Pitman of the federal court in Austin blocked the law. He wrote that parts of it are \"unconstitutionally vague\" and \"exceedingly overbroad,\" according to the Texas Tribune.\n\nTexas appealed. On May 28, 2026, the Fifth Circuit Court of Appeals issued an order that said the preliminary injunctions were \"temporarily and administratively STAYED,\" which let the law move forward while the appeal goes on. The industry group's own timeline says the U.S. Supreme Court denied its emergency request in July 2026 and declined to vacate that stay. In the reports we reviewed, the Fifth Circuit had not yet ruled on the main appeal. Check the court's docket for anything newer."
+  ],
+  [
+   "Both Sides",
+   "Supporters say the law gives families the tools. State Senator Angela Paxton, who wrote the bill, said: \"The App Store Accountability Act puts parents back in the driver's seat when it comes to their children's devices.\" State Representative Caroline Fairly said the law is about making sure parents, not big tech, decide what their kids can download.\n\nOpponents say it goes too far. Matt Schruers, who leads the industry group, said: \"This law does not empower parents. It pushes parents to the side and says the state's going to decide for you.\" The group also argues the law burdens free speech for every user, since everyone would have to prove their age before downloading an app."
+  ],
+  [
+   "What It Means for Texas and Texans",
+   "If you are a Texas parent, this law is meant to give you a say before your child downloads an app. It does not ban any app. It sets up a check and asks for your consent. If courts end up striking it down, that tool could go away. If they uphold it, Texas could become a model for other states.\n\nThe court fight shows something else: the biggest tech companies and their trade groups have the money and lawyers to challenge any state that tries to protect families. Texans are not asking for a ban. We are asking that parents, not corporations, have the final word at home."
+  ],
+  [
+   "What You Can Do",
+   "Call your state representative and state senator and thank them for standing up for parents, or tell them you want the law defended. Ask what Texas will do if the courts strike it down, and ask them to bring forward fixes when the Legislature meets in 2027. Talk with your own kids about the apps they use. And stand with the Texas United Patriots movement as we defend faith, family and freedom."
+  ]
+ ],
+ "sources": [
+  [
+   "KXAN: This Texas app store law could reshape online access as Supreme Court considers challenge",
+   "https://www.kxan.com/news/texas-politics/this-texas-app-store-law-could-reshape-online-access-as-supreme-court-considers-challenge/amp/"
+  ],
+  [
+   "Texas Tribune: Federal judge blocks Texas law restricting kids from app stores (Dec. 23, 2025)",
+   "https://www.texastribune.org/2025/12/23/texas-app-store-child-ban-age-verification/"
+  ],
+  [
+   "CCIA: CCIA v. Paxton litigation timeline",
+   "https://ccianet.org/litigation/ccia-v-paxton/"
+  ],
+  [
+   "Photo: Jonatan Svensson Glad, CC BY-SA 4.0, via Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Girl_Holding_a_Smartphone.jpg"
+  ]
+ ],
+ "faq": [
+  [
+   "What does Texas SB 2420 require?",
+   "App stores must verify users' ages, link a minor's account to a parent's account and get parental consent before a minor downloads, buys or uses an app. Developers must assign age ratings."
+  ],
+  [
+   "Is the Texas app store law in effect?",
+   "A federal judge blocked it in December 2025, but the Fifth Circuit stayed that order in May 2026 while the appeal goes on. The latest reports we reviewed do not show a final ruling, so check the court docket."
+  ],
+  [
+   "Who is challenging the law?",
+   "The Computer & Communications Industry Association, a tech trade group, and Students Engaged in Advancing Texas, a youth group."
+  ]
+ ]
+}
