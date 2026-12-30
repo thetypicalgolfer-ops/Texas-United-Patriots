@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "supreme-court-catholic-preschools-religious-liberty-what-texans-need-to-know": [
+  ("What is St. Mary Catholic Parish v. Roy about?", "It asks whether Colorado can bar Catholic preschools from its free universal preschool program unless they agree to rules on enrollment that conflict with Church teaching on sex and marriage."),
+  ("When will the Supreme Court decide the case?", "The case was argued on November 3, 2026. SCOTUSblog says a decision is expected next year."),
+  ("Does this case affect Texas?", "The ruling will set a rule for every state. It could shape how Texas and other states treat religious schools that take part in public programs.")],
+ "border-smugglers-turn-to-kidnapping-as-crossings-collapse-what-texans-should-know": [
+  ("How many people did the Border Patrol arrest on the southwest border in 2026?", "CBP's fiscal year 2026 table lists monthly Border Patrol apprehensions from 6,077 in January 2026 to 10,011 in May 2026."),
+  ("Are smugglers still operating?", "Yes. InSight Crime says migrant smuggling has not disappeared entirely, but it is quieter and costs more."),
+  ("Why does Juárez matter to Texas?", "Ciudad Juárez is across the border from El Paso. Crime groups there changed their business as crossings dropped.")],
  "cuba-strike-war-powers-congress-what-texans-need-to-know": [
   ("What is the War Powers Act?", "It is a 1973 law. As PBS explains it, the President may use military force only with approval from Congress unless responding to a direct threat, must notify Congress within 48 hours of an attack, and is limited to 60 days before Congress must approve."),
   ("What did the U.S. strike in Cuba?", "The administration says F-35 jets hit a military-industrial site known as the Havana shipyard on December 28, 2026, and destroyed offensive weapons including attack drones. Cuba's president disputes the U.S. reasons."),
