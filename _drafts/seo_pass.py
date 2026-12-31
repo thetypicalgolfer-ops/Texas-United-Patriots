@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "border-patrol-zero-releases-year-what-it-means-for-texas": [
+  ("How long has the Border Patrol released no one?", "CBP says the Border Patrol has released zero illegal aliens into the country for 19 consecutive months, through November 2026."),
+  ("How many people did the Border Patrol catch on the southwest border in November?", "CBP reports 8,867 apprehensions in November 2026, or 296 per day, which is 94% below the monthly average of the Biden administration."),
+  ("Are drugs still crossing the border?", "Yes. CBP says it seized more than 36,700 pounds of drugs nationwide in November 2026, including an 87% increase in fentanyl seizures compared with October.")],
+ "snap-teen-safety-settlement-what-texas-parents-should-know": [
+  ("How much is Snap paying?", "Snap says it will pay approximately $350 million over eight installments, and about $500 million if all remaining states and territories join."),
+  ("Is Texas part of the Snap agreement?", "Texas is not on the list of participating attorneys general published by Snap or by the New York attorney general."),
+  ("What new limits will teens get?", "Snap says teen accounts will be private by default, with time limits, night and school-hour quiet modes, and stronger parent tools, after a court approves the agreement.")],
  "supreme-court-catholic-preschools-religious-liberty-what-texans-need-to-know": [
   ("What is St. Mary Catholic Parish v. Roy about?", "It asks whether Colorado can bar Catholic preschools from its free universal preschool program unless they agree to rules on enrollment that conflict with Church teaching on sex and marriage."),
   ("When will the Supreme Court decide the case?", "The case was argued on November 3, 2026. SCOTUSblog says a decision is expected next year."),
