@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know": [
+  ("How much is the federal scholarship tax credit?", "The IRS says individuals can claim up to $1,700 starting January 1, 2027, and married couples filing jointly up to $3,400. Unused credit can be carried forward for up to five years."),
+  ("Is Texas taking part in the program?", "Yes. Texas is on the IRS list of participating states, but the IRS says Texas's list of approved scholarship charities was not yet posted as of January 1, 2027."),
+  ("How do I claim the credit?", "Give cash to an approved charity, get a donor number from it, and file IRS Form 8525 with your federal income tax return.")],
+ "trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it": [
+  ("Who qualifies for the $1,000 Trump Account deposit?", "The IRS says children who are U.S. citizens with a valid Social Security number and were born from January 1, 2025 through December 31, 2028."),
+  ("Do parents have to do anything to get the $1,000?", "Yes. The IRS says you must elect the $1,000 contribution, even if Treasury opened the account automatically, by submitting Form 4547."),
+  ("Where can I get help with a Trump Account?", "The IRS lists the Trump Accounts Help Center at 866-872-4547 and the website trumpaccounts.gov.")],
  "border-patrol-zero-releases-year-what-it-means-for-texas": [
   ("How long has the Border Patrol released no one?", "CBP says the Border Patrol has released zero illegal aliens into the country for 19 consecutive months, through November 2026."),
   ("How many people did the Border Patrol catch on the southwest border in November?", "CBP reports 8,867 apprehensions in November 2026, or 296 per day, which is 94% below the monthly average of the Biden administration."),
