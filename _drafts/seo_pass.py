@@ -5,6 +5,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://texasunitedpatriots.org"
 ORG = {"@type": "Organization", "name": "Texas United Patriots", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/texas_flag_hero.png"}}
 FAQ = {
+ "appraisal-cap-ends-what-texas-property-owners-should-know": [
+  ("What expired on December 31, 2026?", "A 20% yearly cap on appraisal increases for many non-homestead properties in Texas, created by Senate Bill 2 in 2023."),
+  ("Does this affect my homestead?", "No. The separate cap for qualifying primary residences stays in place."),
+  ("Will my tax bill rise by the same percent as my appraisal?", "Not necessarily. Tax rates and exemptions also affect the bill, according to Fox 4.")],
+ "texas-food-warning-labels-sb-25-what-texans-should-know": [
+  ("When do the Texas food warning labels start?", "The bill applies to food labels developed or copyrighted on or after January 1, 2027."),
+  ("How many ingredients are covered?", "The bill lists 44, including red 40, yellow 5, yellow 6, blue 1, titanium dioxide, BHA, BHT and partially hydrogenated oil."),
+  ("Are ingredients banned?", "No. The bill requires a warning label, not a ban.")],
  "new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know": [
   ("How much is the federal scholarship tax credit?", "The IRS says individuals can claim up to $1,700 starting January 1, 2027, and married couples filing jointly up to $3,400. Unused credit can be carried forward for up to five years."),
   ("Is Texas taking part in the program?", "Yes. Texas is on the IRS list of participating states, but the IRS says Texas's list of approved scholarship charities was not yet posted as of January 1, 2027."),
