@@ -16,7 +16,7 @@ function readToken(t) {
 }
 const page = (title, text) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} · Texas United Patriots</title></head>
 <body style="margin:0;background:#f1f5fb;font-family:Arial,Helvetica,sans-serif;color:#0b1b33;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box">
-<div style="max-width:460px;background:#fff;border-top:5px solid #bf0a30;box-shadow:0 10px 30px rgba(0,0,0,.08)"><div style="background:#002868;color:#fff;padding:16px 22px;font:900 18px Georgia,serif;text-transform:uppercase">&#9733; Texas United Patriots</div>
+<div style="max-width:460px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08)"><div style="background:#002868;color:#fff;padding:16px 22px;font:900 18px Georgia,serif;text-transform:uppercase">&#9733; Texas United Patriots</div>
 <div style="padding:24px 22px"><h1 style="margin:0 0 10px;font:900 24px Georgia,serif;color:#002868">${title}</h1><p style="margin:0 0 18px;font-size:16px;line-height:1.55">${text}</p><a href="/" style="color:#bf0a30;font-weight:bold">Go to texasunitedpatriots.org</a></div></div></body></html>`;
 
 export default async function handler(req, res) {

@@ -194,7 +194,7 @@
       "#tup-app-pending button{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;font:inherit;" +
       "padding:6px 12px;border-radius:4px;cursor:pointer;flex:none}" +
       "#tup-alerts-ask{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2350;background:#fff;" +
-      "border-top:6px solid #bf0a30;box-shadow:0 10px 40px rgba(0,20,60,.35);padding:18px 18px 16px;max-width:460px;margin:0 auto;" +
+      "box-shadow:0 10px 40px rgba(0,20,60,.35);padding:18px 18px 16px;max-width:460px;margin:0 auto;" +
       'font:400 16px/1.45 "Public Sans",system-ui,sans-serif;color:#334155}' +
       '#tup-alerts-ask h3{margin:0 0 6px;font:700 20px/1.15 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;color:#002868}' +
       "#tup-alerts-ask p{margin:0 0 14px}#tup-alerts-ask .row{display:flex;gap:10px;align-items:center}" +
@@ -320,7 +320,7 @@
         '.tup-mgetapp{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-bottom:12px;background:#bf0a30;color:#fff!important;' +
         "font:700 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}" +
         "#tup-appbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:12px;background:#002868;color:#fff;" +
-        "border-top:4px solid #bf0a30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,16,48,.3)}" +
+        "padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,16,48,.3)}" +
         "#tup-appbar img{width:44px;height:44px;border-radius:10px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}#tup-appbar .t{flex:1;min-width:0;font:400 14px/1.3 'Public Sans',system-ui,sans-serif}" +
         "#tup-appbar b{display:block;font:700 16px/1.15 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}" +
         "#tup-appbar .go{background:#bf0a30;color:#fff;text-decoration:none;font:700 15px/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;" +
@@ -500,7 +500,7 @@
         "#mobileMenu .tup-mwelcome{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);" +
         "color:#fff!important;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}" +
         // the article rail: a sponsor ad, not the blue join box
-        ".tup-railad{background:#fff;color:#1a1c1c;border:1px solid #e3e6ea;border-top:4px solid #bf0a30;padding:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.08)}" +
+        ".tup-railad{background:#fff;color:#1a1c1c;border:1px solid #e3e6ea;padding:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.08)}" +
         "@media (min-width:1024px){.tup-railad{position:sticky;top:96px}}" +
         ".tup-railad .ad-k{display:inline-block;font:700 .66rem/1 'Public Sans',Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6b7280;border:1px solid #d1d5db;padding:4px 7px}" +
         ".tup-railad img{display:block;max-width:100%;max-height:90px;margin:1rem 0 0}" +
@@ -512,7 +512,7 @@
         ".tup-railad .ad-more{display:block;text-align:center;margin-top:.7rem;font:600 .82rem 'Public Sans',Helvetica,Arial,sans-serif;color:#4b5563;text-decoration:underline}" +
         // share box
         "#tup-sharebox{position:fixed;inset:0;z-index:2000;background:rgba(5,12,28,.6);display:flex;align-items:center;justify-content:center;padding:16px}" +
-        "#tup-sharebox .sb-card{position:relative;background:#fff;color:#0b1b33;max-width:420px;width:100%;padding:26px 22px 20px;border-top:5px solid #bf0a30;box-shadow:0 24px 60px rgba(0,0,0,.4)}" +
+        "#tup-sharebox .sb-card{position:relative;background:#fff;color:#0b1b33;max-width:420px;width:100%;padding:26px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}" +
         "#tup-sharebox .sb-x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:30px;line-height:1;color:#6b7280;cursor:pointer}" +
         "#tup-sharebox .sb-k{font:700 12px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#bf0a30}" +
         "#tup-sharebox h3{font:700 26px/1.1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;margin:8px 0 6px}" +

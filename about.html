@@ -121,17 +121,16 @@
 .tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
-.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
 #mobileMenuBtn{color:#fff!important;top:16px!important}
-@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
+@media (min-width:1280px){.tup-right{display:flex}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
 @media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
 @media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
 </style>
 <style id="tup-foot">
 /* Site footer (Bart, 2026-12-04: "too blocky… make it look more professional… across the whole website"). */
-.tf{background:#0b1b33;color:rgba(255,255,255,.72);border-top:5px solid #bf0a30;font-family:"Public Sans",system-ui,sans-serif}
+.tf{background:#0b1b33;color:rgba(255,255,255,.72);font-family:"Public Sans",system-ui,sans-serif}
 .tf-in{max-width:1200px;margin:0 auto;padding:36px 20px 26px}
-.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px}
 .tf-id{display:flex;flex-direction:column;align-items:center;gap:10px}
 .tf-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none}
 .tf-brand svg{width:38px;height:38px;flex:none}
@@ -186,8 +185,7 @@
 
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
-        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
-        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
+        <div class="flex justify-between items-center px-6 pt-5 pb-5">
             <a href="index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED PATRIOTS</a>
         </div>
         <nav class="flex-1 flex flex-col px-6 pt-6">
@@ -222,7 +220,7 @@
                 <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
             </a>
         </nav>
-        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+        <div class="menu-item px-6 pt-8 pb-10 mt-6">
 <a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
         </div>
@@ -280,7 +278,6 @@
          language here: TUP stays off candidates (standing rule). Photo is a placeholder until Bart
          sends a new one. -->
     <section class="py-20 md:py-28 bg-[#0b1b33] text-white relative overflow-hidden" id="founder">
-        <div class="absolute top-0 left-0 right-0 h-[5px] bg-[#bf0a30]"></div>
         <div class="container mx-auto px-6 md:px-12">
             <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center lg:items-start max-w-6xl mx-auto">
                 <div class="w-full max-w-[420px] px-3 lg:w-5/12 lg:max-w-none">
@@ -302,7 +299,7 @@
                         <p class="font-bold text-white">God bless you, and God bless Texas.</p>
                     </div>
                     <img srcset="./rick-martinez-signature-w480.webp 480w, ./rick-martinez-signature.webp 640w" sizes="(min-width: 1024px) 50vw, 100vw" src="./rick-martinez-signature.webp" alt="Rick Martinez signature" width="640" height="194" loading="lazy" class="reveal reveal-up mt-6 w-[240px] md:w-[300px] h-auto -ml-1"/>
-                    <div class="reveal reveal-up mt-6 pt-6 border-t border-white/15">
+                    <div class="reveal reveal-up mt-8">
                         <p class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">Rick Martinez</p>
                         <p class="font-headline font-bold text-base uppercase tracking-[0.12em] text-white/60 mt-1">Founder, Texas United Patriots</p>
                     </div>
@@ -319,28 +316,28 @@
                 <h2 class="font-headline font-black text-4xl md:text-5xl text-on-surface leading-none uppercase tracking-tighter">Four Non-Negotiables.</h2>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="reveal reveal-up bg-white p-10 border-t-4 border-primary shadow-md">
+                <div class="reveal reveal-up bg-white p-10 shadow-md">
                     <span class="material-symbols-outlined text-primary text-5xl mb-4 block" style="font-variation-settings: 'FILL' 1;">church</span>
                     <h3 class="font-headline font-black text-xl uppercase tracking-tight mb-3">Faith</h3>
                     <p class="font-body text-xl text-on-surface-variant leading-relaxed">
                         Our rights come from God, not from government. A nation that forgets its Creator forgets its citizens next.
                     </p>
                 </div>
-                <div class="reveal reveal-up bg-white p-10 border-t-4 border-primary shadow-md">
+                <div class="reveal reveal-up bg-white p-10 shadow-md">
                     <span class="material-symbols-outlined text-primary text-5xl mb-4 block" style="font-variation-settings: 'FILL' 1;">family_restroom</span>
                     <h3 class="font-headline font-black text-xl uppercase tracking-tight mb-3">Family</h3>
                     <p class="font-body text-xl text-on-surface-variant leading-relaxed">
                         The family is the oldest and most important institution on earth. We will defend it without apology.
                     </p>
                 </div>
-                <div class="reveal reveal-up bg-white p-10 border-t-4 border-primary shadow-md">
+                <div class="reveal reveal-up bg-white p-10 shadow-md">
                     <span class="material-symbols-outlined text-primary text-5xl mb-4 block" style="font-variation-settings: 'FILL' 1;">flag</span>
                     <h3 class="font-headline font-black text-xl uppercase tracking-tight mb-3">Freedom</h3>
                     <p class="font-body text-xl text-on-surface-variant leading-relaxed">
                         A free people do not ask permission to speak, to worship, to bear arms, or to raise their children.
                     </p>
                 </div>
-                <div class="reveal reveal-up bg-white p-10 border-t-4 border-primary shadow-md">
+                <div class="reveal reveal-up bg-white p-10 shadow-md">
                     <span class="material-symbols-outlined text-primary text-5xl mb-4 block" style="font-variation-settings: 'FILL' 1;">public</span>
                     <h3 class="font-headline font-black text-xl uppercase tracking-tight mb-3">Texas First</h3>
                     <p class="font-body text-xl text-on-surface-variant leading-relaxed">
@@ -405,7 +402,7 @@
 
     <!-- Footer -->
     <!-- Share Strip -->
-    <section class="py-12 bg-white border-t border-slate-200">
+    <section class="py-12 bg-white">
         <div class="container mx-auto px-6 md:px-12">
             <div class="max-w-4xl mx-auto text-center sm:text-left">
                 <div class="share-bar" data-share-bar>

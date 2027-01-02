@@ -34,9 +34,9 @@
   d.innerHTML = '<button type="button" id="bagFab" class="fixed bottom-6 right-6 z-[60] bg-on-surface text-white font-headline font-black uppercase tracking-wider px-6 h-14 shadow-xl">Bag (<span id="bagN">0</span>)</button>' +
     '<div id="bagShade" class="fixed inset-0 z-[70] bg-black/50 hidden"></div>' +
     '<aside id="bagDrawer" class="fixed top-0 right-0 z-[80] h-full w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col" aria-label="Your bag">' +
-    '<div class="flex items-center justify-between border-b border-slate-200 px-6 h-20"><h2 class="font-headline font-black text-2xl uppercase">Your Bag</h2><button type="button" id="bagClose" class="text-3xl" aria-label="Close">&times;</button></div>' +
+    '<div class="flex items-center justify-between px-6 h-20"><h2 class="font-headline font-black text-2xl uppercase">Your Bag</h2><button type="button" id="bagClose" class="text-3xl" aria-label="Close">&times;</button></div>' +
     '<div id="bagList" class="flex-1 overflow-y-auto px-6 divide-y divide-slate-200"></div>' +
-    '<div class="border-t border-slate-200 p-6"><div class="flex justify-between font-headline font-black text-xl uppercase"><span>Subtotal</span><span id="bagSub">$0</span></div>' +
+    '<div class="bg-slate-50 p-6"><div class="flex justify-between font-headline font-black text-xl uppercase"><span>Subtotal</span><span id="bagSub">$0</span></div>' +
     '<p class="mt-1 font-body text-base text-on-surface-variant">Shipping and tax are calculated at checkout.</p>' +
     '<div id="ckForm"><button type="button" id="ckBtn" class="mt-5 w-full bg-primary hover:bg-primary-container text-white font-headline font-black text-lg uppercase tracking-[0.08em] h-14">Checkout</button></div></div></aside>';
   document.body.appendChild(d);

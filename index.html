@@ -386,15 +386,6 @@
             transition-delay: 0.6s;
         }
 
-        /* Border grow animation for the quote */
-        .border-grow {
-            border-left-color: transparent;
-            transition: border-left-color 0.6s ease 0.3s;
-        }
-
-        .border-grow.visible {
-            border-left-color: #5d0011;
-        }
 
         /* Social share bar */
         .share-bar {
@@ -529,17 +520,16 @@
 .tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
-.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
 #mobileMenuBtn{color:#fff!important;top:16px!important}
-@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
+@media (min-width:1280px){.tup-right{display:flex}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
 @media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
 @media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
 </style>
 <style id="tup-foot">
 /* Site footer (Bart, 2026-12-04: "too blocky… make it look more professional… across the whole website"). */
-.tf{background:#0b1b33;color:rgba(255,255,255,.72);border-top:5px solid #bf0a30;font-family:"Public Sans",system-ui,sans-serif}
+.tf{background:#0b1b33;color:rgba(255,255,255,.72);font-family:"Public Sans",system-ui,sans-serif}
 .tf-in{max-width:1200px;margin:0 auto;padding:36px 20px 26px}
-.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px}
 .tf-id{display:flex;flex-direction:column;align-items:center;gap:10px}
 .tf-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none}
 .tf-brand svg{width:38px;height:38px;flex:none}
@@ -602,8 +592,7 @@
 
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
-        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
-        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
+        <div class="flex justify-between items-center px-6 pt-5 pb-5">
             <a href="./index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED
                 PATRIOTS</a>
         </div>
@@ -651,7 +640,7 @@
                     class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
             </a>
         </nav>
-        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+        <div class="menu-item px-6 pt-8 pb-10 mt-6">
 <a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">
                 Faith · Family · Freedom</p>
@@ -734,7 +723,7 @@
         </section>
         <!-- BREAKING-END -->
         <style>
-            .tup-breaking{background:#0b1b33;color:#fff;border-top:6px solid #bf0a30;padding:28px 0 34px;position:relative;z-index:20}
+            .tup-breaking{background:#0b1b33;color:#fff;padding:28px 0 34px;position:relative;z-index:20}
             .tup-breaking .bk-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
             .tup-breaking .bk-pill{display:inline-flex;align-items:center;gap:10px;background:#bf0a30;color:#fff;font:700 clamp(20px,2vw,26px)/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.12em;padding:9px 16px}
             .tup-breaking .bk-dot{width:12px;height:12px;border-radius:50%;background:#fff;animation:bkPulse 1.4s ease-in-out infinite}
@@ -750,19 +739,19 @@
             .tup-breaking p{font-family:"Newsreader",Georgia,serif;font-size:clamp(17px,1.4vw,21px);line-height:1.4;color:#d9e1ee;margin:0 0 14px;max-width:46ch}
             .tup-breaking .bk-go{font:700 15px/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#fff;border-bottom:2px solid #bf0a30;padding-bottom:4px}
             .tup-breaking a:hover h2,.tup-breaking a:hover h3{text-decoration:underline;text-decoration-color:#bf0a30;text-underline-offset:6px}
-            .tup-breaking .bk-side{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+            .tup-breaking .bk-side{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}
             @media (min-width:1024px){
                 .tup-breaking .bk-grid{grid-template-columns:2.2fr 1fr;gap:36px;align-items:start}
                 .tup-breaking .bk-main{grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
                 .tup-breaking h2{font-size:clamp(30px,2.7vw,42px)}
-                .tup-breaking .bk-side{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(255,255,255,.15);padding:0 0 0 36px}
+                .tup-breaking .bk-side{grid-template-columns:1fr}
             }
             @media (prefers-reduced-motion:reduce){.tup-breaking .bk-dot{animation:none}}
         </style>
 
         <!-- LIVE NEWS WIRE (Bart, 2026-11-07): real headlines from the major newsrooms and Texas outlets,
              re-checked every 10 seconds via /api/news; new stories scroll in as they break. -->
-        <div id="liveWire" class="bg-primary border-y border-white/10 relative z-20">
+        <div id="liveWire" class="bg-primary relative z-20">
             <div class="flex items-stretch">
                 <div class="wire-label shrink-0 relative z-10">
                     <span class="wire-dot" aria-hidden="true"></span>
@@ -864,10 +853,8 @@
         <section class="py-14 md:py-20 bg-white" id="news">
             <div class="container mx-auto px-6 md:px-12 max-w-7xl">
                 <header class="text-center">
-                    <div class="border-t-[3px] border-on-surface"></div>
-                    <div class="border-t border-on-surface mt-[3px]"></div>
                     <h2 class="py-4 md:py-6"><span class="block font-headline font-bold text-2xl md:text-4xl uppercase tracking-[0.08em] text-primary mb-2">★ &nbsp;The Lone Star State's&nbsp; ★</span><span class="font-masthead font-black uppercase tracking-tight text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] leading-[0.9] text-on-surface">Texas News</span></h2>
-                    <div class="flex items-center justify-between gap-4 border-y border-slate-300 py-4 font-headline font-bold text-xl md:text-3xl uppercase tracking-wide text-on-surface-variant">
+                    <div class="flex items-center justify-between gap-4 py-4 font-headline font-bold text-xl md:text-3xl uppercase tracking-wide text-on-surface-variant">
                         <span id="newsDate" class="text-left"></span>
                         <span class="hidden sm:inline">Faith · Family · Freedom</span>
                         <a href="./news.html" class="text-primary hover:underline">All news &rarr;</a>
@@ -883,7 +870,7 @@
                         <p class="mt-3 font-body text-[17px] md:text-xl lg:text-2xl leading-relaxed text-on-surface-variant max-w-3xl">Beginning January 1, 2027, Texans can get a federal tax credit of up to $1,700 for gifts to groups that pay for children&#x27;s schooling. Texas is on the IRS list of states taking part.</p>
                         <p class="mt-4 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">4 min read</p>
                     </a>
-                        <aside class="hidden lg:flex mt-10 items-center gap-8 bg-[#002868] text-white px-10 py-9 border-b-4 border-[#BF0A30]" aria-label="Join Texas United Patriots">
+                        <aside class="hidden lg:flex mt-10 items-center gap-8 bg-[#002868] text-white px-10 py-9" aria-label="Join Texas United Patriots">
                             <svg class="w-14 h-14 shrink-0 fill-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.9l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg>
                             <div class="min-w-0 flex-1">
                                 <span class="block font-headline font-bold text-lg uppercase tracking-[0.12em] text-[#ffb3b3]">A Movement of the People</span>
@@ -895,7 +882,7 @@
                             </div>
                         </aside>
                     </div>
-                    <div class="lg:col-span-4 lg:pl-10 lg:border-l border-slate-300 divide-y divide-slate-200 border-t lg:border-t-0 pt-6 lg:pt-0">
+                    <div class="lg:col-span-4 divide-y divide-slate-200">
                         <a href="./articles/trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it.html" class="group grid grid-cols-[1fr_104px] lg:grid-cols-1 gap-4 py-5 first:pt-0 lg:first:pt-0">
                             <div class="min-w-0 lg:order-2">
                                 <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Energy &amp; Economy</span>
@@ -917,23 +904,23 @@
                     </div>
                 </div>
 
-                <div class="mt-10 border-t-2 border-on-surface pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200">
-                    <a href="./articles/snap-teen-safety-settlement-what-texas-parents-should-know.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+                <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 divide-y sm:divide-y-0 divide-slate-200">
+                    <a href="./articles/snap-teen-safety-settlement-what-texas-parents-should-know.html" class="group block py-5 lg:py-0">
                         <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Parental Rights</span>
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Snap Will Pay Up to $500 Million Over Teen Addiction Claims: What Texas Parents Should Know</h4>
                         <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">5 min read</p>
                     </a>
-                    <a href="./articles/supreme-court-catholic-preschools-religious-liberty-what-texans-need-to-know.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+                    <a href="./articles/supreme-court-catholic-preschools-religious-liberty-what-texans-need-to-know.html" class="group block py-5 lg:py-0">
                         <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Faith &amp; Values</span>
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Can Colorado Shut Catholic Preschools Out of Free Pre-K? The Supreme Court Hears the Case</h4>
                         <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">5 min read</p>
                     </a>
-                    <a href="./articles/border-smugglers-turn-to-kidnapping-as-crossings-collapse-what-texans-should-know.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+                    <a href="./articles/border-smugglers-turn-to-kidnapping-as-crossings-collapse-what-texans-should-know.html" class="group block py-5 lg:py-0">
                         <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">Border Security</span>
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">The Border Is Quiet, So Smugglers Turned to Kidnapping: What It Means for Texas</h4>
                         <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">5 min read</p>
                     </a>
-                    <a href="./articles/cuba-strike-war-powers-congress-what-texans-need-to-know.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+                    <a href="./articles/cuba-strike-war-powers-congress-what-texans-need-to-know.html" class="group block py-5 lg:py-0">
                         <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">National</span>
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">Who Decides on War? The Cuba Strike and the Fight Over Congress&#x27;s Power</h4>
                         <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">4 min read</p>
@@ -941,7 +928,7 @@
                 </div>
 
                 <div class="mt-12">
-                    <div class="flex items-baseline justify-between border-b-2 border-on-surface pb-2">
+                    <div class="flex items-baseline justify-between">
                         <h3 class="font-headline font-black text-xl uppercase tracking-[0.08em]">Latest</h3>
                         <a href="./news.html" class="font-headline font-bold text-[13px] lg:text-base uppercase tracking-[0.1em] text-primary hover:underline">See all &rarr;</a>
                     </div>
@@ -1017,14 +1004,13 @@
                             style="transition-delay: 0.1s;">
                             "The people of Texas deserve leaders who will stand up for their values."
                         </h2>
-                        <div class="reveal reveal-left border-grow border-l-4 border-primary pl-6 md:pl-8 py-4 mb-8"
+                        <div class="reveal reveal-left mb-8"
                             style="transition-delay: 0.25s;">
                             <p class="font-body italic text-lg md:text-xl text-on-surface-variant leading-relaxed">
                                 "We are drawing a line in the sand. Texas institutions must remain focused on
                                 excellence, family, and freedom—not social engineering or biased mainstream narratives."
                             </p>
-                            <p class="mt-4 font-headline font-bold text-lg uppercase tracking-wider text-primary">—
-                                Texas United Leadership</p>
+                            <p class="mt-4 font-headline font-bold text-lg uppercase tracking-wider text-primary">Texas United Leadership</p>
                         </div>
                         <p class="reveal reveal-up text-on-surface-variant text-xl md:text-lg leading-relaxed max-w-xl"
                             style="transition-delay: 0.4s;">
@@ -1131,7 +1117,7 @@
             </div>
         </section>
         <style>
-            .tup-joinbox{background:#0b1b33;color:#fff;padding:48px 0;border-top:5px solid #bf0a30}
+            .tup-joinbox{background:#0b1b33;color:#fff;padding:48px 0}
             .tup-joinbox .tj-grid{display:grid;gap:28px;max-width:1100px;margin:0 auto;align-items:center}
             .tup-joinbox .tj-kick{display:block;font:700 13px/1 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ff8a9a;margin-bottom:10px}
             .tup-joinbox h2{font:700 clamp(30px,4vw,46px)/1.02 "Oswald",sans-serif;text-transform:uppercase;margin:0 0 12px;text-wrap:balance}
@@ -1139,7 +1125,7 @@
             .tup-joinbox .tj-perks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
             .tup-joinbox .tj-perks li{font:600 14px/1.2 "Oswald",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:7px}
             .tup-joinbox .tj-perks li::before{content:"";width:7px;height:7px;background:#bf0a30;flex:none}
-            .tup-joinbox .tj-card{background:#fff;color:#0b1b33;padding:22px;border-top:4px solid #bf0a30;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+            .tup-joinbox .tj-card{background:#fff;color:#0b1b33;padding:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
             .tup-joinbox h3{font:700 20px/1.1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px}
             .tup-joinbox .tj-plans{display:grid;gap:8px;margin:0 0 16px}
             .tup-joinbox .tj-plan{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;text-align:left;background:#f6f8fb;border:1px solid #cfd6e0;color:#0b1b33;cursor:pointer;font:inherit;margin:0;height:auto;letter-spacing:0;text-transform:none}
@@ -1467,7 +1453,7 @@
 
     <!-- Footer -->
     <!-- Share Strip -->
-    <section class="py-12 bg-white border-t border-slate-200">
+    <section class="py-12 bg-white">
         <div class="container mx-auto px-6 md:px-12">
             <div class="max-w-4xl mx-auto text-center sm:text-left">
                 <div class="share-bar" data-share-bar>

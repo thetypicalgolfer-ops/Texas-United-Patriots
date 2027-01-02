@@ -126,17 +126,16 @@
 .tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
-.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
 #mobileMenuBtn{color:#fff!important;top:16px!important}
-@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
+@media (min-width:1280px){.tup-right{display:flex}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
 @media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
 @media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
 </style>
 <style id="tup-foot">
 /* Site footer (Bart, 2026-12-04: "too blocky… make it look more professional… across the whole website"). */
-.tf{background:#0b1b33;color:rgba(255,255,255,.72);border-top:5px solid #bf0a30;font-family:"Public Sans",system-ui,sans-serif}
+.tf{background:#0b1b33;color:rgba(255,255,255,.72);font-family:"Public Sans",system-ui,sans-serif}
 .tf-in{max-width:1200px;margin:0 auto;padding:36px 20px 26px}
-.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px}
 .tf-id{display:flex;flex-direction:column;align-items:center;gap:10px}
 .tf-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none}
 .tf-brand svg{width:38px;height:38px;flex:none}
@@ -190,8 +189,7 @@
 
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
-        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
-        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
+        <div class="flex justify-between items-center px-6 pt-5 pb-5">
             <a href="../index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED PATRIOTS</a>
         </div>
         <nav class="flex-1 flex flex-col px-6 pt-6">
@@ -226,7 +224,7 @@
                 <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
             </a>
         </nav>
-        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+        <div class="menu-item px-6 pt-8 pb-10 mt-6">
 <a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
         </div>
@@ -247,14 +245,14 @@
                     <div class="bg-white shadow-2xl p-6 sm:p-8 md:p-16">
                         <span class="inline-block bg-primary text-on-primary font-headline font-bold text-base tracking-[0.08em] uppercase px-3 py-1 mb-6">State Sovereignty</span>
                         <h1 class="font-headline font-black text-4xl md:text-5xl lg:text-6xl text-on-surface leading-[0.9] tracking-tight uppercase mb-6">Texas Sovereignty Act Passes House 86-41 — State Could Nullify Unconstitutional Federal Actions</h1>
-                        <div class="flex flex-wrap items-center gap-4 mb-10 border-b border-slate-200 pb-8">
+                        <div class="flex flex-wrap items-center gap-4 mb-10">
                             <time data-pubdate datetime="2025-05-08" class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant">May 8, 2025</time>
-                            <span data-pubdate-sep class="text-slate-300">|</span>
+                            <span data-pubdate-sep class="text-on-surface-variant">·</span>
                             <span class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant">7 min read</span>
-                            <span class="hidden sm:inline text-slate-300">|</span>
+                            <span class="hidden sm:inline text-on-surface-variant">·</span>
                             <span class="font-headline font-bold text-lg uppercase tracking-wider text-primary">Col. Samuel Briggs (Ret.)</span>
                         </div>
-                        <div class="mt-8 pb-6 border-b border-slate-200"><div class="share-bar" data-share-bar>
+                        <div class="mt-8 mb-8"><div class="share-bar" data-share-bar>
     <span class="share-label">Spread the Word</span>
     <div class="share-icons">
         <button class="share-btn" data-share="facebook" aria-label="Share on Facebook" title="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></button>
@@ -289,7 +287,7 @@
                                 If the committee determines that a federal action is unconstitutional, and if both chambers of the Texas Legislature and the Governor concur, that action can be declared null in Texas and unenforceable by state agencies. This means no Texas state employee, no Texas law enforcement officer, and no Texas agency would be permitted to enforce, implement, or cooperate with the invalidated federal action.
                             </p>
 
-                            <div class="bg-slate-50 border-l-4 border-primary p-8 my-10">
+                            <div class="bg-slate-50 p-8 my-10">
                                 <p class="font-headline font-black text-lg uppercase tracking-tight mb-2">State sovereignty doesn't defend itself.</p>
                                 <p class="font-body text-on-surface-variant mb-4">The Texas Sovereignty Act exists because citizens demanded it. Help us continue pushing for legislation that protects Texans from federal overreach — from the border to the schoolhouse.</p>
                                 <button class="bg-primary text-on-primary font-headline font-bold text-lg uppercase tracking-wider px-8 py-3 hover:bg-primary-container transition-all">Defend Texas Sovereignty</button>
@@ -316,7 +314,7 @@
                             </p>
                         </div>
 
-                        <div class="border-t border-slate-200 mt-12 pt-8 flex flex-wrap gap-3">
+                        <div class="mt-12 flex flex-wrap gap-3">
                             <span class="bg-slate-100 font-headline font-bold text-base uppercase tracking-wider px-4 py-2">Sovereignty</span>
                             <span class="bg-slate-100 font-headline font-bold text-base uppercase tracking-wider px-4 py-2">Tenth Amendment</span>
                             <span class="bg-slate-100 font-headline font-bold text-base uppercase tracking-wider px-4 py-2">Legislature</span>
@@ -398,13 +396,13 @@
             </div>
 
             <!-- RELATED-START -->
-            <section aria-label="Keep reading" class="mt-16 mb-14 border-t-[3px] border-on-surface pt-8"><h2 class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">Keep Reading</h2><div class="mt-6 grid gap-8 sm:grid-cols-3"><a href="./ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas.html" class="group block"><div class="overflow-hidden"><img srcset="../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas-w480.webp 480w, ../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas-w800.webp 800w, ../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas-w1200.webp 1200w, ../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" src="../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas.webp" alt="A tangled mass of blue, white and red network cables in a computer equipment rack" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-700"></div><span class="block mt-4 font-headline font-bold text-sm uppercase tracking-[0.18em] text-primary">State Sovereignty</span><h3 class="mt-1.5 font-body font-bold text-xl leading-snug text-on-surface group-hover:text-primary transition-colors">Hackers Hit State Payroll Systems in a Dozen States. Here&#x27;s What the White House Is Ordering</h3></a><a href="./new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know.html" class="group block"><div class="overflow-hidden"><img srcset="../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know-w480.webp 480w, ../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know-w800.webp 800w, ../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know-w1200.webp 1200w, ../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" src="../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know.webp" alt="A smiling student in a ball cap sits at a desk with a pen and handwritten notes, working on school assignments" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-700"></div><span class="block mt-4 font-headline font-bold text-sm uppercase tracking-[0.18em] text-primary">Education</span><h3 class="mt-1.5 font-body font-bold text-xl leading-snug text-on-surface group-hover:text-primary transition-colors">A New Federal Scholarship Tax Credit Starts Today: What Texas Families and Donors Should Know</h3></a><a href="./trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it.html" class="group block"><div class="overflow-hidden"><img srcset="../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it-w480.webp 480w, ../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it-w800.webp 800w, ../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it-w1200.webp 1200w, ../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" src="../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it.webp" alt="A newborn baby grips an adult&#x27;s finger in a black-and-white close-up photograph" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-700"></div><span class="block mt-4 font-headline font-bold text-sm uppercase tracking-[0.18em] text-primary">Energy &amp; Economy</span><h3 class="mt-1.5 font-body font-bold text-xl leading-snug text-on-surface group-hover:text-primary transition-colors">$1,000 for Every Newborn: What Texas Parents Must Do to Claim a Trump Account</h3></a></div></section>
+            <section aria-label="Keep reading" class="mt-16 mb-14"><h2 class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">Keep Reading</h2><div class="mt-6 grid gap-8 sm:grid-cols-3"><a href="./ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas.html" class="group block"><div class="overflow-hidden"><img srcset="../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas-w480.webp 480w, ../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas-w800.webp 800w, ../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas-w1200.webp 1200w, ../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" src="../ai-cyberattacks-state-payroll-systems-trump-cyber-memo-texas.webp" alt="A tangled mass of blue, white and red network cables in a computer equipment rack" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-700"></div><span class="block mt-4 font-headline font-bold text-sm uppercase tracking-[0.18em] text-primary">State Sovereignty</span><h3 class="mt-1.5 font-body font-bold text-xl leading-snug text-on-surface group-hover:text-primary transition-colors">Hackers Hit State Payroll Systems in a Dozen States. Here&#x27;s What the White House Is Ordering</h3></a><a href="./new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know.html" class="group block"><div class="overflow-hidden"><img srcset="../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know-w480.webp 480w, ../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know-w800.webp 800w, ../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know-w1200.webp 1200w, ../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" src="../new-federal-scholarship-tax-credit-starts-today-what-texas-families-and-donors-should-know.webp" alt="A smiling student in a ball cap sits at a desk with a pen and handwritten notes, working on school assignments" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-700"></div><span class="block mt-4 font-headline font-bold text-sm uppercase tracking-[0.18em] text-primary">Education</span><h3 class="mt-1.5 font-body font-bold text-xl leading-snug text-on-surface group-hover:text-primary transition-colors">A New Federal Scholarship Tax Credit Starts Today: What Texas Families and Donors Should Know</h3></a><a href="./trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it.html" class="group block"><div class="overflow-hidden"><img srcset="../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it-w480.webp 480w, ../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it-w800.webp 800w, ../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it-w1200.webp 1200w, ../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" src="../trump-accounts-1000-for-newborns-what-texas-parents-must-do-to-claim-it.webp" alt="A newborn baby grips an adult&#x27;s finger in a black-and-white close-up photograph" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-700"></div><span class="block mt-4 font-headline font-bold text-sm uppercase tracking-[0.18em] text-primary">Energy &amp; Economy</span><h3 class="mt-1.5 font-body font-bold text-xl leading-snug text-on-surface group-hover:text-primary transition-colors">$1,000 for Every Newborn: What Texas Parents Must Do to Claim a Trump Account</h3></a></div></section>
             <!-- RELATED-END -->
             <div class="text-center mt-12 mb-20">
                 <a href="../index.html#news" class="font-headline font-bold text-lg uppercase tracking-wider text-primary hover:text-primary-container transition-colors">&larr; Back to All News</a>
             </div>
         </div>
-                        <div class="mt-16 pt-10 border-t border-slate-200">
+                        <div class="mt-16">
                             <div class="share-bar" data-share-bar>
     <span class="share-label">Share This Story</span>
     <div class="share-icons">

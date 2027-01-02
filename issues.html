@@ -110,7 +110,7 @@
         .flip.is-flipped .flip-in { transform: rotateY(180deg); }
         .flip-face { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 2.5rem; border: 1px solid #e2e8f0; background: #fff;
             -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: box-shadow .2s ease; }
-        .flip-back { transform: rotateY(180deg); background: #0b1b33; color: #fff; border-color: #0b1b33; border-top: 5px solid #bf0a30; }
+        .flip-back { transform: rotateY(180deg); background: #0b1b33; color: #fff; border-color: #0b1b33; }
         .flip-face > p { flex: 1; }
         .flip-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .flip-cue { display: inline-flex; align-items: center; gap: 6px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #bf0a30; }
@@ -135,7 +135,7 @@
         /* Compact, editorial issue cards (Bart, 2026-12-07: "too clunky and big… way too big on the phone…
            make it look professional"). Smaller type and padding, no giant watermark icon, a thin red rule,
            priority as a small tag. Tailwind's CDN styles load after this, so the overrides are scoped to .flip. */
-        .flip .flip-face { padding: 1.5rem 1.6rem 1.25rem; border-top: 3px solid #bf0a30; }
+        .flip .flip-face { padding: 1.5rem 1.6rem 1.25rem; }
         .flip .flip-mark { display: none; }
         .flip .flip-face > .flex { gap: .8rem; margin-bottom: .85rem; align-items: center; }
         .flip .flip-face > .flex > .material-symbols-outlined { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: #f3f5f8; color: #bf0a30; }
@@ -143,7 +143,7 @@
         .flip .flip-face h2, .flip .flip-face h3 { font-size: 1.2rem; line-height: 1.15; letter-spacing: .01em; font-weight: 800; }
         .flip .flip-lead { font-size: 1.2rem; line-height: 1.4; margin-bottom: 1.1rem; max-width: 36ch; color: #334155; }
         .flip .flip-back > p { font-size: 1rem; line-height: 1.6; margin-bottom: 1.1rem; color: rgba(255,255,255,.88); }
-        .flip .flip-foot { padding-top: .8rem; border-top: 1px solid #e2e8f0; gap: 10px; }
+        .flip .flip-foot { padding-top: .8rem; gap: 10px; }
         .flip .flip-back .flip-foot { border-top-color: rgba(255,255,255,.14); }
         .flip .flip-foot > p { font-size: .72rem; line-height: 1; letter-spacing: .14em; padding: .4rem .55rem; background: #fbe9ec; color: #9a0826; }
         .flip .flip-back .flip-foot > p { background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
@@ -188,17 +188,16 @@
 .tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
-.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
 #mobileMenuBtn{color:#fff!important;top:16px!important}
-@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
+@media (min-width:1280px){.tup-right{display:flex}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
 @media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
 @media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
 </style>
 <style id="tup-foot">
 /* Site footer (Bart, 2026-12-04: "too blocky… make it look more professional… across the whole website"). */
-.tf{background:#0b1b33;color:rgba(255,255,255,.72);border-top:5px solid #bf0a30;font-family:"Public Sans",system-ui,sans-serif}
+.tf{background:#0b1b33;color:rgba(255,255,255,.72);font-family:"Public Sans",system-ui,sans-serif}
 .tf-in{max-width:1200px;margin:0 auto;padding:36px 20px 26px}
-.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px}
 .tf-id{display:flex;flex-direction:column;align-items:center;gap:10px}
 .tf-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none}
 .tf-brand svg{width:38px;height:38px;flex:none}
@@ -253,8 +252,7 @@
 
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
-        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
-        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
+        <div class="flex justify-between items-center px-6 pt-5 pb-5">
             <a href="index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED PATRIOTS</a>
         </div>
         <nav class="flex-1 flex flex-col px-6 pt-6">
@@ -289,7 +287,7 @@
                 <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
             </a>
         </nav>
-        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+        <div class="menu-item px-6 pt-8 pb-10 mt-6">
 <a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
         </div>
@@ -578,7 +576,7 @@
 
     <!-- Footer -->
     <!-- Share Strip -->
-    <section class="py-12 bg-white border-t border-slate-200">
+    <section class="py-12 bg-white">
         <div class="container mx-auto px-6 md:px-12">
             <div class="max-w-4xl mx-auto text-center sm:text-left">
                 <div class="share-bar" data-share-bar>

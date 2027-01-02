@@ -243,13 +243,13 @@ function resetEmail(link) {
   const text = `Texas United Patriots\n\nSomeone asked to reset the password for your membership. If it was you, open this link to choose a new password. It works for 30 minutes, one time:\n\n${link}\n\nIf you didn't ask, you can ignore this email. Your password stays the same.\n\nTexas United Patriots · texasunitedpatriots.org`;
   const html = `<!doctype html><html><body style="margin:0;background:#f1f5fb;font-family:Arial,Helvetica,sans-serif;color:#0b1b33">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5fb;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-top:5px solid #bf0a30">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff">
 <tr><td style="background:#002868;color:#fff;padding:18px 24px;font:900 20px Georgia,serif;letter-spacing:.02em;text-transform:uppercase">&#9733; Texas United Patriots</td></tr>
 <tr><td style="padding:28px 24px 8px"><h1 style="margin:0 0 12px;font:900 26px Georgia,serif;color:#002868">Reset your password</h1>
 <p style="margin:0 0 22px;font-size:16px;line-height:1.55">Someone asked to reset the password for your membership. If it was you, tap the button to choose a new one. The link works for 30 minutes, one time.</p>
 <p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#bf0a30;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:15px 26px">Choose a new password</a></p>
 <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#475569">If you didn't ask, you can ignore this email. Your password stays the same.</p></td></tr>
-<tr><td style="padding:16px 24px 22px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom &middot; texasunitedpatriots.org</td></tr>
+<tr><td style="padding:16px 24px 22px;font-size:12px;color:#64748b">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom &middot; texasunitedpatriots.org</td></tr>
 </table></td></tr></table></body></html>`;
   return { text, html };
 }
@@ -296,14 +296,14 @@ async function sendWelcome(to, name, link, until) {
   const text = `Texas United Patriots\n\nHi ${name.split(/\s+/)[0] || "there"},\n\nYou've been given a free membership to Texas United Patriots, ${term}. Every story, every morning, no charge.\n\nOpen this link to choose your password (it works for 7 days):\n\n${link}\n\nAfter that, sign in any time at texasunitedpatriots.org/sign-in.html with this email and your password, on up to 2 devices at a time. The TX Patriots app counts as one.\n\nTexas United Patriots · texasunitedpatriots.org`;
   const html = `<!doctype html><html><body style="margin:0;background:#f1f5fb;font-family:Arial,Helvetica,sans-serif;color:#0b1b33">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5fb;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-top:5px solid #bf0a30">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff">
 <tr><td style="background:#002868;color:#fff;padding:18px 24px;font:900 20px Georgia,serif;letter-spacing:.02em;text-transform:uppercase">&#9733; Texas United Patriots</td></tr>
 <tr><td style="padding:28px 24px 8px"><h1 style="margin:0 0 12px;font:900 26px Georgia,serif;color:#002868">Your free membership is ready</h1>
 <p style="margin:0 0 14px;font-size:16px;line-height:1.55">Hi ${first}, you've been given a free membership to Texas United Patriots, ${esc(term)}. Every story, every morning, no charge.</p>
 <p style="margin:0 0 22px;font-size:16px;line-height:1.55">Tap the button to choose your password. The link works for 7 days.</p>
 <p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#bf0a30;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:15px 26px">Choose my password</a></p>
 <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#475569">After that, sign in any time with this email and your password, on up to 2 devices at a time. The TX Patriots app counts as one.</p></td></tr>
-<tr><td style="padding:16px 24px 22px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom &middot; texasunitedpatriots.org</td></tr>
+<tr><td style="padding:16px 24px 22px;font-size:12px;color:#64748b">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom &middot; texasunitedpatriots.org</td></tr>
 </table></td></tr></table></body></html>`;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",

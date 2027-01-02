@@ -99,13 +99,13 @@ function render({ subject, message, address, name, email }) {
   const text = `${hi}\n\n${paras.join("\n\n")}\n\nBecome a member: ${SITE}/members.html\n\n--\nTexas United Patriots · ${address}\nDon't want these emails? Unsubscribe: ${unsub}`;
   const html = `<!doctype html><html><body style="margin:0;background:#f1f5fb;font-family:Arial,Helvetica,sans-serif;color:#0b1b33">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5fb;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-top:5px solid #bf0a30">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff">
 <tr><td style="background:#002868;color:#fff;padding:18px 24px;font:900 20px Georgia,serif;letter-spacing:.02em;text-transform:uppercase">&#9733; Texas United Patriots</td></tr>
 <tr><td style="padding:28px 24px 8px"><h1 style="margin:0 0 16px;font:900 26px/1.2 Georgia,serif;color:#002868">${esc(subject)}</h1>
 <p style="margin:0 0 14px;font-size:16px;line-height:1.6">${esc(hi)}</p>
 ${paras.map((p) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.6">${esc(p).replace(/\n/g, "<br>")}</p>`).join("\n")}
 <p style="margin:22px 0 26px"><a href="${SITE}/members.html" style="display:inline-block;background:#bf0a30;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:15px 28px">Become a member</a></p></td></tr>
-<tr><td style="padding:16px 24px 22px;font-size:12px;line-height:1.6;color:#64748b;border-top:1px solid #e2e8f0">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom<br>${esc(address)}<br>You're getting this because you signed up at texasunitedpatriots.org. <a href="${unsub}" style="color:#64748b">Unsubscribe</a></td></tr>
+<tr><td style="padding:16px 24px 22px;font-size:12px;line-height:1.6;color:#64748b">Texas United Patriots &middot; Faith &middot; Family &middot; Freedom<br>${esc(address)}<br>You're getting this because you signed up at texasunitedpatriots.org. <a href="${unsub}" style="color:#64748b">Unsubscribe</a></td></tr>
 </table></td></tr></table></body></html>`;
   return { text, html, unsub };
 }

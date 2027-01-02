@@ -102,7 +102,7 @@ for a in A + extra:
     f = f"articles/{a['slug']}.html"
     s = open(f).read()
     s = re.sub(r"\n?\s*<!-- RELATED-START -->.*?<!-- RELATED-END -->", "", s, flags=re.S)
-    block = ('\n            <!-- RELATED-START -->\n            <section aria-label="Keep reading" class="mt-16 mb-14 border-t-[3px] border-on-surface pt-8">'
+    block = ('\n            <!-- RELATED-START -->\n            <section aria-label="Keep reading" class="mt-16 mb-14">'
              '<h2 class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">Keep Reading</h2>'
              '<div class="mt-6 grid gap-8 sm:grid-cols-3">' + "".join(card(b) for b in related(a)) +
              '</div></section>\n            <!-- RELATED-END -->\n')
@@ -140,15 +140,15 @@ for f in glob.glob("articles/*.html"):
             continue
         d = datetime.date.fromisoformat(m.group(1))
     tag = (f'<time data-pubdate datetime="{d.isoformat()}" class="font-headline font-bold text-lg uppercase tracking-wider '
-           f'text-on-surface-variant">{d.strftime("%B")} {d.day}, {d.year}</time>\n                            <span data-pubdate-sep class="text-slate-300">|</span>\n                            ')
-    s2 = re.sub(r'<time data-pubdate[^>]*>[^<]*</time>\s*<span data-pubdate-sep[^>]*>\|</span>\s*', "", s)
-    s2, n = re.subn(r'<div class="flex (?:flex-wrap )?items-center gap-4 mb-10 border-b border-slate-200 pb-8">(\s*)(<span class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant">\d+ min read</span>)',
-                    lambda m: '<div class="flex flex-wrap items-center gap-4 mb-10 border-b border-slate-200 pb-8">' + m.group(1) + tag + m.group(2), s2, count=1)
+           f'text-on-surface-variant">{d.strftime("%B")} {d.day}, {d.year}</time>\n                            <span data-pubdate-sep class="text-on-surface-variant">·</span>\n                            ')
+    s2 = re.sub(r'<time data-pubdate[^>]*>[^<]*</time>\s*<span data-pubdate-sep[^>]*>[|·]</span>\s*', "", s)
+    s2, n = re.subn(r'<div class="flex (?:flex-wrap )?items-center gap-4 mb-10(?: border-b border-slate-200 pb-8)?">(\s*)(<span class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant">\d+ min read</span>)',
+                    lambda m: '<div class="flex flex-wrap items-center gap-4 mb-10">' + m.group(1) + tag + m.group(2), s2, count=1)
     if not n:
         print("no byline found:", f)
     # on phones the byline wraps after the read time: hide the divider that would start the second line
-    s2 = re.sub(r'<span class="text-slate-300">\|</span>(\s*<span class="font-headline font-bold text-lg uppercase tracking-wider text-primary">)',
-                r'<span class="hidden sm:inline text-slate-300">|</span>\1', s2, count=1)
+    s2 = re.sub(r'<span class="text-(?:slate-300|on-surface-variant)">[|·]</span>(\s*<span class="font-headline font-bold text-lg uppercase tracking-wider text-primary">)',
+                r'<span class="hidden sm:inline text-on-surface-variant">·</span>\1', s2, count=1)
     write(f, s2)
 
 # 5. WebSite schema on the homepage (site name in Google results)
@@ -166,11 +166,11 @@ shown = set(re.findall(r'href="\./articles/([^"]+)\.html"', re.sub(r"<!-- NATION
 pick = [a for a in A if (a["label"] == "National" or NAT.search(a["slug"])) and a["slug"] not in HOME_SKIP and a["slug"] not in shown]  # same election/politician list the homepage skips
 nat = re.sub(r"\n?\s*<!-- NATIONAL-AUTO-START -->.*?<!-- NATIONAL-AUTO-END -->", "", nat, flags=re.S)
 if pick:
-    grid = ('\n            <!-- NATIONAL-AUTO-START -->\n            <section class="mt-14 border-t-[3px] border-on-surface pt-8"><h2 class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">More National News</h2>'
+    grid = ('\n            <!-- NATIONAL-AUTO-START -->\n            <section class="mt-14"><h2 class="font-headline font-black text-2xl md:text-3xl uppercase tracking-tight">More National News</h2>'
             '<div class="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">' +
             "".join(card(b).replace('href="./', 'href="./articles/').replace('src="../', 'src="./') for b in pick) +
             '</div></section>\n            <!-- NATIONAL-AUTO-END -->\n')
-    marker = '            <div class="mt-14 border-t-2 border-on-surface pt-8 grid gap-6'
+    marker = '            <div class="mt-14 grid gap-6'
     assert marker in nat
     nat = nat.replace(marker, grid + marker, 1)
 write("national.html", nat)

@@ -1,12 +1,11 @@
 /* TUP 40-second ad band (Bart, 2026-12-09: "make the new ads live on the TUP site").
    Used on index.html (above "Become a Member") and members.html (above the plans).
    Phones get the 9:16 cut, everything else the 16:9 cut; nothing downloads until play (tup-ad.js). */
-.tup-adband{background:#0a0c10;color:#fff;padding:40px 0 44px;border-top:5px solid #bf0a30}
+.tup-adband{background:#0a0c10;color:#fff;padding:40px 0 44px}
 @media (min-width:768px){.tup-adband{padding:64px 0 68px}}
 .tup-adband .ta-grid{display:grid;gap:24px;max-width:1180px;margin:0 auto;align-items:center}
 @media (min-width:900px){.tup-adband .ta-grid{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px}}
 .tup-adband .ta-kick{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 'Public Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb3b3}
-.tup-adband .ta-kick::before{content:"";width:22px;height:3px;background:#bf0a30}
 .tup-adband h2{margin-top:12px;font:700 32px/1.02 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
 @media (min-width:768px){.tup-adband h2{font-size:46px}}
 .tup-adband .ta-nb{white-space:nowrap}
@@ -40,7 +39,6 @@
 @media (min-width:768px){.ta-libwrap{padding:8px 0 80px}}
 .ta-libwrap .ta-libin{max-width:1180px;margin:0 auto}
 .ta-libwrap h2{font:700 26px/1.05 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 20px;display:flex;align-items:center;gap:12px}
-.ta-libwrap h2::before{content:"";width:22px;height:3px;background:#bf0a30}
 @media (min-width:768px){.ta-libwrap h2{font-size:32px}}
 .ta-lib{display:grid;gap:20px;grid-template-columns:1fr}
 @media (min-width:640px){.ta-lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -60,7 +58,7 @@
 .ta-card h3{margin:8px 0 0;font:700 22px/1.08 'Oswald',sans-serif;text-transform:uppercase}
 .ta-card .go{display:inline-block;margin-top:12px;font:600 13px/1 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ff6b81}
 .ta-sharewrap{background:#0a0c10;padding:0 0 48px}
-.ta-sharewrap .ta-libin{max-width:1180px;margin:0 auto;border-top:1px solid rgba(255,255,255,.12);padding-top:28px;display:flex;flex-direction:column;gap:22px}
+.ta-sharewrap .ta-libin{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
 @media (min-width:900px){.ta-sharewrap .ta-libin{flex-direction:row;align-items:center;justify-content:space-between}}
 .ta-sharewrap .ta-all{display:inline-flex;align-items:center;gap:8px;color:#fff!important;text-decoration:none;font:600 14px/1 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid #bf0a30;padding-bottom:4px;align-self:flex-start}
 @media (min-width:900px){.ta-sharewrap .ta-all{align-self:center}}

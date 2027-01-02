@@ -25,7 +25,7 @@ out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
                         <p class="mt-4 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{when(lead)}</p>
                     </a>{ad}
                     </div>
-                    <div class="lg:col-span-4 lg:pl-10 lg:border-l border-slate-300 divide-y divide-slate-200 border-t lg:border-t-0 pt-6 lg:pt-0">
+                    <div class="lg:col-span-4 divide-y divide-slate-200">
 ''' + "".join(f'''                        <a href="./articles/{a["slug"]}.html" class="group grid grid-cols-[1fr_104px] lg:grid-cols-1 gap-4 py-5 first:pt-0 lg:first:pt-0">
                             <div class="min-w-0 lg:order-2">
                                 <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">{a["label"]}</span>
@@ -38,8 +38,8 @@ out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
 ''' for a in right) + '''                    </div>
                 </div>
 
-                <div class="mt-10 border-t-2 border-on-surface pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200">
-''' + "".join(f'''                    <a href="./articles/{a["slug"]}.html" class="group block py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+                <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 divide-y sm:divide-y-0 divide-slate-200">
+''' + "".join(f'''                    <a href="./articles/{a["slug"]}.html" class="group block py-5 lg:py-0">
                         <span class="block font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary">{a["label"]}</span>
                         <h4 class="mt-1.5 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] lg:text-2xl lg:leading-snug">{a["title"]}</h4>
                         <p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{when(a)}</p>
@@ -47,7 +47,7 @@ out = f'''<div class="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8">
 ''' for a in row) + '''                </div>
 
                 <div class="mt-12">
-                    <div class="flex items-baseline justify-between border-b-2 border-on-surface pb-2">
+                    <div class="flex items-baseline justify-between">
                         <h3 class="font-headline font-black text-xl uppercase tracking-[0.08em]">Latest</h3>
                         <a href="./news.html" class="font-headline font-bold text-[13px] lg:text-base uppercase tracking-[0.1em] text-primary hover:underline">See all &rarr;</a>
                     </div>

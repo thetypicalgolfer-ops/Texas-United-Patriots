@@ -164,7 +164,6 @@
     ".tup-h{font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:1.5rem;",
     "line-height:1.25;margin:0}",
     ".tup-h b{font-weight:700}",
-    ".tup-rule{width:56px;height:3px;background:#5d0011;margin:.75rem auto 1rem}",
     ".tup-sub{font-family:Newsreader,Georgia,serif;font-size:1.1rem;margin:0 0 1.5rem}",
 
     ".tup-field{text-align:left;margin-bottom:.9rem}",
@@ -187,8 +186,7 @@
     ".tup-prov:hover{background:#f6f6f6}",
     ".tup-prov svg{width:18px;height:18px;flex:none}",
 
-    ".tup-or{display:flex;align-items:center;gap:.9rem;margin:1rem 0;font-size:.95rem}",
-    ".tup-or:before,.tup-or:after{content:'';flex:1;height:1px;background:#dcdcdc}",
+    ".tup-or{text-align:center;margin:1rem 0;font-size:.95rem}",
     ".tup-err{color:#a81817;font-size:.85rem;margin-top:.55rem;min-height:1.1em;text-align:left}",
     ".tup-fine{font-size:.8rem;line-height:1.5;color:#333;margin:0 0 .9rem}",
     ".tup-fine a{color:#333;text-decoration:underline}",
@@ -205,7 +203,7 @@
        into the back end. The sheet scrolls internally on a short screen, so it is always reachable. */
     ".tup-foot{background:#002868;color:#fff;padding:.9rem 1.25rem;display:flex;flex-wrap:wrap;",
     "align-items:center;justify-content:center;gap:.5rem 1.5rem;font:600 .72rem 'Public Sans',Helvetica,Arial,sans-serif;",
-    "letter-spacing:.08em;text-transform:uppercase;border-top:4px solid #bf0a30}",
+    "letter-spacing:.08em;text-transform:uppercase}",
     ".tup-foot b{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:.9rem;letter-spacing:.02em}",
     ".tup-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.1rem}",
     ".tup-foot a{color:#fff;text-decoration:none;opacity:.85}.tup-foot a:hover{opacity:1;text-decoration:underline}",
@@ -233,7 +231,6 @@
   ovl.innerHTML = [
     '<div class="tup-inner">',
     '  <p class="tup-h" id="tup-title"><b>Subscribe</b> to keep reading.</p>',
-    '  <div class="tup-rule"></div>',
     '  <p class="tup-sub">Texas United Patriots membership. Your first 7 days are free, then $2.99 a month.</p>',
     '  <form id="tup-form" novalidate>',
     '    <div class="tup-field"><label for="tup-name">First name</label>',

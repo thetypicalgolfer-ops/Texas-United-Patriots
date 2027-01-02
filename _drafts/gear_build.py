@@ -81,14 +81,14 @@ for slug, name, tag, items in C:
         <button type="button" id="addBtn" class="flex-1 bg-primary hover:bg-primary-container text-white font-headline font-black text-lg uppercase tracking-[0.08em] transition-colors">Add to Bag</button>
       </div>
       <p class="mt-4 font-body text-lg text-on-surface-variant">Made for Texans. Every purchase supports the movement.</p>
-      <div class="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+      <div class="mt-8 divide-y divide-slate-200">
         <details open class="py-4"><summary class="cursor-pointer font-headline font-bold text-lg uppercase tracking-wide">Details</summary><p id="pDetail" class="mt-3 font-body text-lg text-on-surface-variant">{E(prods[0]["detail"])}</p></details>
         <details class="py-4"><summary class="cursor-pointer font-headline font-bold text-lg uppercase tracking-wide">Fit &amp; Size</summary><p class="mt-3 font-body text-lg text-on-surface-variant">Apparel is a classic unisex fit. If you are between sizes or like a relaxed fit, size up.</p></details>
         <details class="py-4"><summary class="cursor-pointer font-headline font-bold text-lg uppercase tracking-wide">Shipping &amp; Returns</summary><p class="mt-3 font-body text-lg text-on-surface-variant">Shipping, delivery times and returns are confirmed at checkout when the store opens.</p></details>
       </div>
     </div>
   </div>
-  <section class="mt-20 border-t-2 border-on-surface pt-6"><h2 class="font-headline font-black text-2xl uppercase tracking-tight">More Collections</h2><div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-6">{more}</div>
+  <section class="mt-20"><h2 class="font-headline font-black text-2xl uppercase tracking-tight">More Collections</h2><div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-6">{more}</div>
     <div class="mt-10 text-center"><a href="../gear.html" class="inline-flex border-2 border-on-surface px-10 py-4 font-headline font-black text-lg uppercase tracking-[0.08em] hover:bg-on-surface hover:text-white transition-colors">All Gear &rarr;</a></div></section>
 </div>
 <script>window.TUP_PRODUCTS = {json.dumps(prods)}; window.TUP_GALLERY = {json.dumps(gallery)};</script>

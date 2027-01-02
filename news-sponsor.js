@@ -21,7 +21,7 @@
   }
 
   var CSS =
-    ".tns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 32px;padding:16px 18px;border:2px solid #e5e7eb;border-left:6px solid #bf0a30;background:#fafafa;text-decoration:none;color:#1a1c1c;transition:border-color .2s}" +
+    ".tns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 32px;padding:16px 18px;border:2px solid #e5e7eb;background:#fafafa;text-decoration:none;color:#1a1c1c;transition:border-color .2s}" +
     ".tns:hover{border-color:#bf0a30}" +
     ".tns-k{font:700 14px/1 'Oswald','Public Sans',sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#5d0011}" +
     ".tns-b{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 260px}" +

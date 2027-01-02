@@ -302,7 +302,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, "articles", "*.html"))):
     # visible quick answers + FAQ schema on the bill articles
     faq_ld = None
     if slug in FAQ and 'data-quick-answers' not in s:
-        block = '                            <section data-quick-answers class="mt-12 border-t-4 border-primary pt-8"><h2 class="font-headline font-black text-2xl uppercase tracking-tight mb-6">Quick Answers</h2>' + "".join(
+        block = '                            <section data-quick-answers class="mt-12"><h2 class="font-headline font-black text-2xl uppercase tracking-tight mb-6">Quick Answers</h2>' + "".join(
             f'<h3 class="font-headline font-bold text-xl uppercase tracking-tight mt-6 mb-2">{html.escape(q)}</h3><p class="font-body text-xl leading-relaxed text-on-surface-variant mb-4">{html.escape(a)}</p>' for q, a in FAQ[slug]) + "</section>\n"
         anchor = '                            <p class="font-headline font-bold text-lg uppercase tracking-wider text-on-surface-variant/70 mt-10">Sources:'
         assert anchor in s, slug

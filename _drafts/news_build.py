@@ -48,14 +48,14 @@ def shell(body, path, title, desc, depth):
 def P(depth): return "../" if depth else "./"
 def nav(depth, cur=""):
     items = [("", "Front Page", "news.html")] + [(s, n, f"news/{s}.html") for s, n, _ in SECTIONS] + [("all", "Archive", "news/all.html")]
-    return ('<nav aria-label="Sections" class="mt-0 border-b border-slate-300 overflow-x-auto"><ul class="flex md:flex-wrap justify-start md:justify-center gap-x-6 gap-y-2 whitespace-nowrap py-3 px-1">' +
+    return ('<nav aria-label="Sections" class="mt-0 overflow-x-auto"><ul class="flex md:flex-wrap justify-start md:justify-center gap-x-6 gap-y-2 whitespace-nowrap py-3 px-1">' +
             "".join(f'<li><a href="{P(depth)}{u}" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] {"text-primary border-b-2 border-primary pb-1" if k == cur else "text-on-surface hover:text-primary"}">{E(n)}</a></li>' for k, n, u in items) + "</ul></nav>")
 def mast(depth, kicker, name, cur=""):
     return f'''        <div class="container mx-auto px-6 md:px-12 max-w-6xl">
             <header class="text-center">
-                <div class="border-t-[3px] border-on-surface"></div><div class="border-t border-on-surface mt-[3px]"></div>
+                
                 <h1 class="py-5 md:py-7"><span class="block font-headline font-bold text-xl md:text-3xl uppercase tracking-[0.08em] text-primary mb-2">{kicker}</span><span class="font-masthead font-black uppercase tracking-tight {"text-6xl sm:text-8xl md:text-9xl lg:text-[9rem]" if not cur else "text-5xl sm:text-7xl md:text-8xl"} leading-[0.9] text-on-surface">{E(name)}</span></h1>
-                <p id="newsDate" class="border-t border-slate-300 py-2.5 font-headline font-bold text-lg uppercase tracking-[0.18em] text-on-surface-variant">Texas United Patriots · Faith · Family · Freedom</p>
+                <p id="newsDate" class="py-2.5 font-headline font-bold text-lg uppercase tracking-[0.18em] text-on-surface-variant">Texas United Patriots · Faith · Family · Freedom</p>
                 {nav(depth, cur)}
             </header>
 '''
@@ -81,13 +81,13 @@ def pager(base, n, pages, d):
         out.append(f'<a href="{u(i)}" class="min-w-11 h-11 px-3 inline-flex items-center justify-center font-headline font-bold text-lg {"bg-on-surface text-white" if i == n else "border border-slate-300 hover:border-primary hover:text-primary"}"{" aria-current=\"page\"" if i == n else ""}>{i}</a>'); last = i
     prev = f'<a href="{u(n - 1)}" class="font-headline font-bold text-lg uppercase tracking-wider hover:text-primary">&larr; Newer</a>' if n > 1 else "<span></span>"
     nxt = f'<a href="{u(n + 1)}" class="font-headline font-bold text-lg uppercase tracking-wider hover:text-primary">Older &rarr;</a>' if n < pages else "<span></span>"
-    return f'<nav aria-label="Pages" class="mt-10 flex items-center justify-between gap-4 border-t-2 border-on-surface pt-6">{prev}<div class="flex flex-wrap gap-2">{"".join(out)}</div>{nxt}</nav>'
+    return f'<nav aria-label="Pages" class="mt-10 flex items-center justify-between gap-4">{prev}<div class="flex flex-wrap gap-2">{"".join(out)}</div>{nxt}</nav>'
 def listing(items, base, name, kicker, desc, cur):
     pages = max(1, math.ceil(len(items) / PER)); files = []
     for n in range(1, pages + 1):
         chunk = items[(n - 1) * PER: n * PER]; path = f"news/{base}.html" if n == 1 else f"news/{base}-{n}.html"
         body = mast(1, kicker, name, cur) + f'''            <p class="mt-6 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.12em] text-on-surface-variant/80">{f"Page {n} of {pages}" if pages > 1 else "Newest first"}</p>
-            <div class="divide-y divide-slate-200 border-t border-slate-200 mt-3">
+            <div class="divide-y divide-slate-200 mt-3">
 {chr(10).join(row(a, 1) for a in chunk)}
             </div>
             {pager(base, n, pages, 1)}
@@ -111,20 +111,20 @@ lead, sec2, tops = F[0], F[1:3], F[3:8]
 used = {a["slug"] for a in F[:8]}
 def headline(a, d, size="text-[18px] lg:text-xl"):
     return f'<article class="group relative py-4">{label(a, d)}<h3 class="mt-1 font-body font-bold {size} leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, d)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a, False)}</p></article>'
-front = mast(0, "★ &nbsp;The Lone Star State's&nbsp; ★", "Texas News") + f'''            <section class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
-                <div class="lg:col-span-6 lg:pr-8 lg:border-r border-slate-300"><article class="group relative">
+front = mast(0, "★ &nbsp;The Lone Star State's&nbsp; ★", "Texas News") + f'''            <section class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-6"><article class="group relative">
                     <div class="overflow-hidden">{img(lead, 0, "w-full aspect-[16/10]")}</div>
                     <div class="mt-4">{label(lead, 0)}</div>
                     <h2 class="mt-1 font-body font-bold text-[30px] leading-[1.1] md:text-5xl md:leading-[1.05] tracking-tight text-on-surface group-hover:text-primary"><a href="{link(lead, 0)}" class="after:absolute after:inset-0">{E(lead["title"])}</a></h2>
                     <p class="mt-3 font-body text-[17px] md:text-xl lg:text-2xl leading-relaxed text-on-surface-variant">{E(lead["dek"])}</p>
                     <p class="mt-3 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(lead)}</p>
                 </article>
-                <aside class="hidden lg:flex mt-8 items-center gap-6 bg-[#002868] text-white px-8 py-7 border-b-4 border-[#BF0A30]" aria-label="Join Texas United Patriots"><svg class="w-12 h-12 shrink-0 fill-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.9l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg><div class="min-w-0"><span class="block font-headline font-bold text-base uppercase tracking-[0.12em] text-[#ffb3b3]">A Movement of the People</span><p class="mt-1 font-body font-bold text-2xl leading-tight">50,000+ Texans in all 254 counties. Are you in?</p><div class="mt-4 flex flex-wrap gap-3"><a href="./contact.html" class="relative z-10 inline-flex items-center bg-[#BF0A30] hover:bg-white hover:text-[#002868] transition-colors font-headline font-black uppercase tracking-wider px-6 h-11">Join the Movement &rarr;</a><a href="./members.html" class="relative z-10 inline-flex items-center border-2 border-white/70 hover:bg-white hover:text-[#002868] transition-colors font-headline font-bold uppercase tracking-wider px-5 h-11">Become a Member</a></div></div></aside></div>
-                <div class="lg:col-span-3 lg:px-8 lg:border-r border-slate-300 divide-y divide-slate-200 border-t lg:border-t-0 border-slate-300">
+                <aside class="hidden lg:flex mt-8 items-center gap-6 bg-[#002868] text-white px-8 py-7" aria-label="Join Texas United Patriots"><svg class="w-12 h-12 shrink-0 fill-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.9l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg><div class="min-w-0"><span class="block font-headline font-bold text-base uppercase tracking-[0.12em] text-[#ffb3b3]">A Movement of the People</span><p class="mt-1 font-body font-bold text-2xl leading-tight">50,000+ Texans in all 254 counties. Are you in?</p><div class="mt-4 flex flex-wrap gap-3"><a href="./contact.html" class="relative z-10 inline-flex items-center bg-[#BF0A30] hover:bg-white hover:text-[#002868] transition-colors font-headline font-black uppercase tracking-wider px-6 h-11">Join the Movement &rarr;</a><a href="./members.html" class="relative z-10 inline-flex items-center border-2 border-white/70 hover:bg-white hover:text-[#002868] transition-colors font-headline font-bold uppercase tracking-wider px-5 h-11">Become a Member</a></div></div></aside></div>
+                <div class="lg:col-span-3 divide-y divide-slate-200">
 {"".join(f'<article class="group relative py-5 first:pt-0"><div class="overflow-hidden">{img(a, 0, "w-full aspect-[16/10]")}</div><div class="mt-3">{label(a, 0)}</div><h3 class="mt-1 font-body font-bold text-[19px] lg:text-2xl leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, 0)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a, False)}</p></article>' for a in sec2)}
                 </div>
-                <div class="lg:col-span-3 lg:pl-8 border-t lg:border-t-0 border-slate-300">
-                    <h2 class="font-headline font-black text-xl uppercase tracking-[0.1em] border-b-2 border-on-surface pb-2">Top Stories</h2>
+                <div class="lg:col-span-3">
+                    <h2 class="font-headline font-black text-xl uppercase tracking-[0.1em]">Top Stories</h2>
                     <div class="divide-y divide-slate-200">{"".join(headline(a, 0, "text-[18px] lg:text-xl") for a in tops)}</div>
                 </div>
             </section>
@@ -137,14 +137,14 @@ for s, name, _ in SECTIONS:
     if not items: continue
     f0, rest = items[0], items[1:]
     front += f'''            <section class="mt-14">
-                <div class="flex items-baseline justify-between border-t-2 border-on-surface pt-3"><h2 class="font-masthead font-black text-3xl md:text-4xl uppercase tracking-tight"><a href="./news/{s}.html" class="hover:text-primary">{E(name)} <span class="text-primary">&rsaquo;</span></a></h2><a href="./news/{s}.html" class="font-headline font-bold text-[13px] lg:text-base uppercase tracking-[0.1em] text-primary hover:underline">More in {E(name)} &rarr;</a></div>
+                <div class="flex items-baseline justify-between"><h2 class="font-masthead font-black text-3xl md:text-4xl uppercase tracking-tight"><a href="./news/{s}.html" class="hover:text-primary">{E(name)} <span class="text-primary">&rsaquo;</span></a></h2><a href="./news/{s}.html" class="font-headline font-bold text-[13px] lg:text-base uppercase tracking-[0.1em] text-primary hover:underline">More in {E(name)} &rarr;</a></div>
                 <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-8">
                     <article class="group relative md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"><div class="overflow-hidden">{img(f0, 0, "w-full aspect-[4/3]")}</div><div><h3 class="font-body font-bold text-[21px] md:text-3xl leading-tight text-on-surface group-hover:text-primary"><a href="{link(f0, 0)}" class="after:absolute after:inset-0">{E(f0["title"])}</a></h3><p class="mt-2 font-body text-[16px] lg:text-lg leading-relaxed text-on-surface-variant">{E(f0["dek"])}</p><p class="mt-2 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(f0)}</p></div></article>
-                    <div class="md:col-span-5 divide-y divide-slate-200 md:border-l md:pl-8 border-slate-300">{"".join(f'<article class="group relative py-4 first:pt-0"><h3 class="font-body font-bold text-[18px] lg:text-xl leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, 0)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a, False)}</p></article>' for a in rest)}{filler(s, name, len(by[s])) if len(rest) < 3 else ''}</div>
+                    <div class="md:col-span-5 divide-y divide-slate-200">{"".join(f'<article class="group relative py-4 first:pt-0"><h3 class="font-body font-bold text-[18px] lg:text-xl leading-snug text-on-surface group-hover:text-primary"><a href="{link(a, 0)}" class="after:absolute after:inset-0">{E(a["title"])}</a></h3><p class="mt-1 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.1em] text-on-surface-variant/80">{meta(a, False)}</p></article>' for a in rest)}{filler(s, name, len(by[s])) if len(rest) < 3 else ''}</div>
                 </div>
             </section>
 '''
-front += f'''            <section class="mt-16 text-center border-t-[3px] border-on-surface pt-10">
+front += f'''            <section class="mt-16 text-center">
                 <a href="./news/all.html" class="inline-flex items-center gap-3 border-2 border-on-surface px-10 py-4 font-headline font-black text-lg uppercase tracking-[0.08em] text-on-surface hover:bg-on-surface hover:text-white transition-colors">Browse the Full Archive <span aria-hidden="true">&rarr;</span></a>
             </section>
         </div>'''

@@ -118,17 +118,16 @@
 .tup-signin:hover{border-bottom-color:#fff}
 .tup-join{background:#fff;color:#bf0a30!important;padding:7px 22px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tup-join:hover{background:#002868;color:#fff!important}
-.tup-bar::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(#fff 0 3px,#bf0a30 3px 8px);pointer-events:none}
 #mobileMenuBtn{color:#fff!important;top:16px!important}
-@media (min-width:1280px){.tup-right{display:flex}.tup-bar::after{display:none}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
+@media (min-width:1280px){.tup-right{display:flex}.tup-bar{height:136px}body:not(.tup-home){padding-top:40px}}
 @media (max-width:1279px){.tup-logo{width:auto;padding:10px 80px 10px 20px}}
 @media (max-width:520px){.tup-logo{gap:12px;padding-left:16px}.tup-word{font-size:19px}}
 </style>
 <style id="tup-foot">
 /* Site footer (Bart, 2026-12-04: "too blocky… make it look more professional… across the whole website"). */
-.tf{background:#0b1b33;color:rgba(255,255,255,.72);border-top:5px solid #bf0a30;font-family:"Public Sans",system-ui,sans-serif}
+.tf{background:#0b1b33;color:rgba(255,255,255,.72);font-family:"Public Sans",system-ui,sans-serif}
 .tf-in{max-width:1200px;margin:0 auto;padding:36px 20px 26px}
-.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tf-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:24px}
 .tf-id{display:flex;flex-direction:column;align-items:center;gap:10px}
 .tf-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;text-decoration:none}
 .tf-brand svg{width:38px;height:38px;flex:none}
@@ -183,8 +182,7 @@
 
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="fixed inset-0 z-[65] bg-[#141821] flex flex-col overflow-y-auto">
-        <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
-        <div class="flex justify-between items-center px-6 pt-5 pb-5 border-b border-white/10">
+        <div class="flex justify-between items-center px-6 pt-5 pb-5">
             <a href="index.html" class="text-2xl md:text-4xl font-black text-white tracking-tight font-headline">TEXAS UNITED PATRIOTS</a>
         </div>
         <nav class="flex-1 flex flex-col px-6 pt-6">
@@ -219,7 +217,7 @@
                 <span class="material-symbols-outlined text-xl opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all">arrow_forward</span>
             </a>
         </nav>
-        <div class="menu-item px-6 pt-8 pb-10 border-t border-white/10 mt-6">
+        <div class="menu-item px-6 pt-8 pb-10 mt-6">
 <a href="/sign-in.html" class="tup-msignin" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px solid rgba(255,255,255,.3);color:#fff;font:600 18px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none"><span class="material-symbols-outlined" style="font-size:22px" aria-hidden="true">account_circle</span>Member sign in</a>
 <p class="mt-6 font-headline font-bold text-lg text-white/40 uppercase tracking-[0.08em] text-center">Faith · Family · Freedom</p>
         </div>
@@ -229,13 +227,13 @@
     <main class="pt-28 md:pt-32 pb-20 bg-white">
         <div class="container mx-auto px-6 md:px-12 max-w-6xl">
             <header class="text-center">
-                <div class="border-t-[3px] border-on-surface"></div><div class="border-t border-on-surface mt-[3px]"></div>
+                
                 <h1 class="py-5 md:py-7"><span class="block font-headline font-bold text-xl md:text-3xl uppercase tracking-[0.08em] text-primary mb-2">★ &nbsp;Texas News&nbsp; ★</span><span class="font-masthead font-black uppercase tracking-tight text-5xl sm:text-7xl md:text-8xl leading-[0.9] text-on-surface">Second Amendment</span></h1>
-                <p id="newsDate" class="border-t border-slate-300 py-2.5 font-headline font-bold text-lg uppercase tracking-[0.18em] text-on-surface-variant">Texas United Patriots · Faith · Family · Freedom</p>
-                <nav aria-label="Sections" class="mt-0 border-b border-slate-300 overflow-x-auto"><ul class="flex md:flex-wrap justify-start md:justify-center gap-x-6 gap-y-2 whitespace-nowrap py-3 px-1"><li><a href="../news.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Front Page</a></li><li><a href="../news/second-amendment.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-primary border-b-2 border-primary pb-1">Second Amendment</a></li><li><a href="../news/election-integrity.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Election Integrity</a></li><li><a href="../news/faith-and-values.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Faith &amp; Values</a></li><li><a href="../news/education.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Education</a></li><li><a href="../news/texas-history.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Texas History</a></li><li><a href="../news/policy-and-analysis.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Policy &amp; Analysis</a></li><li><a href="../news/all.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Archive</a></li></ul></nav>
+                <p id="newsDate" class="py-2.5 font-headline font-bold text-lg uppercase tracking-[0.18em] text-on-surface-variant">Texas United Patriots · Faith · Family · Freedom</p>
+                <nav aria-label="Sections" class="mt-0 overflow-x-auto"><ul class="flex md:flex-wrap justify-start md:justify-center gap-x-6 gap-y-2 whitespace-nowrap py-3 px-1"><li><a href="../news.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Front Page</a></li><li><a href="../news/second-amendment.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-primary border-b-2 border-primary pb-1">Second Amendment</a></li><li><a href="../news/election-integrity.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Election Integrity</a></li><li><a href="../news/faith-and-values.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Faith &amp; Values</a></li><li><a href="../news/education.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Education</a></li><li><a href="../news/texas-history.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Texas History</a></li><li><a href="../news/policy-and-analysis.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Policy &amp; Analysis</a></li><li><a href="../news/all.html" class="font-headline font-bold text-base lg:text-lg uppercase tracking-[0.08em] text-on-surface hover:text-primary">Archive</a></li></ul></nav>
             </header>
             <p class="mt-6 font-headline font-semibold text-[12px] lg:text-sm uppercase tracking-[0.12em] text-on-surface-variant/80">Newest first</p>
-            <div class="divide-y divide-slate-200 border-t border-slate-200 mt-3">
+            <div class="divide-y divide-slate-200 mt-3">
                 <article class="group relative grid grid-cols-[1fr_104px] md:grid-cols-[1fr_220px] gap-4 md:gap-8 py-5 md:py-7">
                     <div class="min-w-0"><a href="../news/second-amendment.html" class="relative z-10 font-headline font-bold text-[13px] lg:text-sm uppercase tracking-[0.12em] text-primary hover:underline">Second Amendment</a>
                         <h2 class="mt-1 font-body font-bold text-on-surface group-hover:text-primary transition-colors text-[19px] leading-[1.25] md:text-3xl md:leading-tight"><a href="../articles/federal-gun-license-bill-warren-what-texans-need-to-know.html" class="after:absolute after:inset-0">A Federal License to Own a Gun? What Senate Bill S. 6055 Would Mean for Texas</a></h2>

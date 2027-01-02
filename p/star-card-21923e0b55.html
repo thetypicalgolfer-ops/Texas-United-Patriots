@@ -23,8 +23,7 @@
   .front .star { display:grid; place-items:center; }
   .front .star svg { width:68%; filter:drop-shadow(0 0 2.4cqw rgba(255,255,255,.35)); }
   .front .txt { padding-right:7cqw; }
-  .front .q { font:italic 500 7.4cqw/1.05 "Cormorant Garamond", serif; margin:0 0 3cqw; }
-  .front .rule { width:12cqw; height:.7cqw; background:var(--red); margin:0 0 2.6cqw; }
+  .front .q { font:italic 500 7.4cqw/1.05 "Cormorant Garamond", serif; margin:0 0 4.4cqw; }
   .front .day { font:600 3.4cqw/1 "Oswald", sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--silver); }
   .back { background:#fff; display:grid; grid-template-columns:1fr 40%; align-items:center; border:1px solid #ddd; }
   .back .txt { padding:0 4cqw 0 7cqw; }
@@ -35,7 +34,6 @@
   .back .qr { padding-right:7cqw; }
   .back .qr img { width:100%; display:block; }
   .back .qr small { display:block; text-align:center; font:600 2.6cqw/1 "Oswald", sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#5a5d66; margin-top:1.6cqw; }
-  .back .stripe { position:absolute; left:0; top:0; bottom:0; width:2.2cqw; background:linear-gradient(var(--red) 0 50%, var(--navy) 50% 100%); }
   .specs { margin-top:28px; background:#fff; border-radius:10px; padding:18px 20px; font-size:15px; color:#3a3d46; }
   .specs b { color:var(--navy); }
   @media print { body { background:#fff; padding:0; } h1, .note, .specs, .label { display:none; } .sides { display:block; } .card { width:3.5in; box-shadow:none; border-radius:0; break-after:page; } }
@@ -52,7 +50,6 @@
         <div class="star"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9ced6"/><stop offset="1" stop-color="#f2f4f7"/></linearGradient></defs><polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="url(#sv)"/></svg></div>
         <div class="txt">
           <p class="q">You were never the only one.</p>
-          <div class="rule"></div>
           <div class="day">Star Day · January 12</div>
         </div>
       </div>
@@ -60,7 +57,6 @@
     <div>
       <p class="label">Back</p>
       <div class="card back">
-        <div class="stripe"></div>
         <div class="txt">
           <p class="k">January 12</p>
           <p class="h">Wear the star.</p>
